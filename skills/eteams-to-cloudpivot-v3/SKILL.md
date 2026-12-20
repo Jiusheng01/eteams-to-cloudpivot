@@ -3,7 +3,7 @@ name: eteams-to-cloudpivot-v3
 description: 将泛微 e-teams 表单 API JSON、老版 preview 和 fields 目录或历史 WEF 离线迁移为云枢 8.6.51 候选应用包。用于字段和布局映射、跨表依赖排序、差异检查、脚本化打包、审批字段权限快照排查。不执行在线写入、发布或业务数据搬迁。
 ---
 
-# 泛微到云枢 · 3.0.0-alpha.3
+# 泛微到云枢 · 3.0.0-alpha.4
 
 使用 Python 3.11+ 标准库。命令以技能目录为起点，使用实际输入绝对路径和工作区内尚不存在的输出目录。若 python 指向 Windows 占位程序，选可用的 Python 解释器。只读取指定配置，输出包含源配置、路径和业务元数据，留在受控目录。
 
@@ -17,7 +17,7 @@ description: 将泛微 e-teams 表单 API JSON、老版 preview 和 fields 目�
 
 ## 原生控件复核
 
-老版 SignatureComponent、Mobile 使用手写签名和电话。Department 未指定单多选时仅以部门单选作草稿，核实后在计划 selectionModes 中指定 single 或 multi。金额将源币种写入主表和子表字段标题，保留数值控件；精度、舍入、上下限和大写金额仍需验证。说明文字以安全纯文本跨端呈现，复核原有富文本样式差异。原生包未携带的审批、权限及规则须独立验收。
+老版 SignatureComponent、Mobile 使用手写签名和电话。旧版 Employee 和 Department 的 isUnique 表示是否单选，其他类型保留原语义。Department 未指定单多选时仅以部门单选作草稿，核实后在计划 selectionModes 中指定 single 或 multi。金额将源币种写入主表和子表字段标题，保留数值控件；精度、舍入、上下限和大写金额仍需验证。说明文字以安全纯文本跨端呈现，复核原有富文本样式差异。原生包未携带的审批、权限及规则须独立验收。
 
 老版明细表编码按目标应用和源子表 ID 共同生成。同一源表并列导入时须指定不同目标应用编码。已有应用升级前核对新旧子表映射，避免在生产中直接替换。
 

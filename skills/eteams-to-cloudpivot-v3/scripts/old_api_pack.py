@@ -37,6 +37,8 @@ def read_old(bundle):
                            ('unique',flag(n.get('unique'))),('isUnique',flag(n.get('isUnique'))),
                            ('isDelimiter',flag(n.get('isDelimiter'))),('isDefault',flag(n.get('isDefault')))]:
             if value is not None: c[key]=value
+        if typ in ('Employee','Department'):
+            c.pop('isUnique', None)
         if flag(n.get('isReadonly')) is not None:
             if 'readOnly' in c and c['readOnly'] != flag(n['isReadonly']):
                 issue('old_readonly_flags_conflict',item)

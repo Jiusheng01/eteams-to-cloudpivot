@@ -119,6 +119,14 @@ def inspect_old(bundle):
         norm=ALIASES.get(typ,typ); c={'type':norm}
         if typ in ('Employee','Department','FormComponent'):
             single=flag(n.get('isSingle'))
+            if typ in ('Employee','Department'):
+                # In the legacy organisation picker the checkbox labelled
+                # 是否单选 uses isUnique. It is not a uniqueness constraint.
+                legacy=flag(n.get('isUnique'))
+                if single is None:
+                    single=legacy
+                elif legacy is not None and single != legacy:
+                    raise ValueError('人员或部门选择模式冲突: '+fieldid)
             if single is not None: c['isSingle']=single
             else: pending('old_selection_mode_unverified',fieldId=fieldid,sourceRelateMultiple=flag(n.get('relateMultiple')),detail='relateMultiple 不是已验证的单多选标志，需核对实际设计器或用户确认')
         mapinfo=mapping_info(c)
@@ -126,7 +134,7 @@ def inspect_old(bundle):
         item.update(kind='field',fieldId=fieldid,normalizedType=norm,mapping=mapinfo,
                     candidateCode='f_'+fieldid,codeStatus='generated_candidate_not_source_dataKey',
                     required=flag(n.get('required')),readOnly=flag(n.get('isReadOnly')),
-                    hideTitle=flag(n.get('isHideTitle')),multiple=None if flag(n.get('isSingle')) is None else not flag(n.get('isSingle')),sourceRelateMultiple=flag(n.get('relateMultiple')),
+                    hideTitle=flag(n.get('isHideTitle')),multiple=None if c.get('isSingle') is None else not c['isSingle'],sourceRelateMultiple=flag(n.get('relateMultiple')),
                     maxLength=n.get('maxlen'),format=n.get('format'),currency=n.get('typeShort'),
                     describe=n.get('describe'),
                     templateId=n.get('templateId'),options=choices(n,fieldid) if norm in ('Select','SelectMultiple','RadioBox','CheckBox') else [],

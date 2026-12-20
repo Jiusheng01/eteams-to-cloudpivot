@@ -58,3 +58,23 @@ class NativeRegression(unittest.TestCase):
         self.assertEqual(key("lab1"),key("lab1"))
         self.assertNotEqual(key("lab1"),key("lab2"))
         self.assertLessEqual(len(key("lab1")),15)
+
+    def test_legacy_picker_checkbox(self):
+        bundle=fixture()
+        preview=json.loads(bundle["preview"])
+        root=json.loads(preview["formLayout"]["layoutDetail"])
+        nodes=[dict(componentKey=t,fieldId=str(i),title=t,isUnique=v)
+               for i,(t,v) in enumerate([("Department","false"),("Employee","true"),("Mobile","true")],1)]
+        root["layoutDetail"]=nodes
+        preview["formLayout"]["layoutDetail"]=json.dumps(root)
+        bundle["preview"]=preview
+        _, controls=read_old(bundle)
+        from migration_rules import target_signature
+        cells=[x for x in controls.values() if x.get("dataKey")]
+        self.assertEqual([target_signature(x)[0] for x in cells],[61,50,24])
+        self.assertTrue(cells[2]["isUnique"])
+        self.assertNotIn("isUnique", cells[1])
+        nodes[0]["isSingle"]=True
+        preview["formLayout"]["layoutDetail"]=json.dumps(root)
+        with self.assertRaisesRegex(ValueError,"模式冲突"):
+            read_old(bundle)
