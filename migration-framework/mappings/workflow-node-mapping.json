@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-workflow-node",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams workflow node types observed in 66 workflows (4 types) -> CloudPivot activityType candidates. CloudPivot observed types only START/PARTICIPANT/CIRCULATE/END from one address_pool sample; no save-verified workflow.",
+  "evidencePolicy": "eteams nodes api_verified (66 workflows); CloudPivot address_pool read-only sample (5 nodes). Mapping status is structural only; no workflow saved.",
+  "summary": {
+    "entries": 5,
+    "byClassification": {
+      "transformed": 1,
+      "direct": 2,
+      "needs_manual_review": 1,
+      "needs_dependency": 1
+    },
+    "sourceNodes": 339,
+    "sourceWorkflows": 66,
+    "targetSample": "address_pool"
+  },
+  "items": [
+    {
+      "mappingId": "WN-001",
+      "sourceType": "eteamsWorkflowNode",
+      "sourceProperty": "nodeType=1 (审批)",
+      "targetType": "cloudpivotWorkflowActivity",
+      "targetProperty": "activityType=PARTICIPANT",
+      "transformation": "Map eteams 审批 node (nodeType=1) to CloudPivot PARTICIPANT approval activity; participant/field permissions/actions need separate mapping.",
+      "prerequisites": [
+        "Create target workflow via verified workflow experiment; preserve node names/order",
+        "Map outgoing links after node ids are assigned"
+      ],
+      "dependencies": [
+        "CloudPivot workflow address_pool sample (START/PARTICIPANT/CIRCULATE/END observed)"
+      ],
+      "limitations": [
+        "Participant rules, field permissions and timeout configs not verified by node type mapping alone."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-node-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json"
+      ],
+      "testCases": [
+        "test_workflow_node_mapping_covers_four_observed_eteams_node_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceNodeType": "1",
+      "sourceNodeTypeName": "审批",
+      "sourceNodeCount": 183,
+      "candidateTargetActivityType": "PARTICIPANT",
+      "additionalTargetTypesObserved": [
+        "CIRCULATE"
+      ],
+      "notRepresentedAsNodeTypes": [
+        "eteams CC/circulate implemented via nodeMenu actions, not node type; CloudPivot CIRCULATE activity observed but eteams node-type equivalent not confirmed"
+      ]
+    },
+    {
+      "mappingId": "WN-002",
+      "sourceType": "eteamsWorkflowNode",
+      "sourceProperty": "nodeType=3 (结束)",
+      "targetType": "cloudpivotWorkflowActivity",
+      "targetProperty": "activityType=END",
+      "transformation": "Map eteams 结束 node (nodeType=3) to CloudPivot activityType END.",
+      "prerequisites": [
+        "Create target workflow via verified workflow experiment; preserve node names/order",
+        "Map outgoing links after node ids are assigned"
+      ],
+      "dependencies": [
+        "CloudPivot workflow address_pool sample (START/PARTICIPANT/CIRCULATE/END observed)"
+      ],
+      "limitations": [],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-node-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json"
+      ],
+      "testCases": [
+        "test_workflow_node_mapping_covers_four_observed_eteams_node_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceNodeType": "3",
+      "sourceNodeTypeName": "结束",
+      "sourceNodeCount": 66,
+      "candidateTargetActivityType": "END",
+      "additionalTargetTypesObserved": [
+        "CIRCULATE"
+      ],
+      "notRepresentedAsNodeTypes": [
+        "eteams CC/circulate implemented via nodeMenu actions, not node type; CloudPivot CIRCULATE activity observed but eteams node-type equivalent not confirmed"
+      ]
+    },
+    {
+      "mappingId": "WN-003",
+      "sourceType": "eteamsWorkflowNode",
+      "sourceProperty": "nodeType=0 (发起)",
+      "targetType": "cloudpivotWorkflowActivity",
+      "targetProperty": "activityType=START",
+      "transformation": "Map eteams 发起 node (nodeType=0) to CloudPivot activityType START.",
+      "prerequisites": [
+        "Create target workflow via verified workflow experiment; preserve node names/order",
+        "Map outgoing links after node ids are assigned"
+      ],
+      "dependencies": [
+        "CloudPivot workflow address_pool sample (START/PARTICIPANT/CIRCULATE/END observed)"
+      ],
+      "limitations": [],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-node-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json"
+      ],
+      "testCases": [
+        "test_workflow_node_mapping_covers_four_observed_eteams_node_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceNodeType": "0",
+      "sourceNodeTypeName": "发起",
+      "sourceNodeCount": 65,
+      "candidateTargetActivityType": "START",
+      "additionalTargetTypesObserved": [
+        "CIRCULATE"
+      ],
+      "notRepresentedAsNodeTypes": [
+        "eteams CC/circulate implemented via nodeMenu actions, not node type; CloudPivot CIRCULATE activity observed but eteams node-type equivalent not confirmed"
+      ]
+    },
+    {
+      "mappingId": "WN-004",
+      "sourceType": "eteamsWorkflowNode",
+      "sourceProperty": "nodeType=2 (确认)",
+      "targetType": "cloudpivotWorkflowActivityCandidate",
+      "targetProperty": null,
+      "transformation": "eteams 确认 node (nodeType=2) has no confirmed dedicated CloudPivot activityType; candidate PARTICIPANT or other type requires workflow experiment.",
+      "prerequisites": [
+        "Create target workflow via verified workflow experiment; preserve node names/order",
+        "Map outgoing links after node ids are assigned"
+      ],
+      "dependencies": [
+        "CloudPivot workflow address_pool sample (START/PARTICIPANT/CIRCULATE/END observed)"
+      ],
+      "limitations": [
+        "Semantics of confirm vs approval not proven; do not auto-map."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-node-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json"
+      ],
+      "testCases": [
+        "test_workflow_node_mapping_covers_four_observed_eteams_node_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceNodeType": "2",
+      "sourceNodeTypeName": "确认",
+      "sourceNodeCount": 25,
+      "candidateTargetActivityType": null,
+      "additionalTargetTypesObserved": [
+        "CIRCULATE"
+      ],
+      "notRepresentedAsNodeTypes": [
+        "eteams CC/circulate implemented via nodeMenu actions, not node type; CloudPivot CIRCULATE activity observed but eteams node-type equivalent not confirmed"
+      ]
+    },
+    {
+      "mappingId": "WN-005",
+      "sourceType": "eteamsWorkflowNodeMenu",
+      "sourceProperty": "CIRCULATE (nodeMenu operation)",
+      "targetType": "cloudpivotWorkflowActivityCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: CloudPivot CIRCULATE activity (observed in address_pool) may cover eteams 传阅/抄送 menu operations, but eteams has no circulate node type; mapping requires workflow design.",
+      "prerequisites": [
+        "Decide whether to model eteams menu-level circulation as target CIRCULATE activity"
+      ],
+      "dependencies": [
+        "target workflow experiment"
+      ],
+      "limitations": [
+        "Not a direct node type mapping; semantics/notifications differ; unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetActivityType": "CIRCULATE"
+    }
+  ]
+}

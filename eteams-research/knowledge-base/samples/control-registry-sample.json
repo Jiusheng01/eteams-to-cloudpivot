@@ -1,0 +1,408 @@
+{
+ "items": [
+  {
+   "controlType": "Text",
+   "controlTypeNormalized": "Text",
+   "names": [
+    "单行文本"
+   ],
+   "internalCodes": {
+    "newComponentType": [
+     "Text"
+    ],
+    "oldComponentKey": [
+     "Text"
+    ],
+    "allFieldsId": "610",
+    "formComponentId": "610",
+    "ebuilderId": "610",
+    "labelId": "99075"
+   },
+   "registeredIn": [
+    "allFields(414)",
+    "formComponent",
+    "designerComponentList(175)"
+   ],
+   "category": "206",
+   "prop": "FORM",
+   "package": "@weapp/formbuilder",
+   "behavior": "data_input",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 566,
+    "enabledFormCount": 148,
+    "deletedFieldCount": 39,
+    "newLayoutCompCount": 411,
+    "oldLayoutNodeCount": 194
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210188",
+    "fieldName": "来源公司名称",
+    "code": "bdgsmc",
+    "designer": "new",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_new_layout",
+    "raw_old_preview",
+    "dictionary_allFields",
+    "dictionary_formComponent",
+    "dictionary_designerComponentList"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "Employee",
+   "controlTypeNormalized": "Employee",
+   "names": [
+    "人员选择"
+   ],
+   "internalCodes": {
+    "newComponentType": [
+     "Employee"
+    ],
+    "oldComponentKey": [
+     "Employee"
+    ],
+    "allFieldsId": "633",
+    "formComponentId": "633",
+    "ebuilderId": "633",
+    "labelId": "99331"
+   },
+   "registeredIn": [
+    "allFields(414)",
+    "formComponent",
+    "designerComponentList(175)"
+   ],
+   "category": "215",
+   "prop": "FORM",
+   "package": "@weapp/formbuilder",
+   "behavior": "org_or_system_reference",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 188,
+    "enabledFormCount": 119,
+    "deletedFieldCount": 6,
+    "newLayoutCompCount": 121,
+    "oldLayoutNodeCount": 73
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210190",
+    "fieldName": "业务员",
+    "code": "ywy",
+    "designer": "new",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_new_layout",
+    "raw_old_preview",
+    "dictionary_allFields",
+    "dictionary_formComponent",
+    "dictionary_designerComponentList"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "DateComponent",
+   "controlTypeNormalized": "DateComponent",
+   "names": [],
+   "internalCodes": {
+    "newComponentType": [],
+    "oldComponentKey": [
+     "DateComponent"
+    ],
+    "allFieldsId": null,
+    "formComponentId": null,
+    "ebuilderId": null,
+    "labelId": null
+   },
+   "registeredIn": [],
+   "category": null,
+   "prop": null,
+   "package": null,
+   "behavior": "data_input",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 265,
+    "enabledFormCount": 123,
+    "deletedFieldCount": 7,
+    "newLayoutCompCount": 0,
+    "oldLayoutNodeCount": 78
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210195",
+    "fieldName": "截止日期",
+    "code": "jzrq",
+    "designer": "new",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_old_preview"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "NumberComponent",
+   "controlTypeNormalized": "NumberComponent",
+   "names": [],
+   "internalCodes": {
+    "newComponentType": [],
+    "oldComponentKey": [
+     "NumberComponent"
+    ],
+    "allFieldsId": null,
+    "formComponentId": null,
+    "ebuilderId": null,
+    "labelId": null
+   },
+   "registeredIn": [],
+   "category": null,
+   "prop": null,
+   "package": null,
+   "behavior": "data_input",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 259,
+    "enabledFormCount": 56,
+    "deletedFieldCount": 35,
+    "newLayoutCompCount": 0,
+    "oldLayoutNodeCount": 71
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1257851786304274433",
+    "formName": "【华】业务台账",
+    "fieldId": "1258251192484765702",
+    "fieldName": "标准计费（元）",
+    "code": "bzjf",
+    "designer": "new",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_old_preview"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "FormComponent",
+   "controlTypeNormalized": "FormComponent",
+   "names": [],
+   "internalCodes": {
+    "newComponentType": [],
+    "oldComponentKey": [
+     "FormComponent"
+    ],
+    "allFieldsId": null,
+    "formComponentId": null,
+    "ebuilderId": null,
+    "labelId": null
+   },
+   "registeredIn": [],
+   "category": null,
+   "prop": null,
+   "package": null,
+   "behavior": "relation_reference_or_datasource",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 235,
+    "enabledFormCount": 112,
+    "deletedFieldCount": 0,
+    "newLayoutCompCount": 0,
+    "oldLayoutNodeCount": 51
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210191",
+    "fieldName": "地址池",
+    "code": "dzbh",
+    "designer": "new",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_old_preview"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "Money",
+   "controlTypeNormalized": "Money",
+   "names": [
+    "金额"
+   ],
+   "internalCodes": {
+    "newComponentType": [
+     "Money"
+    ],
+    "oldComponentKey": [
+     "Money"
+    ],
+    "allFieldsId": "613",
+    "formComponentId": "613",
+    "ebuilderId": "613",
+    "labelId": "99258"
+   },
+   "registeredIn": [
+    "allFields(414)",
+    "formComponent",
+    "designerComponentList(175)"
+   ],
+   "category": "206",
+   "prop": "FORM",
+   "package": "@weapp/formbuilder",
+   "behavior": "data_input",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 48,
+    "enabledFormCount": 21,
+    "deletedFieldCount": 4,
+    "newLayoutCompCount": 8,
+    "oldLayoutNodeCount": 44
+   },
+   "usedInEnabledForms": true,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": {
+    "formId": "1476375813087611457",
+    "formName": "转让公司",
+    "fieldId": "7966382710587437521",
+    "fieldName": "注册资金（万）",
+    "code": null,
+    "designer": "old",
+    "module": "biaoge"
+   },
+   "sources": [
+    "normalized_forms",
+    "raw_new_layout",
+    "raw_old_preview",
+    "dictionary_allFields",
+    "dictionary_formComponent",
+    "dictionary_designerComponentList"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "controlType": "DataTable",
+   "controlTypeNormalized": "DataTable",
+   "names": [],
+   "internalCodes": {
+    "newComponentType": [],
+    "oldComponentKey": [
+     "DataTable"
+    ],
+    "allFieldsId": null,
+    "formComponentId": null,
+    "ebuilderId": null,
+    "labelId": null
+   },
+   "registeredIn": [],
+   "category": null,
+   "prop": null,
+   "package": null,
+   "behavior": "subtable_storage",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 0,
+    "enabledFormCount": 0,
+    "deletedFieldCount": 0,
+    "newLayoutCompCount": 0,
+    "oldLayoutNodeCount": 14
+   },
+   "usedInEnabledForms": false,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": null,
+   "sources": [
+    "normalized_forms",
+    "raw_old_preview"
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "controlType": "SubTableControl",
+   "controlTypeNormalized": "SubTableControl",
+   "names": [],
+   "internalCodes": {
+    "newComponentType": [],
+    "oldComponentKey": [
+     "SubTableControl"
+    ],
+    "allFieldsId": null,
+    "formComponentId": null,
+    "ebuilderId": null,
+    "labelId": null
+   },
+   "registeredIn": [],
+   "category": null,
+   "prop": null,
+   "package": null,
+   "behavior": "relation_subtable_display",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "usage": {
+    "enabledFieldCount": 0,
+    "enabledFormCount": 0,
+    "deletedFieldCount": 0,
+    "newLayoutCompCount": 0,
+    "oldLayoutNodeCount": 7
+   },
+   "usedInEnabledForms": false,
+   "usedOnlyInDeletedForms": false,
+   "usedInDesignerOnlyNotInForms": false,
+   "sampleRef": null,
+   "sources": [
+    "normalized_forms",
+    "raw_old_preview"
+   ],
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

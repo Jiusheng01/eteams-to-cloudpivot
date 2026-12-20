@@ -1,0 +1,40 @@
+{
+ "items": [
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312072",
+   "linkName": "通过",
+   "conditionId": "718714462991065088",
+   "conditionCn": "(核名是否通过 等于 '是')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312073",
+   "linkName": "未通过",
+   "conditionId": "718716825290186788",
+   "conditionCn": "(核名是否通过 等于 '否')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312074",
+   "linkName": "出口",
+   "conditionId": "718715128775491597",
+   "conditionCn": "(设立申请 属于 (任一值) '已完成')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:32:33",
+ "summary": {
+  "templateCount": 8,
+  "referencedTemplates": 6,
+  "totalTemplateFieldRefs": 73,
+  "rawOptionsTotal": 162,
+  "api": [
+   "POST /api/form/datasources/queryDataSourcesByTemplateId/{templateId} {templateId}",
+   "POST /api/form/datasources/queryDataTemplateById {templateId}",
+   "POST /api/formdatareport/biaoge/queryDateDetailsByDetails {templateId, detailsLevel:\"1\"}"
+  ]
+ },
+ "items": [
+  {
+   "templateId": "863053294406008832",
+   "name": "地址池状态",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 11,
+   "optionsSample": [
+    {
+     "name": "待分配",
+     "valueKey": "863053294406008833",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "履约中",
+     "valueKey": "863053294406008834",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "待续约",
+     "valueKey": "863053294406008835",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "公海",
+     "valueKey": "863053294406008836",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "待处理",
+     "valueKey": "863053294406008837",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 37,
+   "referencedByFormCount": 37,
+   "referencedBySample": [
+    {
+     "formId": "1004390093957210176",
+     "formName": "YQ01兴业大厦待续约名单核实5.30",
+     "fieldName": "原地址池状态",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1013989332945960980",
+     "formName": "TS01企业员工申请退税通知名单6.25",
+     "fieldName": "原地址池状态",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1021819157156536336",
+     "formName": "TYL01唐延路所风险纳税人整改通知名单7.16",
+     "fieldName": "原地址池状态",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1042216759826358291",
+     "formName": "XY03兴业建筑迁出进度表",
+     "fieldName": "地址状态",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1043664902676946952",
+     "formName": "T001台账需删除汇总2024.9.13",
+     "fieldName": "原地址池状态",
+     "controlType": "Select"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "7965598198590324124",
+   "name": "点位区域",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 14,
+   "optionsSample": [
+    {
+     "name": "高新区",
+     "valueKey": "1000000000011993138",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "碑林区",
+     "valueKey": "1000000000011993140",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "雁塔区",
+     "valueKey": "1000000000011993142",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "未央区",
+     "valueKey": "4745725946841024303",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "经开区",
+     "valueKey": "4745725946839824301",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 18,
+   "referencedByFormCount": 18,
+   "referencedBySample": [
+    {
+     "formId": "1326513272365154304",
+     "formName": "合同台账（翻新）",
+     "fieldName": "地址区域",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1476375813087611457",
+     "formName": "转让公司",
+     "fieldName": "地址区域",
+     "controlType": "Select"
+    },
+    {
+     "formId": "3155597513032468371",
+     "formName": "地址池",
+     "fieldName": "地址区域",
+     "controlType": "Select"
+    },
+    {
+     "formId": "7585344604304791245",
+     "formName": "C.业务需求汇报",
+     "fieldName": "地址区域",
+     "controlType": "Select"
+    },
+    {
+     "formId": "7962678682880711187",
+     "formName": "合同台账",
+     "fieldName": "地址区域",
+     "controlType": "Select"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "3505777849980118493",
+   "name": "签约公司",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 20,
+   "optionsSample": [
+    {
+     "name": "云腾商业",
+     "valueKey": "3505777849980718494",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "昊翰",
+     "valueKey": "1048887424043671555",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "星冉商业",
+     "valueKey": "3505777849982818495",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "比利博",
+     "valueKey": "3505777849983918497",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "开山者",
+     "valueKey": "3505777849984518498",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 8,
+   "referencedByFormCount": 7,
+   "referencedBySample": [
+    {
+     "formId": "1326513272365154304",
+     "formName": "合同台账（翻新）",
+     "fieldName": "签约公司",
+     "controlType": "Select"
+    },
+    {
+     "formId": "7962678682880711187",
+     "formName": "合同台账",
+     "fieldName": "签约公司",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1324185404537339952",
+     "formName": "合同审批单（翻新）",
+     "fieldName": "签约公司",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1324185404537339952",
+     "formName": "合同审批单（翻新）",
+     "fieldName": "我方主体",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1622484353990212917",
+     "formName": "合同审批单",
+     "fieldName": "签约公司",
+     "controlType": "Select"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "804391935279710209",
+   "name": "点位楼宇",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 19,
+   "optionsSample": [
+    {
+     "name": "银河科技大厦",
+     "valueKey": "804391935279710210",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "银河新坐标",
+     "valueKey": "804392897402716160",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "新泽西大厦",
+     "valueKey": "875941731068223488",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "高新新天地",
+     "valueKey": "1199491547335131140",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "兴业大厦",
+     "valueKey": "804391935279710211",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 4,
+   "referencedByFormCount": 4,
+   "referencedBySample": [
+    {
+     "formId": "1622564103864114076",
+     "formName": "啊实打实",
+     "fieldName": "场地点位",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1622746156117557346",
+     "formName": "报销申请",
+     "fieldName": "场地点位",
+     "controlType": "Select"
+    },
+    {
+     "formId": "5215180561332456657",
+     "formName": "预支款项",
+     "fieldName": "点位",
+     "controlType": "Select"
+    },
+    {
+     "formId": "798762169432637464",
+     "formName": "退款与业务支出申请表",
+     "fieldName": "场地点位",
+     "controlType": "Select"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "1341720982906986497",
+   "name": "报告文号类型【华】",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 6,
+   "optionsSample": [
+    {
+     "name": "验",
+     "valueKey": "1341720982906986499",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "审",
+     "valueKey": "1341720982906986501",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "鉴",
+     "valueKey": "1341720982906986503",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "咨",
+     "valueKey": "1341720982906986505",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "专审",
+     "valueKey": "1341720982906986507",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 5,
+   "referencedByFormCount": 3,
+   "referencedBySample": [
+    {
+     "formId": "1341717199058509863",
+     "formName": "【华】文号管理",
+     "fieldName": "报告类型",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1342211601265680384",
+     "formName": "测试",
+     "fieldName": "报告文号（原）",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1342211601265680384",
+     "formName": "测试",
+     "fieldName": "报告文号（定）",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1343495096316158014",
+     "formName": "报告审签表修改测试",
+     "fieldName": "报告类型(原)",
+     "controlType": "Select"
+    },
+    {
+     "formId": "1343495096316158014",
+     "formName": "报告审签表修改测试",
+     "fieldName": "报告类型(定)",
+     "controlType": "Select"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "880948739370721281",
+   "name": "续约进程状态",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 8,
+   "optionsSample": [
+    {
+     "name": "需查电话",
+     "valueKey": "880948739370721283",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "需查过往收款记录",
+     "valueKey": "880948739370721284",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "与中介沟通中",
+     "valueKey": "880948739370721285",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "与法人沟通中",
+     "valueKey": "880948739370721286",
+     "order": "3",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "未用，改地址池",
+     "valueKey": "880948739370721287",
+     "order": "4",
+     "defOption": false,
+     "hasSubs": false,
+     "score": 0.0,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 1,
+   "referencedByFormCount": 1,
+   "referencedBySample": [
+    {
+     "formId": "879686611659235329",
+     "formName": "G.雁塔催收进程表",
+     "fieldName": "催收状态",
+     "controlType": "CheckBox"
+    }
+   ],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "8748054715961352934",
+   "name": "省市",
+   "dropDownLevel": "2",
+   "hasRelate": false,
+   "multiLevel": true,
+   "optionCount": 68,
+   "optionsSample": [
+    {
+     "name": "广东省",
+     "valueKey": "1000000000006413842",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "广东省",
+     "valueKey": "973312895847948491",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "上海市",
+     "valueKey": "1000000000006413864",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "上海市",
+     "valueKey": "973312895847948513",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "江苏省",
+     "valueKey": "1000000000006413881",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 0,
+   "referencedByFormCount": 0,
+   "referencedBySample": [],
+   "verificationLevel": "api_verified"
+  },
+  {
+   "templateId": "8749419741837710898",
+   "name": "印章类型",
+   "dropDownLevel": "1",
+   "hasRelate": false,
+   "multiLevel": false,
+   "optionCount": 16,
+   "optionsSample": [
+    {
+     "name": "公章",
+     "valueKey": "1000000000007831859",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "公章",
+     "valueKey": "943465269711323608",
+     "order": "0",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "项目专用章",
+     "valueKey": "1000000000009088975",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "项目专用章",
+     "valueKey": "943465269711323613",
+     "order": "1",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    },
+    {
+     "name": "合同章",
+     "valueKey": "1000000000007831860",
+     "order": "2",
+     "defOption": false,
+     "hasSubs": false,
+     "score": null,
+     "other": false,
+     "archive": false
+    }
+   ],
+   "referencedByFieldCount": 0,
+   "referencedByFormCount": 0,
+   "referencedBySample": [],
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

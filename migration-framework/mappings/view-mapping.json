@@ -1,0 +1,417 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-view",
+  "targetPlatformVersion": "8.6.51",
+  "description": "e-teams view/component display config -> CloudPivot 8.6.51 bizQuery/view candidates, plus observed target view structures. Source global view config was not found; most mappings are unknown/needs_dependency.",
+  "evidencePolicy": "Target view sample is address_pool only (PC 10 columns, APP 1 column, 11 query actions each, conditions 0, sorts null, layers 0, custom buttons 0). List permissions not exposed. No save/export/runtime verification.",
+  "summary": {
+    "entries": 12,
+    "byClassification": {
+      "unknown": 7,
+      "transformed": 3,
+      "direct": 2
+    },
+    "targetSample": "address_pool",
+    "targetViewsObserved": 2
+  },
+  "items": [
+    {
+      "mappingId": "VIEW-001",
+      "sourceType": "eteamsViewComponentConfig",
+      "sourceProperty": "globalFormViewConfig",
+      "targetType": "cloudpivotView(bizQuery)",
+      "targetProperty": null,
+      "transformation": "e-teams global form view config was not found in collected research; cannot produce target query view mapping.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No source global view configuration evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "VIEW-002",
+      "sourceType": "eteamsViewComponentConfig",
+      "sourceProperty": "component-level SubTableControl.displayColumns",
+      "targetType": "cloudpivotViewColumn[]",
+      "targetProperty": "bizQuery columns candidate (target list columns)",
+      "transformation": "Candidate: source subtable displayColumns -> related query/list column definitions after target model exists.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No target list/query mapping sample for source subtable; unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "bizQuery columns candidate (target list columns)"
+    },
+    {
+      "mappingId": "VIEW-003",
+      "sourceType": "eteamsViewComponentConfig",
+      "sourceProperty": "component-level SubTableControl.orderContent",
+      "targetType": "cloudpivotViewSort",
+      "targetProperty": "bizQuery sorts candidate",
+      "transformation": "Candidate ordering -> target query sort config; syntax unverified.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "Target sorts null in sample."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "bizQuery sorts candidate"
+    },
+    {
+      "mappingId": "VIEW-004",
+      "sourceType": "eteamsViewComponentConfig",
+      "sourceProperty": "component-level SubTableControl.showNumCount",
+      "targetType": "cloudpivotViewOption",
+      "targetProperty": null,
+      "transformation": "Display count flag has no confirmed target view option.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown (count display)"
+    },
+    {
+      "mappingId": "VIEW-005",
+      "sourceType": "eteamsViewComponentConfig",
+      "sourceProperty": "component-level SubTableControl.filterParams",
+      "targetType": "cloudpivotQueryCondition",
+      "targetProperty": "query conditions candidate",
+      "transformation": "Candidate relation filter -> target query condition; terms eq/neq/like etc not mapped.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "Target conditions empty in sample; operator semantics unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "query conditions candidate"
+    },
+    {
+      "mappingId": "VIEW-006",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot view columns (PC/APP)",
+      "targetType": "cloudpivotViewColumn[]",
+      "targetProperty": "bizQuery columnsJson/columns with propertyCode, width, visible, displayFormat",
+      "transformation": "Target observed: address_pool PC has 10 columns and APP has 1; each column has name/propertyCode/propertyType/width/visible/displayFormat.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "Only one target view sample (地址池); no migration save/export verification.",
+        "APP/PC layouts differ; both must be configured separately."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "bizQuery columnsJson/columns with propertyCode, width, visible, displayFormat"
+    },
+    {
+      "mappingId": "VIEW-007",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot view query actions",
+      "targetType": "cloudpivotViewAction[]",
+      "targetProperty": "actionCode/name/type (add,delete,batch_update,batch_submit,import,export,batch_print,qr_code,editowner,import_attachment,export_attachment)",
+      "transformation": "Target address_pool observed 11 actions per client (PC and APP).",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "Source eteams view action config not collected; no direct mapping from source action list."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "actionCode/name/type (add,delete,batch_update,batch_submit,import,export,batch_print,qr_code,editowner,import_attachment,export_attachment)"
+    },
+    {
+      "mappingId": "VIEW-008",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot query conditions",
+      "targetType": "cloudpivotQueryCondition[]",
+      "targetProperty": null,
+      "transformation": "Target sample has 0 conditions; non-empty structure not observed. Do not invent.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No non-empty target sample."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "bizQuery.conditions"
+    },
+    {
+      "mappingId": "VIEW-009",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot query sorts",
+      "targetType": "cloudpivotQuerySort[]",
+      "targetProperty": null,
+      "transformation": "Target sample sorts=null; structure not observed.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No non-empty target sample."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "bizQuery.sorts"
+    },
+    {
+      "mappingId": "VIEW-010",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot query layers",
+      "targetType": "cloudpivotQueryLayer[]",
+      "targetProperty": null,
+      "transformation": "Target sample queryLayers=0; no structure evidence.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No non-empty target sample."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "bizQuery.queryLayers"
+    },
+    {
+      "mappingId": "VIEW-011",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot custom buttons",
+      "targetType": "cloudpivotViewCustomButton[]",
+      "targetProperty": null,
+      "transformation": "Target sample customButtonCount=0; no verified custom button mapping.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No non-empty target sample."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "custom buttons"
+    },
+    {
+      "mappingId": "VIEW-012",
+      "sourceType": "cloudpivotViewTargetStructure",
+      "sourceProperty": "CloudPivot list permissions",
+      "targetType": "cloudpivotViewListPermission",
+      "targetProperty": null,
+      "transformation": "Target list permissions not exposed in API/ZIP sample; cannot map or verify.",
+      "prerequisites": [
+        "Obtain source global list/view config if required; current evidence only component-level",
+        "Verify target view save/export with query.get(PC/APP)"
+      ],
+      "dependencies": [
+        "CloudPivot view address_pool sample (read-only)",
+        "source global view config: not found"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/view-schema.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json"
+      ],
+      "testCases": [
+        "test_view_mapping_marks_unexposed_permissions_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "not exposed by query.get/ZIP"
+    }
+  ]
+}

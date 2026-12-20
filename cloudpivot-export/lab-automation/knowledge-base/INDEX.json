@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T10:55:40.079Z",
+  "title": "云枢8.6.51迁移配置知识库入口",
+  "entryPoints": {
+    "projectRules": "../../AGENTS.md",
+    "taskList": "../../TASKS.json",
+    "progress": "../../PROGRESS.json",
+    "evidence": "../../EVIDENCE_INDEX.json",
+    "validationMatrix": "../../VALIDATION_MATRIX.json",
+    "masterPlan": "../integration/BATCH_EXPERIMENT_MASTER_PLAN.json",
+    "masterPlanReadable": "../integration/BATCH_EXPERIMENT_MASTER_PLAN.md",
+    "acceptance": "../integration/MODULE_ACCEPTANCE.json"
+  },
+  "modules": [
+    {
+      "module": "01-controls",
+      "workdir": "../agents/01-controls",
+      "accepted": true,
+      "files": [
+        "control-registry.json",
+        "control-property-matrix.json",
+        "control-creation-library.json",
+        "control-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "needs_dependency",
+        "sample_verified",
+        "save_verified",
+        "static_verified"
+      ]
+    },
+    {
+      "module": "02-relations",
+      "workdir": "../agents/02-relations",
+      "accepted": true,
+      "files": [
+        "relation-config-library.json",
+        "relation-filter-schema.json",
+        "relation-field-mapping.json",
+        "subtable-config-library.json",
+        "eteams-relation-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "needs_dependency",
+        "not_verified",
+        "sample_verified",
+        "save_verified",
+        "static_verified"
+      ]
+    },
+    {
+      "module": "03-forms",
+      "workdir": "../agents/03-forms",
+      "accepted": true,
+      "files": [
+        "form-config-library.json",
+        "form-behavior-matrix.json",
+        "formula-library.json",
+        "validation-library.json",
+        "form-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "needs_dependency",
+        "sample_verified",
+        "save_verified",
+        "static_verified"
+      ]
+    },
+    {
+      "module": "04-workflows",
+      "workdir": "../agents/04-workflows",
+      "accepted": true,
+      "files": [
+        "workflow-config-library.json",
+        "workflow-node-schema.json",
+        "participant-mapping.json",
+        "condition-mapping.json",
+        "field-permission-mapping.json",
+        "eteams-workflow-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "needs_dependency",
+        "sample_verified",
+        "static_verified"
+      ]
+    },
+    {
+      "module": "05-rules-views",
+      "workdir": "../agents/05-rules-views",
+      "accepted": true,
+      "files": [
+        "view-config-library.json",
+        "business-rule-library.json",
+        "data-rule-library.json",
+        "calculation-rule-library.json",
+        "actionflow-library.json",
+        "automation-library.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "needs_dependency",
+        "sample_verified"
+      ]
+    },
+    {
+      "module": "06-automation",
+      "workdir": "../agents/06-automation",
+      "accepted": true,
+      "files": [
+        "api-registry.json",
+        "dependency-graph.json",
+        "validation-schema.json",
+        "experiment-runner.py",
+        "report.md"
+      ],
+      "statusesSeen": [
+        "sample_verified"
+      ]
+    }
+  ],
+  "quickLookup": [
+    {
+      "question": "有哪些控件及属性？",
+      "use": "../agents/01-controls/control-registry.json; control-property-matrix.json; control-creation-library.json"
+    },
+    {
+      "question": "关联字段/子表/合同台账4类明细怎么映射？",
+      "use": "../agents/02-relations/relation-config-library.json; subtable-config-library.json; eteams-relation-mapping.json"
+    },
+    {
+      "question": "显隐/必填/只读/公式/校验？",
+      "use": "../agents/03-forms/form-behavior-matrix.json; formula-library.json; validation-library.json"
+    },
+    {
+      "question": "泛微流程到云枢Workflow映射？",
+      "use": "../agents/04-workflows/eteams-workflow-mapping.json; participant-mapping.json; condition-mapping.json"
+    },
+    {
+      "question": "视图/业务规则/数据规则？",
+      "use": "../agents/05-rules-views/view-config-library.json; business-rule-library.json; data-rule-library.json"
+    },
+    {
+      "question": "本地验证与差分？",
+      "use": "../agents/06-automation/experiment-runner.py; validation-schema.json; dependency-graph.json"
+    }
+  ],
+  "hardBoundaries": [
+    "static_verified/sample_verified不等于save/export/import/runtime_verified",
+    "本轮无runtime_verified/import_verified；Batch1特定草稿保存与导出39/39通过不等于全部控件运行时通过",
+    "所有写入待用户一次批量授权，仅cplab_exp_01；不得发布/删除/通知/真实审批"
+  ],
+  "gaps": [
+    "Workflow写API未确认",
+    "表单事件/计算规则/动作流/定时任务缺少真实结构",
+    "条件/过滤/映射/校验非空表达式样本不足",
+    "合同台账四类跨表明细云枢等价实现未验证",
+    "Chrome DevTools MCP list_pages超时，本轮无在线采集"
+  ]
+}

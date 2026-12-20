@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-permissions-index",
+  "applicableVersion": "8.6.51",
+  "title": "权限索引（字段权限 / 发起范围 / 管理员 / 列表权限）",
+  "summary": {
+    "permissionFeatures": 4,
+    "byStatus": {
+      "sample_verified": 2,
+      "not_verified": 2
+    }
+  },
+  "permissionFeatures": [
+    {
+      "featureId": "CP-PERM-01",
+      "featureName": "流程节点字段权限（propertyPermissions）",
+      "verificationStatus": "sample_verified"
+    },
+    {
+      "featureId": "CP-PERM-02",
+      "featureName": "流程管理员（list_workflow_admin）",
+      "verificationStatus": "sample_verified"
+    },
+    {
+      "featureId": "CP-PERM-03",
+      "featureName": "应用包 manifest 权限（manifest.permissions）",
+      "verificationStatus": "not_verified"
+    },
+    {
+      "featureId": "CP-PERM-04",
+      "featureName": "表单/数据权限配置",
+      "verificationStatus": "not_verified"
+    }
+  ],
+  "workflowFieldPermission": {
+    "sample": "address_pool 每节点 11 字段; Activity2 visible 11/editable 11/required 0; Activity3 editable 0",
+    "path": "workflow get_draft → nodes[].propertyPermissions[] / enforcePermissions? (见 workflow-full.json)"
+  },
+  "originatePermission": {
+    "sample": "1 条组织范围：部门 美霖创服；pcOriginate/mobileOriginate=true"
+  },
+  "workflowAdmin": {
+    "sample": "0"
+  },
+  "listPermissions": {
+    "status": "not_exposed",
+    "reason": "query.get(PC/APP) 与 ZIP 均未暴露; manifest.permissions=null 且无 ACL 文件"
+  },
+  "unverified": [
+    "列表权限",
+    "表单/数据级权限",
+    "权限运行时生效未验证"
+  ]
+}

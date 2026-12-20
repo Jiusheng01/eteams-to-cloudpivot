@@ -1,0 +1,633 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "cloudpivot-migration-security-gate",
+  "target": {
+    "origin": "https://cloudpivot.example.invalid",
+    "allowed_hosts": [
+      "cloudpivot.example.invalid"
+    ],
+    "allowed_schemes": [
+      "https"
+    ],
+    "allow_non_default_port": false
+  },
+  "laboratory": {
+    "app_code": "cplab_exp_01",
+    "namespace": "lab0"
+  },
+  "execution_defaults": {
+    "default_dry_run": true,
+    "require_lab_only_for_write": true
+  },
+  "api": {
+    "allowed_methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "api": "app/apppackage/get",
+        "access": "read",
+        "kind": "read.app.get"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/trees",
+        "access": "read",
+        "kind": "read.app.trees"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list",
+        "access": "read",
+        "kind": "read.app.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list_all",
+        "access": "read",
+        "kind": "read.app.list_all"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list_all_group",
+        "access": "read",
+        "kind": "read.app.list_all_group"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list_relatives",
+        "access": "read",
+        "kind": "read.app.list_relatives"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list_page",
+        "access": "read",
+        "kind": "read.app.list_page"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/list_page_v2",
+        "access": "read",
+        "kind": "read.app.list_page_v2"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/dependencies",
+        "access": "read",
+        "kind": "read.app.dependencies"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/recycle/list",
+        "access": "read",
+        "kind": "read.app.recycle_list"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/appPackage",
+        "access": "read",
+        "kind": "read.app.package"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/get",
+        "access": "read",
+        "kind": "read.appgroup.get"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list",
+        "access": "read",
+        "kind": "read.appgroup.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list/v2",
+        "access": "read",
+        "kind": "read.appgroup.list_v2"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list_find",
+        "access": "read",
+        "kind": "read.appgroup.list_find"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list_page",
+        "access": "read",
+        "kind": "read.appgroup.list_page"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list_page_v2",
+        "access": "read",
+        "kind": "read.appgroup.list_page_v2"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/list_app_by_group",
+        "access": "read",
+        "kind": "read.appgroup.list_app"
+      },
+      {
+        "method": "GET",
+        "api": "app/appgroup/exist_app",
+        "access": "read",
+        "kind": "read.appgroup.exist_app"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizmodels/get_all",
+        "access": "read",
+        "kind": "read.model.get_all"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizmodels/get_summary",
+        "access": "read",
+        "kind": "read.model.get_summary"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizmodels/list",
+        "access": "read",
+        "kind": "read.model.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizproperty/list",
+        "access": "read",
+        "kind": "read.property.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizproperty/quote/list",
+        "access": "read",
+        "kind": "read.property.quote_list"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizsheet/list",
+        "access": "read",
+        "kind": "read.form.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizsheet/get",
+        "access": "read",
+        "kind": "read.form.get"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizsheet/history",
+        "access": "read",
+        "kind": "read.form.history"
+      },
+      {
+        "method": "GET",
+        "api": "app/businessrule/get",
+        "access": "read",
+        "kind": "read.businessrule.get"
+      },
+      {
+        "method": "GET",
+        "api": "app/businessrule/list_by_schemacode",
+        "access": "read",
+        "kind": "read.businessrule.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/businessrule/list_history_exclude_content",
+        "access": "read",
+        "kind": "read.businessrule.history"
+      },
+      {
+        "method": "GET",
+        "api": "app/bizdatarule/list",
+        "access": "read",
+        "kind": "read.datarule.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/query/get",
+        "access": "read",
+        "kind": "read.query.get"
+      },
+      {
+        "method": "GET",
+        "api": "app/query/list",
+        "access": "read",
+        "kind": "read.query.list"
+      },
+      {
+        "method": "GET",
+        "api": "app/query/dependencies",
+        "access": "read",
+        "kind": "read.query.dependencies"
+      },
+      {
+        "method": "GET",
+        "api": "app/custom/page/get",
+        "access": "read",
+        "kind": "read.custom_page.get"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/list",
+        "access": "read",
+        "kind": "read.workflow.list"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/get_draft",
+        "access": "read",
+        "kind": "read.workflow.get_draft"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/get_header",
+        "access": "read",
+        "kind": "read.workflow.get_header"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/get_published",
+        "access": "read",
+        "kind": "read.workflow.get_published"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/list_history",
+        "access": "read",
+        "kind": "read.workflow.list_history"
+      },
+      {
+        "method": "GET",
+        "api": "workflow/list_permission",
+        "access": "read",
+        "kind": "read.workflow.list_permission"
+      },
+      {
+        "method": "GET",
+        "api": "runtime/business_rule/list_by_schemacode",
+        "access": "read",
+        "kind": "read.runtime.businessrule_list"
+      },
+      {
+        "method": "GET",
+        "api": "runtime/workflow/get_wfActivity_bySchemaCode",
+        "access": "read",
+        "kind": "read.runtime.workflow_activity"
+      },
+      {
+        "method": "GET",
+        "api": "system/checkUserCreateAppPerm",
+        "access": "read",
+        "kind": "read.system.permission"
+      },
+      {
+        "method": "GET",
+        "api": "app/apppackage/export",
+        "access": "read",
+        "kind": "read.app.export"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizsheet/history",
+        "access": "read",
+        "kind": "read.form.history"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/export",
+        "access": "read",
+        "kind": "read.app.export"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/validate",
+        "access": "read",
+        "kind": "read.workflow.validate"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/simulate",
+        "access": "read",
+        "kind": "read.workflow.simulate"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizmodels/create",
+        "access": "write",
+        "kind": "write.model.create"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizmodels/update",
+        "access": "write",
+        "kind": "write.model.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizmodels/logical_delete",
+        "access": "write",
+        "kind": "cleanup.model.delete"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizmodels/update_summary",
+        "access": "write",
+        "kind": "write.model.update_summary"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizproperty/create",
+        "access": "write",
+        "kind": "write.property.create"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizproperty/update",
+        "access": "write",
+        "kind": "write.property.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizproperty/publish",
+        "access": "write",
+        "kind": "write.property.publish"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizproperty/logical_delete",
+        "access": "write",
+        "kind": "cleanup.property.delete"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizsheet/update",
+        "access": "write",
+        "kind": "write.bizsheet.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/businessrule/create",
+        "access": "write",
+        "kind": "write.businessrule.create"
+      },
+      {
+        "method": "POST",
+        "api": "app/businessrule/update",
+        "access": "write",
+        "kind": "write.businessrule.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/businessrule/publish",
+        "access": "write",
+        "kind": "write.businessrule.publish"
+      },
+      {
+        "method": "POST",
+        "api": "app/businessrule/logical_delete",
+        "access": "write",
+        "kind": "cleanup.businessrule.delete"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizdatarule/create",
+        "access": "write",
+        "kind": "write.datarule.create"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizdatarule/update",
+        "access": "write",
+        "kind": "write.datarule.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/bizdatarule/logical_delete",
+        "access": "write",
+        "kind": "cleanup.datarule.delete"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/create",
+        "access": "write",
+        "kind": "write.workflow.create"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/update",
+        "access": "write",
+        "kind": "write.workflow.update"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/update_header",
+        "access": "write",
+        "kind": "write.workflow.update_header"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/publish",
+        "access": "write",
+        "kind": "write.workflow.publish"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/delete",
+        "access": "write",
+        "kind": "cleanup.workflow.delete"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/create_permission",
+        "access": "write",
+        "kind": "write.workflow.permission"
+      },
+      {
+        "method": "POST",
+        "api": "workflow/delete_permission",
+        "access": "write",
+        "kind": "write.workflow.permission"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/import",
+        "access": "write",
+        "kind": "write.import.package"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/check",
+        "access": "write",
+        "kind": "write.import.check"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/publish",
+        "access": "write",
+        "kind": "write.app.publish"
+      },
+      {
+        "method": "POST",
+        "api": "system/permission/update_function",
+        "access": "write",
+        "kind": "write.permission.function"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/update",
+        "access": "write",
+        "kind": "write.app.update"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/physically_delete",
+        "access": "write",
+        "kind": "cleanup.app.delete"
+      },
+      {
+        "method": "POST",
+        "api": "app/apppackage/recycle/restore",
+        "access": "write",
+        "kind": "cleanup.app.restore"
+      },
+      {
+        "method": "POST",
+        "api": "app/query/update",
+        "access": "write",
+        "kind": "write.query.update"
+      }
+    ],
+    "forbidden_api_segments": [
+      "notify",
+      "notification",
+      "approval",
+      "approve",
+      "webhook",
+      "external",
+      "sms",
+      "wechat",
+      "dingtalk",
+      "im/send",
+      "message/send"
+    ]
+  },
+  "resources": {
+    "allowed_resource_types": [
+      "model",
+      "property",
+      "form",
+      "bizsheet",
+      "view",
+      "workflow",
+      "businessrule",
+      "datarule",
+      "query",
+      "page",
+      "report",
+      "app",
+      "apppackage"
+    ],
+    "global_resource_types": [
+      "global",
+      "globalconfig",
+      "globalsetting",
+      "system",
+      "systemconfig",
+      "tenant",
+      "tenantconfig",
+      "appgroup",
+      "appgroupconfig",
+      "organization",
+      "role",
+      "permission",
+      "dictionary",
+      "dict",
+      "datasource",
+      "notifytemplate",
+      "approvaltemplate",
+      "externalservice"
+    ]
+  },
+  "request": {
+    "dangerous_global_keys": [
+      "global",
+      "isglobal",
+      "isglobalconfig",
+      "globalconfig",
+      "globalconfigs",
+      "globalsetting",
+      "globalsettings",
+      "systemconfig",
+      "systemsettings",
+      "tenantconfig",
+      "organizationconfig",
+      "appgroupid",
+      "appgroupcode"
+    ],
+    "notification_key_tokens": [
+      "notify",
+      "notification",
+      "notifytemplate",
+      "sendmessage",
+      "messagepush",
+      "pushmessage",
+      "wechat",
+      "wecom",
+      "dingtalk",
+      "sms",
+      "emailnotify",
+      "mailnotify"
+    ],
+    "approval_key_tokens": [
+      "approval",
+      "approve",
+      "approver",
+      "approvalflow",
+      "approvalstatus"
+    ],
+    "external_service_key_tokens": [
+      "webhook",
+      "callbackurl",
+      "externalurl",
+      "externalservice",
+      "externalserviceurl",
+      "thirdparty",
+      "3rdparty",
+      "httpclient",
+      "outboundrequest",
+      "remoteurl",
+      "integrationservice",
+      "apiendpointurl"
+    ],
+    "auto_trigger_key_tokens": [
+      "autotrigger",
+      "autostart",
+      "autorun",
+      "autoexecute",
+      "autopublish",
+      "schedule",
+      "scheduler",
+      "cron",
+      "timer",
+      "recurrence",
+      "automatic",
+      "trigger"
+    ]
+  },
+  "import": {
+    "max_members": 2000,
+    "max_total_uncompressed": 52428800,
+    "max_single_member": 10485760,
+    "max_compression_ratio": 200,
+    "max_json_depth": 40
+  }
+}

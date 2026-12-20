@@ -1,0 +1,3969 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:32:33",
+ "summary": {
+  "relationKinds": 15,
+  "note": "属性定义来自 normalized fields[].relation 结构化对象与 rawConfig 原始键，均为真实样本统计（非 schema）。"
+ },
+ "subTableControlProperties": {
+  "new": {
+   "bindLinkToDataSet": 12,
+   "componentKey": 12,
+   "content": 12,
+   "datasetDft": 12,
+   "describe": 12,
+   "disableEdit": 12,
+   "display": 12,
+   "express": 12,
+   "fieldId": 12,
+   "flow": 12,
+   "footerEnabled": 12,
+   "formId": 12,
+   "hideDatasetTopBtns": 12,
+   "isDefault": 12,
+   "isHideTitle": 12,
+   "layout": 12,
+   "mode": 12,
+   "name": 12,
+   "notTransformField": 12,
+   "pageMode": 12,
+   "pageSize": 12,
+   "placeholder": 12,
+   "readOnly": 12,
+   "required": 12,
+   "searchCategory": 12,
+   "showDataCount": 12,
+   "showFilterSubOpt": 12,
+   "showFilterVarFields": 12,
+   "showTopOperatBtnConfig": 12,
+   "size": 12,
+   "tableField": 12,
+   "title": 12,
+   "titleEnabled": 12,
+   "titleLayout": 12,
+   "topOperatBtns": 12,
+   "type": 12,
+   "url": 12,
+   "workflowSource": 12,
+   "cardLayout": 11,
+   "checkboxDisabledSet": 11,
+   "comButton": 11,
+   "dataset": 11,
+   "docs": 11,
+   "eventGroup": 11,
+   "field": 11,
+   "filter": 11,
+   "filterHash": 11,
+   "filterIsNull": 11,
+   "hideForNoData": 11,
+   "imageMode": 11,
+   "intervalTime": 11,
+   "order": 11,
+   "picDftSet": 11,
+   "picField": 11,
+   "picSize": 11,
+   "searchConditions": 11,
+   "searchModel": 11,
+   "speed": 11,
+   "switchEffect": 11,
+   "version": 11,
+   "hasCssCache": 7,
+   "customPage": 5,
+   "customPageSize": 5,
+   "rootStr": 5,
+   "showQuickOrder": 1,
+   "subTitle": 1
+  },
+  "old": {
+   "title": 7,
+   "orderContent": 7,
+   "showNumCount": 7,
+   "filterIsNull": 7,
+   "formName": 7,
+   "componentKey": 7,
+   "objectId": 7,
+   "filterParams": 7,
+   "order": 7,
+   "fieldId": 7,
+   "formId": 7,
+   "filterQueryParams": 7,
+   "smodule": 7,
+   "conditionOperate": 7,
+   "index": 7,
+   "isFilterSub": 7,
+   "isShow": 7,
+   "titleLayout": 7,
+   "formEntity": 7,
+   "describe": 7,
+   "position": 7,
+   "tempId": 7,
+   "sformId": 7,
+   "workflowId": 7,
+   "fieldIds": 7
+  },
+  "newKeyCount": 66,
+  "oldKeyCount": 25
+ },
+ "items": [
+  {
+   "relationKind": "external_related_detail",
+   "controlType": "FormComponent",
+   "fieldCount": 235,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "external_related_detail",
+      "external_related_detail"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "str"
+     ],
+     "examples": [
+      "3155597513032468371",
+      "7962678682880711187"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "地址池",
+      "合同台账"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"filterFormDatas\":[{\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId\":\"14755975256386196…",
+      "{\"filterFormDatas\":[{\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId\":\"79626786828848111…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"1004390093957210176\",\"filterFormDatas\":[{\"freezeComponentKey\":\"Text@1475597525638619624\",\"term\":\"eq\",\"sourceT…",
+      "{\"formId\":\"1004390093957210176\",\"filterFormDatas\":[{\"freezeComponentKey\":\"Text@7962678682884811189\",\"term\":\"eq\",\"sourceT…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"1475597544833619637_地址状态\", \"1475846922244230589_公司类型\", \"1475597525638619625_签约日期\", \"1475597544833619636_截止日期\"]",
+      "[\"7962678682884811190_公司类型\", \"1476142398771262921_核收金额\", \"7962678682884911198_到期日期\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "list"
+     ],
+     "examples": [
+      "[\"100000000_标题\", \"100000001_类型\"]",
+      "[\"100000000_标题\", \"100000001_类型\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"100000000_标题-true*\", \"100000001_类型-true*\", \"3505598182371259595_地址区域(一级)-false\", \"3505598182371259596_地址区域(二级)-false\",…",
+      "[\"100000000_标题-true*\", \"100000001_类型-true*\", \"3505598182371259595_地址区域(一级)-false\", \"3505598182371259596_地址区域(二级)-false\",…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "dict"
+     ],
+     "examples": [
+      "{\"component\": {\"key\": \"FormComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"地址编号（新池）\", \"key\": \"7965910858419…",
+      "{\"component\": {\"key\": \"FormComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"地址编号（原池）\", \"key\": \"7965910858419…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "str"
+     ],
+     "examples": [
+      "name",
+      "name"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.sformId",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "3155597513032468371",
+      "7962678682880711187"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.sformId | rawConfig.rawConfig.sformId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1004390093957210176",
+      "1004390093957210176"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"filterFormDatas\":[{\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId…",
+      "{\"filterFormDatas\":[{\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"1004390093957210176\",\"filterFormDatas\":[{\"freezeComponentKey\":\"Text@1475597525638619624\",…",
+      "{\"formId\":\"1004390093957210176\",\"filterFormDatas\":[{\"freezeComponentKey\":\"Text@7962678682884811189\",…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.conditionOperate",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.conditionOperate | rawConfig.rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.fieldIds",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"1475597544833619637_地址状态\", \"1475846922244230589_公司类型\", \"1475597525638619625_签约日期\", \"14755975448336…",
+      "[\"7962678682884811190_公司类型\", \"1476142398771262921_核收金额\", \"7962678682884911198_到期日期\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.fieldIds | rawConfig.rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.columnFields",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"100000000_标题-true*\", \"100000001_类型-true*\", \"3505598182371259595_地址区域(一级)-false\", \"3505598182371259…",
+      "[\"100000000_标题-true*\", \"100000001_类型-true*\", \"3505598182371259595_地址区域(一级)-false\", \"3505598182371259…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.columnFields | rawConfig.rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 235,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "FormComponent",
+      "FormComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 168,
+     "presentRatio": 0.715,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"100000000_标题\", \"100000001_类型\"]",
+      "[\"100000000_标题\", \"100000001_类型\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.dataTitle",
+     "presentCount": 157,
+     "presentRatio": 0.668,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "name",
+      "name"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.dataTitle | rawConfig.rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateMultiple",
+     "presentCount": 51,
+     "presentRatio": 0.217,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateMultiple | rawConfig.rawConfig.relateMultiple",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateField",
+     "presentCount": 17,
+     "presentRatio": 0.072,
+     "dataTypes": [
+      "dict"
+     ],
+     "examples": [
+      "{\"component\": {\"key\": \"FormComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"地址编号（新池）\", \"…",
+      "{\"component\": {\"key\": \"FormComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"地址编号（原池）\", \"…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateField | rawConfig.rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "CustomerComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"types\":[{\"term\":\"eq\",\"sourceType\":\"constant\",\"selectedOptions\":[],\"com_key\":\"type\",\"ids\":[\"7822489027052008279\",\"23724…",
+      "{\"types\": [{\"sourceType\": \"constant\", \"ids\": [\"2372488965224692623\", \"7822489027052008279\", \"4732488968371878197\", \"2372…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"1297221350659776512\"}",
+      "{\"formId\":\"1326513272365154304\",\"types\":[{\"freezeComponentKey\":\"type@type\",\"term\":\"eq\",\"sourceType\":\"constant\",\"content\"…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType",
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType",
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"customerName_客户名称\", \"createTime_创建时间\"]",
+      "[\"customerName_客户名称\", \"createTime_创建时间\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType",
+      "dict"
+     ],
+     "examples": [
+      "{\"component\": {\"key\": \"CustomerComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"关联中介\", \"key\": \"7962678682884…",
+      "{\"component\": {\"key\": \"CustomerComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"关联中介\", \"key\": \"7962678682884…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1004390093957210176",
+      "1013989332945960980"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"types\":[{\"term\":\"eq\",\"sourceType\":\"constant\",\"selectedOptions\":[],\"com_key\":\"type\",\"ids\":[\"7822489…",
+      "{\"types\": [{\"sourceType\": \"constant\", \"ids\": [\"2372488965224692623\", \"7822489027052008279\", \"4732488…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"1297221350659776512\"}",
+      "{\"formId\":\"1326513272365154304\",\"types\":[{\"freezeComponentKey\":\"type@type\",\"term\":\"eq\",\"sourceType\":…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [
+      "[\"customerName_客户名称\", \"createTime_创建时间\"]",
+      "[\"customerName_客户名称\", \"createTime_创建时间\"]"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 138,
+     "presentRatio": 0.793,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "CustomerComponent",
+      "CustomerComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 111,
+     "presentRatio": 0.638,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateField",
+     "presentCount": 80,
+     "presentRatio": 0.46,
+     "dataTypes": [
+      "dict"
+     ],
+     "examples": [
+      "{\"component\": {\"key\": \"CustomerComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"关联中介\", \"…",
+      "{\"component\": {\"key\": \"CustomerComponent\"}, \"isField\": true, \"isMultiple\": false, \"title\": \"关联中介\", \"…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateField | rawConfig.rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateMultiple",
+     "presentCount": 27,
+     "presentRatio": 0.155,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateMultiple | rawConfig.rawConfig.relateMultiple",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.conditionOperate",
+     "presentCount": 22,
+     "presentRatio": 0.126,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.conditionOperate | rawConfig.rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "Task",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.sformId",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.sformId | rawConfig.rawConfig.sformId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "Task",
+      "Task"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "Document",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "Document",
+      "Document"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "ClueComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "ClueComponent",
+      "ClueComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "ContactComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 14,
+     "presentRatio": 0.08,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "ContactComponent",
+      "ContactComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateMultiple",
+     "presentCount": 5,
+     "presentRatio": 0.029,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateMultiple | rawConfig.rawConfig.relateMultiple",
+     "verificationLevel": "cross_sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "ChanceComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "ChanceComponent",
+      "ChanceComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "ActivityComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "ActivityComponent",
+      "ActivityComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "QuoteComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "QuoteComponent",
+      "QuoteComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "CompetitorComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true",
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "CompetitorComponent",
+      "CompetitorComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "WorkreportComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "WorkreportComponent",
+      "WorkreportComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "AttendComponent",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation",
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType",
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786",
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 3,
+     "presentRatio": 0.017,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "AttendComponent",
+      "AttendComponent"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 2,
+     "presentRatio": 0.011,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.relateMultiple",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateMultiple | rawConfig.rawConfig.relateMultiple",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "RelateBrowser",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "RelateBrowser"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "other_relation",
+   "controlType": "RelateTag",
+   "fieldCount": 174,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "other_relation"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1349164083858038786"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "true"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 1,
+     "presentRatio": 0.006,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "RelateTag"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "sample_verified"
+    }
+   ]
+  },
+  {
+   "relationKind": "related_workflow",
+   "controlType": "Workflow",
+   "fieldCount": 14,
+   "properties": [
+    {
+     "name": "kind",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "related_workflow",
+      "related_workflow"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.kind | rawConfig.kind",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormId",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "str"
+     ],
+     "examples": [
+      "1257455489576574992",
+      "1257455489576574992"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormId | rawConfig.targetFormId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "targetFormName",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "立项申请单",
+      "立项申请单"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.targetFormName | rawConfig.targetFormName",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterParams",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"filterFormDatas\":[{\"term\":\"like\",\"sourceType\":\"variable\",\"sourceFile\":\"925789563693269000\",\"format\":\"yyyy-MM\",\"fieldId…",
+      "{\"flowStatuss\":[{\"term\":\"eq\",\"sourceType\":\"constant\",\"selectedOptions\":[],\"ids\":[\"finish\"]}]}"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterParams | rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "filterQueryParams",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"925789563693268992\",\"filterFormDatas\":[{\"freezeComponentKey\":\"DateComponent@1332066862653243393\",\"term\":\"like…",
+      "{\"formId\":\"1263017721421643794\",\"flowStatuss\":[{\"freezeComponentKey\":\"flowStatus@flowStatus\",\"term\":\"eq\",\"sourceType\":\"c…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.filterQueryParams | rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "conditionOperate",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.conditionOperate | rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAllFormData",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAllFormData | rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "fieldIds",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.fieldIds | rawConfig.fieldIds",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "selectColumn",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType",
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.selectColumn | rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "columnFields",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.columnFields | rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "relateField",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.relateField | rawConfig.relateField",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "dataTitle",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "NoneType"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.dataTitle | rawConfig.dataTitle",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "isAddForRelation",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.isAddForRelation | rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.sformId",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1257455489576574992",
+      "1257455489576574992"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.sformId | rawConfig.rawConfig.sformId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.formId",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "1257851786304274433",
+      "1343952501802696705"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.formId | rawConfig.rawConfig.formId",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterParams",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"filterFormDatas\":[{\"term\":\"like\",\"sourceType\":\"variable\",\"sourceFile\":\"925789563693269000\",\"format…",
+      "{\"flowStatuss\":[{\"term\":\"eq\",\"sourceType\":\"constant\",\"selectedOptions\":[],\"ids\":[\"finish\"]}]}"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterParams | rawConfig.rawConfig.filterParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.filterQueryParams",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "dict",
+      "str"
+     ],
+     "examples": [
+      "{\"formId\":\"925789563693268992\",\"filterFormDatas\":[{\"freezeComponentKey\":\"DateComponent@1332066862653…",
+      "{\"formId\":\"1263017721421643794\",\"flowStatuss\":[{\"freezeComponentKey\":\"flowStatus@flowStatus\",\"term\":…"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.filterQueryParams | rawConfig.rawConfig.filterQueryParams",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.conditionOperate",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "and",
+      "and"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.conditionOperate | rawConfig.rawConfig.conditionOperate",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAddForRelation",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "bool",
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAddForRelation | rawConfig.rawConfig.isAddForRelation",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.columnFields",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.columnFields | rawConfig.rawConfig.columnFields",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.componentKey",
+     "presentCount": 14,
+     "presentRatio": 1.0,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "Workflow",
+      "Workflow"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.componentKey | rawConfig.rawConfig.componentKey",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.relateMultiple",
+     "presentCount": 8,
+     "presentRatio": 0.571,
+     "dataTypes": [
+      "str"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.relateMultiple | rawConfig.rawConfig.relateMultiple",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.isAllFormData",
+     "presentCount": 6,
+     "presentRatio": 0.429,
+     "dataTypes": [
+      "bool"
+     ],
+     "examples": [
+      "false",
+      "false"
+     ],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.isAllFormData | rawConfig.rawConfig.isAllFormData",
+     "verificationLevel": "cross_sample_verified"
+    },
+    {
+     "name": "rawConfig.selectColumn",
+     "presentCount": 4,
+     "presentRatio": 0.286,
+     "dataTypes": [
+      "list"
+     ],
+     "examples": [],
+     "jsonPath": "normalized/forms/*/fields[].relation.rawConfig.selectColumn | rawConfig.rawConfig.selectColumn",
+     "verificationLevel": "cross_sample_verified"
+    }
+   ]
+  }
+ ]
+}

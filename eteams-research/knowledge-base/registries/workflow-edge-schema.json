@@ -1,0 +1,135 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:44:53",
+ "summary": {
+  "totalLinks": 301,
+  "conditional": 34,
+  "default": 39,
+  "reject": 0,
+  "addActionLinks": 0,
+  "distinctForms": 66
+ },
+ "schema": {
+  "node": "links[].source / links[].target 为节点 ID（数字字符串）；nodeId 与 XML 图形节点一一对应",
+  "edge": {
+   "linkId": "string",
+   "linkName": "string（source名 至 target名）",
+   "hasCondition": "boolean",
+   "isDefault": "boolean 默认出口（条件均不满足时走）",
+   "isReject": "boolean 退回出口",
+   "orderId": "string 排序",
+   "conditionKey": "string 条件集 key",
+   "conditions": "array<{conditionId, conditionCn, conditionName, sqlwhere, source}>",
+   "raw": "流程图 XML 边属性（edge/parent/value/id/source/target/isDefault/isReject/conditionKey/orderId/hasCondition/hasAddAction/linkConditionInfo/linkTipsInfo/style 等）"
+  },
+  "config": "links[].config = {linkSet, linkMore, conditionSet, conditionList} 原始响应（出口设置/更多设置/条件集/条件列表）",
+  "indexes": "workflow.dependency-map.json 中的 edges/条件索引与节点连线表 nodeLinks 与 XML 边 ID 完全一致（completeness-report）"
+ },
+ "rawKeys": {
+  "edge": 301,
+  "parent": 301,
+  "linkNameInputValue": 301,
+  "linkId": 301,
+  "id": 301,
+  "source": 301,
+  "target": 301,
+  "isDefault": 301,
+  "defaultColor": 301,
+  "isReject": 301,
+  "orderId": 301,
+  "linkConditionInfo": 301,
+  "hasCondition": 301,
+  "hasAddAction": 301,
+  "hoverColor": 301,
+  "style": 301,
+  "defaultPos": 301,
+  "value": 298,
+  "linkTipsInfo": 285
+ },
+ "samples": [
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312072",
+   "linkName": "通过",
+   "source": "718675503351111688",
+   "target": "718687477844312069",
+   "hasCondition": true,
+   "isDefault": false,
+   "isReject": false,
+   "conditionKey": "718687829877841936",
+   "conditions": [
+    {
+     "conditionId": "718714462991065088",
+     "conditionCn": "(核名是否通过 等于 '是')",
+     "conditionName": "个体核名表 通过",
+     "sqlwhere": null,
+     "source": 2
+    }
+   ]
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312073",
+   "linkName": "未通过",
+   "source": "718675503351111688",
+   "target": "718603768857665541",
+   "hasCondition": true,
+   "isDefault": false,
+   "isReject": false,
+   "conditionKey": "718687894239485959",
+   "conditions": [
+    {
+     "conditionId": "718716825290186788",
+     "conditionCn": "(核名是否通过 等于 '否')",
+     "conditionName": "个体核名表 未通过",
+     "sqlwhere": null,
+     "source": 2
+    }
+   ]
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312074",
+   "linkName": "出口",
+   "source": "718687477844312069",
+   "target": "718687477844312070",
+   "hasCondition": true,
+   "isDefault": false,
+   "isReject": false,
+   "conditionKey": "718715047098228739",
+   "conditions": [
+    {
+     "conditionId": "718715128775491597",
+     "conditionCn": "(设立申请 属于 (任一值) '已完成')",
+     "conditionName": "个体核名表 出口",
+     "sqlwhere": null,
+     "source": 2
+    }
+   ]
+  },
+  {
+   "workflowId": "769530677744697345",
+   "workflowName": "地址池修正表",
+   "linkId": "816989331916382236",
+   "linkName": "异常出口",
+   "source": "770270356973010954",
+   "target": "816989331916382235",
+   "hasCondition": true,
+   "isDefault": false,
+   "isReject": false,
+   "conditionKey": "817004905545162771",
+   "conditions": [
+    {
+     "conditionId": "817005008602988550",
+     "conditionCn": "(新状态(任一行) 等于 '待处理')",
+     "conditionName": "地址池修正表 出口",
+     "sqlwhere": null,
+     "source": 2
+    }
+   ]
+  }
+ ]
+}

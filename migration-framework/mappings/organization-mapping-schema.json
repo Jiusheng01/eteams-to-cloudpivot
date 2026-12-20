@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-organization-schema",
+  "targetPlatformVersion": "8.6.51",
+  "description": "Organization/participant reference mapping schema and rule candidates. IDs/types only; no names, phone numbers, emails, full department trees or user lists are stored.",
+  "privacyPolicy": "Only reference structure and counts. Do not add personal identifiers to this file.",
+  "sourceReferenceModel": {
+    "principalRef": {
+      "type": "string ID only",
+      "kinds": [
+        "user",
+        "department",
+        "group/role",
+        "position",
+        "level"
+      ]
+    },
+    "operatorRuleTypes": [
+      "指定人",
+      "指定部门(属于)",
+      "指定群组(属于)",
+      "指定岗位",
+      "指定职级",
+      "流程发起人",
+      "上级逐级审批",
+      "表单字段(人员)",
+      "所有人",
+      "指定兼职岗位(属于)",
+      "指定岗位(属于)"
+    ],
+    "scopeRef": "unverified"
+  },
+  "targetReferenceModel": {
+    "participantKindsObserved": [
+      "expression",
+      "specifiedUsers"
+    ],
+    "expressionExample": "{Originator}",
+    "specifiedUsersMasked": true,
+    "participantTypeObserved": [
+      "SINGLE_PARTICIPANT",
+      "MULTI_PARTICIPANT"
+    ],
+    "fieldPermissionsPath": "nodes[].propertyPermissions[propertyCode]"
+  },
+  "summary": {
+    "entries": 12,
+    "byClassification": {
+      "transformed": 1,
+      "direct": 1,
+      "unknown": 10
+    },
+    "sourceOperatorGroups": 347,
+    "sourceOperatorRules": 507
+  },
+  "items": [
+    {
+      "mappingId": "ORG-001",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "指定人 (direct specified person)",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "participant.kind=specifiedUsers; participantType=SINGLE_PARTICIPANT or MULTI_PARTICIPANT",
+      "transformation": "Candidate: eteams 指定人 rule -> CloudPivot participant.kind=specifiedUsers with target user IDs. Address_pool Activity3/Activity5 shows masked specifiedUsers.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "Source person IDs are not CloudPivot user IDs; cross-platform identity mapping not collected.",
+        "Deliverables intentionally contain no personal identifiers."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "participant.kind=specifiedUsers; participantType=SINGLE_PARTICIPANT or MULTI_PARTICIPANT"
+    },
+    {
+      "mappingId": "ORG-002",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "流程发起人",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "participant.kind=expression; expression={Originator}",
+      "transformation": "Map eteams 流程发起人 rule -> CloudPivot participant expression {Originator}. Address_pool Activity2 uses this expression.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "Only one expression sample; runtime participant resolution not executed."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "participant.kind=expression; expression={Originator}"
+    },
+    {
+      "mappingId": "ORG-003",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "指定部门(属于)",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "department participant; participantTypes enum unknown",
+      "transformation": "Candidate department participant after mapping department IDs; CloudPivot participant type/enum not verified.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No department participant sample; org identity mapping unavailable."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "department participant; participantTypes enum unknown"
+    },
+    {
+      "mappingId": "ORG-004",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "指定群组(属于)",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "role/group participant candidate",
+      "transformation": "Candidate role/group participant after cross-organization mapping; target structure unverified.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target group participant sample."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "role/group participant candidate"
+    },
+    {
+      "mappingId": "ORG-005",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "指定岗位",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "position participant candidate",
+      "transformation": "Candidate position participant; CloudPivot equivalence unconfirmed.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "position participant candidate"
+    },
+    {
+      "mappingId": "ORG-006",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "指定职级",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "level participant candidate",
+      "transformation": "Candidate level participant; CloudPivot equivalence unconfirmed.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "level participant candidate"
+    },
+    {
+      "mappingId": "ORG-007",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "上级逐级审批",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "dynamic superior approval expression candidate",
+      "transformation": "Candidate dynamic superior chain; target expression/org relation unverified.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target superior-approval sample."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "dynamic superior approval expression candidate"
+    },
+    {
+      "mappingId": "ORG-008",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "所有人",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "all participants candidate",
+      "transformation": "Candidate all-participants rule; target expression/enum unverified.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "all participants candidate"
+    },
+    {
+      "mappingId": "ORG-009",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "表单字段(人员)",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "form staff-field participant expression candidate",
+      "transformation": "Candidate form field based participant; syntax unverified.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "form staff-field participant expression candidate"
+    },
+    {
+      "mappingId": "ORG-010",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "操作组 (reusable operator group)",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "reusable approval group candidate",
+      "transformation": "Candidate reusable operator group; CloudPivot reuse semantics unconfirmed.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "reusable approval group candidate"
+    },
+    {
+      "mappingId": "ORG-011",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "person ID identity mapping",
+      "targetType": "cloudpivotOrganizationReference",
+      "targetProperty": null,
+      "transformation": "Cross-platform person identity mapping is not collected; source person IDs cannot be copied as target IDs.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "No identity directory or mapping table in evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "specifiedUsers[].id (target user id)"
+    },
+    {
+      "mappingId": "ORG-012",
+      "sourceType": "eteamsOrganizationReferenceRule",
+      "sourceProperty": "department / role / position / level IDs",
+      "targetType": "cloudpivotOrganizationReference",
+      "targetProperty": null,
+      "transformation": "Target org tree and ID mapping not collected; only reference shape is documented.",
+      "prerequisites": [
+        "Collect approved target organization references (IDs only, no personal details) and build identity mapping",
+        "Validate participant resolution in target workflow experiment"
+      ],
+      "dependencies": [
+        "target org/user directory reference mapping: not available",
+        "CloudPivot address_pool participant config sample"
+      ],
+      "limitations": [
+        "Org details intentionally not collected."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/participant-mapping.json",
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_organization_mapping_has_no_personal_identifiers",
+        "test_organization_mapping_covers_participant_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "target org unit IDs (unknown)"
+    }
+  ]
+}

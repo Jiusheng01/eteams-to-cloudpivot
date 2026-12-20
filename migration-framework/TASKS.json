@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-20T21:44:53.882765+08:00",
+  "tasks": [
+    {
+      "id": "v3-asset-audit",
+      "status": "completed",
+      "evidence": [
+        "research/ASSET_INVENTORY.json",
+        "research/EXISTING_CAPABILITY_AUDIT.md"
+      ]
+    },
+    {
+      "id": "v3-ir-schema-full",
+      "status": "completed",
+      "evidence": [
+        "artifacts/source-ir/manifest.json",
+        "reports/SOURCE_IR_VALIDATION.json"
+      ]
+    },
+    {
+      "id": "v3-mappings-formula",
+      "status": "completed",
+      "evidence": [
+        "mappings/",
+        "reports/FORMULA_COVERAGE.json"
+      ]
+    },
+    {
+      "id": "v3-security-gate",
+      "status": "completed",
+      "evidence": [
+        "reports/SECURITY_GATE_REPORT.json"
+      ]
+    },
+    {
+      "id": "v3-plan-audit",
+      "status": "completed",
+      "evidence": [
+        "experiments/PLAN_VALIDATION.json"
+      ]
+    },
+    {
+      "id": "v3-live-relations-plan",
+      "status": "completed",
+      "evidence": [
+        "reports/LIVE_EXPERIMENT_VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "v3-cli",
+      "status": "completed",
+      "evidence": [
+        "src/eteams_to_cloudpivot/cli/main.py"
+      ]
+    },
+    {
+      "id": "v3-security-replay-followup",
+      "status": "completed",
+      "evidence": [
+        "reports/SECURITY_REPLAY.json"
+      ],
+      "note": "all 53 replay allowed after dormant workflow design mode + server-confirmed subtable schema allowlist; 60 security tests"
+    },
+    {
+      "id": "v3-import-verification",
+      "status": "blocked",
+      "note": "no isolated import destination"
+    },
+    {
+      "id": "v3-runtime-business-equivalence",
+      "status": "completed",
+      "note": "contract-ledger four related panels L7/L8 defined cases passed on ceshi01; see reports/L7_RUNTIME_EQUIVALENCE.json; other runtime modules / workflow not done"
+    },
+    {
+      "id": "v3-legacy-related-panels",
+      "status": "completed",
+      "evidence": [
+        "artifacts/source-ir/forms/biaoge/7962678682880711187.json",
+        "reports/SOURCE_IR_VALIDATION.json"
+      ],
+      "note": "7 old SubTableControl panels restored; contract ledger four present with six display columns each"
+    },
+    {
+      "id": "v3-query-display-columns",
+      "status": "completed",
+      "evidence": [
+        "reports/QUERY_LIST_CONFIRMATION.json",
+        "artifacts/runs/RUN-20261219-QUERY-DISPLAY"
+      ],
+      "note": "4/4 default queries configured with six source titles and readback matched; runtime not tested"
+    },
+    {
+      "id": "v3-runtime-query-api-probe",
+      "status": "completed",
+      "evidence": [
+        "reports/RUNTIME_QUERY_PROBE.json"
+      ],
+      "note": "accepted runtime query/list body found after publish: schemaCode/queryCode/clientType/current/size/condition=\"\" -> 200 errcode0, totalElements=0. Form save payload still unresolved."
+    },
+    {
+      "id": "v3-app-publish-probe",
+      "status": "completed",
+      "evidence": [
+        "reports/APP_PUBLISH_PROBE.json",
+        "experiments/APP_PUBLISH_PROBE_PLAN.json",
+        "experiments/CLEANUP_PROBE_CONTROLS_PLAN.json"
+      ],
+      "note": "App publish succeeded after publishing lab_rel_pay 20/20 fields: 7/7 models, 7/7 forms, 1/1 workflow published"
+    },
+    {
+      "id": "v3-publish-pay-fields",
+      "status": "completed",
+      "evidence": [
+        "artifacts/runs/RUN-20261219-PUBLISH-PAY-FIELDS",
+        "reports/APP_PUBLISH_PROBE.json"
+      ],
+      "note": "bizproperty/publish lab_rel_pay; 20/20 fields published, resolved ownerDeptQueryCode error, next app publish success"
+    },
+    {
+      "id": "v3-runtime-query-read",
+      "status": "completed",
+      "evidence": [
+        "reports/RUNTIME_QUERY_CONFIRMATION.json"
+      ],
+      "note": "After app publish, runtime query/list read returns 200/errcode0 but zero rows. No runtime record created; runtime_verified false."
+    },
+    {
+      "id": "v3-runtime-data-write-blocker",
+      "status": "completed",
+      "evidence": [
+        "reports/RUNTIME_QUERY_CONFIRMATION.json"
+      ],
+      "note": "unblocked by authorized non-admin accounts ceshi01-03 (isolated browser contexts); runtime form submit + replayToken used; see session/permission reports"
+    },
+    {
+      "id": "v3-permission-research-baseline",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_RESEARCH.json",
+        "reports/PERMISSION_BASELINE.json"
+      ],
+      "note": "API/schema/IR/builder/executor/diff/tests/ZIP module; 380 gaps->0 readback across 3 groups"
+    },
+    {
+      "id": "v3-permission-differential",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_DIFFERENTIAL.json"
+      ],
+      "note": "ceshi02 normal (DEPT, restricted buttons, readonly), ceshi03 limited (hidden menus, SELF/NONE, field/subtable restrictions); restored FULL gap0; limitations recorded"
+    },
+    {
+      "id": "v3-session-isolation",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_SESSION_VERIFICATION.json"
+      ],
+      "note": "admin default context + 3 independent CDP browser contexts; userIds verified"
+    },
+    {
+      "id": "v3-l7-contract-ledger-runtime",
+      "status": "completed",
+      "evidence": [
+        "reports/L7_RUNTIME_EQUIVALENCE.json"
+      ],
+      "note": "11 defined runtime/business equivalence cases passed with limitations; admin repair of subtable fieldCode path; sumType configured"
+    },
+    {
+      "id": "v3-workflow-runtime-multiperson",
+      "status": "in_progress",
+      "note": "single approval chain (ceshi01->ceshi02->COMPLETED) and 转办 to ceshi03 approved; remaining: 会签/或签/加签/驳回/退回/撤回/节点权限/分支",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "v3-permission-new-defaults",
+      "status": "completed",
+      "note": "new field: not auto-added to permission detail; manual grant required. new model: auto node with hidden/NONE/all buttons off; detail endpoint 601003 for bare model",
+      "evidence": [
+        "reports/PERMISSION_DEFAULTS.json",
+        "reports/PERMISSION_NEWMODEL_DEFAULTS.json"
+      ]
+    },
+    {
+      "id": "v3-permission-multigroup-overlay",
+      "status": "completed",
+      "note": "ceshi03 added to lab_normal FULL while lab_limited restricted: saw all totals -> union for data scope; restored membership and FULL",
+      "evidence": [
+        "reports/PERMISSION_MULTIGROUP.json"
+      ]
+    },
+    {
+      "id": "v3-workflow-runtime-single-approval-and-forward",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "lab_wf0_min v4: ceshi01 start -> ceshi02 approve -> COMPLETED; second instance ceshi01 start -> ceshi02 forward to ceshi03 -> ceshi03 approve -> COMPLETED"
+    },
+    {
+      "id": "v3-workflow-runtime-reject-resubmit",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "ceshi02 reject Activity3->Activity2, ceshi01 resubmit returns to ceshi02 Activity3, ceshi02 agree -> COMPLETED; rejectToStart/showReject enabled; all pending cleaned"
+    },
+    {
+      "id": "v3-workflow-runtime-huizhou-oryan",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "会签 MULTI_PARTICIPANT PARALLEL approveExit=100% needs both ceshi02+ceshi03; 或签 approveExit=50% single approval completes and removes other task"
+    },
+    {
+      "id": "v3-workflow-runtime-adjust-participant",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "加签: adjust_workItem_participators by ceshi02 adds ceshi01; 3 Activity3 tasks; 100% requires all 3 approvals; COMPLETED"
+    },
+    {
+      "id": "v3-workflow-runtime-revoke",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "撤回 GET revoke_workitem by ceshi01 cleared pending tasks and returned to Activity2; resubmit -> ceshi02+ceshi03 approve -> COMPLETED"
+    },
+    {
+      "id": "v3-workflow-runtime-node-field-permissions",
+      "status": "in_progress",
+      "evidence": [
+        "reports/WORKFLOW_RUNTIME_VERIFICATION.json"
+      ],
+      "note": "After creating lab_wf0_memo business field, Activity3 propertyPermissions persisted and formPermission v changed true vs start false; editable effect not isolated"
+    },
+    {
+      "id": "v3-permission-new-field-default",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_DEFAULTS.json"
+      ],
+      "note": "created lab_wf0_memo; not auto in get-function-permission-detail; manual grant to all 3 -> readback visible+writeAble true"
+    },
+    {
+      "id": "v3-permission-updategroupandfunction",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_MULTIGROUP.json"
+      ],
+      "note": "updatePermissionGroupAndFunction with group shell + functionPermissions [] + departments add/remove verified (save_verified)"
+    },
+    {
+      "id": "v3-permission-new-model-default",
+      "status": "completed",
+      "evidence": [
+        "reports/PERMISSION_NEWMODEL_DEFAULTS.json"
+      ],
+      "note": "lab_perm_probe auto-added to all 3 groups with restrictive defaults; remains as no-access probe model"
+    },
+    {
+      "id": "v3-workflow-condition-branch",
+      "status": "completed",
+      "evidence": [
+        "reports/WORKFLOW_CONDITION_BRANCH_VERIFICATION.json"
+      ],
+      "note": "condition branch runtime verified: true->END COMPLETED; false->Activity5 不通过复核 ceshi01->END COMPLETED; workflow v15"
+    },
+    {
+      "id": "v3-cov-ctrl-01-runtime-submit",
+      "status": "completed",
+      "evidence": [
+        "artifacts/runs/RUN-20261220-COV-CTRL-RUNTIME/",
+        "reports/FULL_FUNCTION_RUNTIME_MATRIX.json"
+      ],
+      "note": "EXP-COV-CTRL-001 lab_cov_ctrl_01 真实运行时表单提交 1 条业务记录成功(POST /api/api/runtime/form/submit, recordId c0d4e03940304e67aa41c2b6acf1fb84, sequenceStatus=COMPLETED, hasPermission=true)；7 字段非默认值提交/回读一致(Text/Textarea/Number/Radio/Logic/Url/Phone)，Phone 正则 /^1[3|4|5|6|7|8|9][0-9]{9}$/ 校验生效；其余 15 控件空值/默认值提交成功但未验证运行时非默认值/复杂交互。仅推进 L7 运行时部分，非 L5/L8；见 FULL_COVERAGE_GATE."
+    },
+    {
+      "id": "v3-cov-ctrl-01-runtime-rt2",
+      "status": "completed",
+      "evidence": [
+        "artifacts/runs/RUN-20261220-COV-CTRL-RT2/",
+        "reports/FULL_FUNCTION_RUNTIME_MATRIX.json"
+      ],
+      "note": "RUN-20261220-COV-CTRL-RT2：reload+新增 全新运行时表单逐控件交互后提交第3条记录 recordId fa370fa1b6e84f7185b7bd3b2c9e0450 (COMPLETED, hasPermission=true, list 共3条)。新增非默认值验证 9 控件：Date(c003)、Checkbox(c005)、Dropdown(c007)、DropdownMulti(c019)、Attachment(c009, attachment_fictional.txt 156B)、Image(c010, image_fictional.png 453B)、Location(c011, 上海/浦东新区/经纬度 JSON)、Address(c014, 北京/东城区/虚拟测试路100号/经纬度 JSON)、Signature(c015, signature.png 1003B)。lab_cov_ctrl_01 可渲染 16 控件全部 runtime 非默认值 verified；剩余 6 控件(c028 Time, c050/c051 Staff, c060/c061/c062 Dept)运行时新增表单未渲染(payload 空值)，仍未验证。非 L5/L8；见 FULL_COVERAGE_GATE (overall=not_passed)。"
+    }
+  ],
+  "round3": {
+    "runId": "ROUND3-LAYOUT-FULL-CLOSURE",
+    "goal": "layout & full property repair",
+    "status": "layout_and_property_repair_verified__full_acceptance_not_passed",
+    "tasks": [
+      {
+        "id": "R3-A1",
+        "status": "completed"
+      },
+      {
+        "id": "R3-A2",
+        "status": "completed"
+      },
+      {
+        "id": "R3-A3",
+        "status": "completed",
+        "note": "source views not_collected"
+      },
+      {
+        "id": "R3-A4",
+        "status": "completed",
+        "note": "source audit complete; high-risk workflow defects open"
+      },
+      {
+        "id": "R3-A5",
+        "status": "completed",
+        "note": "permission baseline unknown; runtime matrix not executed"
+      },
+      {
+        "id": "R3-A6",
+        "status": "completed",
+        "note": "L5 blocked; Skill not packaged"
+      }
+    ],
+    "openWork": [
+      "workflow node field permissions",
+      "approver mapping",
+      "schema propertyLength 8",
+      "Money semantics",
+      "permission baseline + minimal permission",
+      "runtime E2E",
+      "L5 native import",
+      "generality second app",
+      "Skill packaging/install"
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-formulas-index",
+  "applicableVersion": "8.6.51",
+  "title": "公式 / 校验 / 联动索引",
+  "summary": {
+    "formulaControlType": 89,
+    "formulaTypeObserved": [
+      "EXPRESSION"
+    ],
+    "observedFormula": "ABS(8)",
+    "formulaLibraryValidationStatus": "sample_verified",
+    "behaviorProperties": 28,
+    "validationProperties": 13,
+    "validationOccurrences": 158
+  },
+  "formula": {
+    "schemaVersion": "1.0.0",
+    "generatedAt": "2026-12-18T10:20:41.120Z",
+    "module": "Agent 03 — 公式与动态赋值库",
+    "validationStatus": "sample_verified",
+    "formulaControl": {
+      "controlType": 89,
+      "controlName": "计算公式",
+      "dataItemPropertyType": 100,
+      "formulaConfigPath": "draftAttributesJson(解析后)→<controlKey>.options.formulaConfig",
+      "dataType": "string(JSON)",
+      "required": true,
+      "allowedValues": "schema未声明formulaType枚举",
+      "unverified": [
+        "除EXPRESSION外的formulaType未验证",
+        "公式求值/依赖字段运行时报错未验证"
+      ]
+    },
+    "observedSample": {
+      "source": "all_001 form",
+      "controlKey": "Formula1797328198189",
+      "parsed": {
+        "formulaType": "EXPRESSION",
+        "expression": {
+          "formula": "ABS(8)",
+          "editorText": "ABS(8)",
+          "editorMark": "<dataItemKey>"
+        },
+        "resultType": 0,
+        "resultFormat": ""
+      },
+      "note": "sample只有ABS(8)简单表达式，不能据此宣称全部函数语法已验证"
+    },
+    "relatedDynamicAssignmentFields": [
+      "onChange",
+      "dataLinkage",
+      "mappings",
+      "fillDataItems",
+      "shortTextStitch",
+      "aiAutoFill",
+      "onAddRow",
+      "onDeleteRow",
+      "mapFieldsWhenAdding"
+    ],
+    "observedFillDataItems": {
+      "controlType": 253,
+      "fillDataItems": "[{\"propertyCode\":\"<dataItemCode>\",\"remarks\":\"1\"}]",
+      "note": "仅样本存在非空，运行时自动带出未验证"
+    },
+    "evidence": [
+      "cloudpivot-export/research/source/all_001-8473a9be800d45e9bb7a9fc868599b56/meta/form/all_001.form.json",
+      "cloudpivot-export/batch1-result/inputs/control_schemas.json"
+    ]
+  },
+  "formulaBehavior": {
+    "behaviorProperties": 28,
+    "propertiesWithNonEmptyAll001Sample": [
+      "visible",
+      "readonlyFormula",
+      "defaultValue",
+      "formulaConfig",
+      "limitRange",
+      "limitNumber",
+      "fillDataItems",
+      "span",
+      "mobileDisplayMode"
+    ],
+    "note": "空字符串与false是默认值，不等于已实现有效规则；没有任何显隐/必填/只读/联动非空表达式样本可证明运行时。"
+  },
+  "validationSummary": {
+    "properties": 13,
+    "totalOccurrences": 158,
+    "note": "schema 有字段定义，不等于有效校验已配置。all_001 的 verifyFormula/regexp 等均为空；limitRange 为未开启默认字符串。"
+  },
+  "validationProps": [
+    {
+      "property": "requiredFormula",
+      "occurrenceCount": 28,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "readonlyCondition",
+      "occurrenceCount": 26,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "readonlyFormula",
+      "occurrenceCount": 29,
+      "defaults": [
+        "false"
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "verifyFormula",
+      "occurrenceCount": 35,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "regexp",
+      "occurrenceCount": 4,
+      "defaults": [
+        "\"\"",
+        "\"/^1[3|4|5|6|7|8|9][0-9]{9}$/\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "regexpText",
+      "occurrenceCount": 4,
+      "defaults": [
+        "\"\"",
+        "\"{\\\"en\\\":\\\"Please enter a valid mobile phone number\\\",\\\"zh\\\":\\\"请输入一个有效手机号码\\\"}\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "noRepeat",
+      "occurrenceCount": 17,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "limitRange",
+      "occurrenceCount": 8,
+      "defaults": [
+        "\"{\\\"limitRangeOpen\\\":false}\"",
+        "\"{\\\"limitRangeOpen\\\":false,\\\"start\\\":\\\"\\\",\\\"end\\\":\\\"\\\",\\\"startType\\\":\\\"custom\\\",\\\"endType\\\":\\\"custom\\\"}\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "minDate",
+      "occurrenceCount": 1,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "maxDate",
+      "occurrenceCount": 1,
+      "defaults": [
+        "\"\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "limitNumber",
+      "occurrenceCount": 1,
+      "defaults": [
+        "\"unlimited\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "limit",
+      "occurrenceCount": 3,
+      "defaults": [
+        "\"200M\""
+      ],
+      "validationStatus": "static_verified"
+    },
+    {
+      "property": "fileNumber",
+      "occurrenceCount": 1,
+      "defaults": [
+        "1"
+      ],
+      "validationStatus": "static_verified"
+    }
+  ],
+  "notes": [
+    "公式控件 89 的 formulaConfig 只有一个 ABS(8) EXPRESSION 样本；不证明其他 formulaType/函数。",
+    "校验/显隐/必填/只读的 schemas 存在但非空表达式样本 0；运行时未验证。",
+    "relatedDynamicAssignmentFields: onChange, dataLinkage, mappings, fillDataItems, shortTextStitch, aiAutoFill, onAddRow, onDeleteRow, mapFieldsWhenAdding"
+  ],
+  "relatedFeatures": [
+    "CP-FORM-05",
+    "CP-FORM-06",
+    "CP-FORM-07",
+    "CP-FORM-09",
+    "CP-FORM-10",
+    "CP-CTL-089"
+  ]
+}

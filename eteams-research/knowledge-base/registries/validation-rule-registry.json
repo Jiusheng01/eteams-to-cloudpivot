@@ -1,0 +1,299 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:25:35",
+ "summary": {
+  "totalFieldsScanned": {
+   "new": 1941,
+   "old": 714
+  },
+  "activeRuleCountsByDesigner": {
+   "new": {
+    "typeLen": 1939,
+    "maxLen": 492,
+    "required": 338,
+    "isUnique": 151,
+    "maxNum": 4,
+    "unique": 2,
+    "minNum": 2
+   },
+   "old": {
+    "required": 261,
+    "maxlen": 191,
+    "isUnique": 14,
+    "regx": 1
+   }
+  },
+  "note": "校验规则来自 normalized fields[].validation（由 rawConfig 归一化：required/isMust/typeLen/maxLen/maxlen/regular/regx/customcheck/isUnique/unique/maxNum/minNum）。旧版布尔为字符串 true/false，已按真值过滤。"
+ },
+ "ruleTypes": [
+  {
+   "name": "required / isMust",
+   "meaning": "必填",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "name": "typeLen / maxLen / maxlen",
+   "meaning": "字段最大长度/数据长度",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "name": "regular / regx",
+   "meaning": "正则校验表达式",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "name": "customcheck",
+   "meaning": "自定义校验（业务脚本/规则串，旧版常见）",
+   "designers": [
+    "old"
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "name": "isUnique / unique",
+   "meaning": "唯一性校验",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "name": "maxNum / minNum",
+   "meaning": "数值上下限",
+   "designers": [
+    "new",
+    "old"
+   ],
+   "verificationLevel": "sample_verified"
+  }
+ ],
+ "items": [
+  {
+   "designer": "new",
+   "rule": "typeLen",
+   "activeFieldCount": 1939,
+   "samples": [],
+   "lengthDistribution": {
+    "20": 570,
+    "16": 471,
+    "100": 434,
+    "38": 231,
+    "25": 216,
+    "64": 10,
+    "12": 4,
+    "200": 3
+   },
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "maxLen",
+   "activeFieldCount": 492,
+   "samples": [],
+   "lengthDistribution": {
+    "100": 422,
+    "4000": 64,
+    "50": 4,
+    "200": 1,
+    "20": 1
+   },
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "required",
+   "activeFieldCount": 338,
+   "samples": [],
+   "lengthDistribution": {},
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "isUnique",
+   "activeFieldCount": 151,
+   "samples": [
+    {
+     "formId": "1004390093957210176",
+     "formName": "YQ01兴业大厦待续约名单核实5.30",
+     "fieldName": "地址池",
+     "value": "true"
+    },
+    {
+     "formId": "1013989332945960980",
+     "formName": "TS01企业员工申请退税通知名单6.25",
+     "fieldName": "地址池",
+     "value": "true"
+    },
+    {
+     "formId": "1015574059711545352",
+     "formName": "XY02兴业大厦纳税人姓名和 身份证号",
+     "fieldName": "公司地址",
+     "value": "true"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "maxNum",
+   "activeFieldCount": 4,
+   "samples": [
+    {
+     "formId": "952101654359498769",
+     "formName": "Z01碑林已核定个体数据上报",
+     "fieldName": "计划核税额度（万）",
+     "value": "10"
+    },
+    {
+     "formId": "970662140950708226",
+     "formName": "T01. 2024一季度唐延路个体核税清单",
+     "fieldName": "拟核定金额（万）",
+     "value": "20"
+    },
+    {
+     "formId": "975089603708796945",
+     "formName": "C01. 2024一季度创业园个体核税清单",
+     "fieldName": "拟核定金额（万）",
+     "value": "20"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "unique",
+   "activeFieldCount": 2,
+   "samples": [
+    {
+     "formId": "1341717199058509863",
+     "formName": "【华】文号管理",
+     "fieldName": "完整文号",
+     "value": "true"
+    },
+    {
+     "formId": "950169623460372483",
+     "formName": "Z02全区五经普查进度",
+     "fieldName": "统一社会信用代码",
+     "value": "true"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "designer": "new",
+   "rule": "minNum",
+   "activeFieldCount": 2,
+   "samples": [
+    {
+     "formId": "970662140950708226",
+     "formName": "T01. 2024一季度唐延路个体核税清单",
+     "fieldName": "拟核定金额（万）",
+     "value": "1"
+    },
+    {
+     "formId": "975089603708796945",
+     "formName": "C01. 2024一季度创业园个体核税清单",
+     "fieldName": "拟核定金额（万）",
+     "value": "1"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "designer": "old",
+   "rule": "required",
+   "activeFieldCount": 261,
+   "samples": [],
+   "lengthDistribution": {},
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "old",
+   "rule": "maxlen",
+   "activeFieldCount": 191,
+   "samples": [
+    {
+     "formId": "1476375813087611457",
+     "formName": "转让公司",
+     "fieldName": "公司名称",
+     "value": "200"
+    },
+    {
+     "formId": "1476375813087611457",
+     "formName": "转让公司",
+     "fieldName": "注册地址",
+     "value": "200"
+    },
+    {
+     "formId": "1476375813087611457",
+     "formName": "转让公司",
+     "fieldName": "瑕疵类型",
+     "value": "200"
+    }
+   ],
+   "lengthDistribution": {
+    "200": 191
+   },
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "old",
+   "rule": "isUnique",
+   "activeFieldCount": 14,
+   "samples": [
+    {
+     "formId": "1622484353990212917",
+     "formName": "合同审批单",
+     "fieldName": "地址编号（新池）",
+     "value": "true"
+    },
+    {
+     "formId": "1622484353990212917",
+     "formName": "合同审批单",
+     "fieldName": "关联原合同",
+     "value": "true"
+    },
+    {
+     "formId": "1622678715168511432",
+     "formName": "收款登记单",
+     "fieldName": "关联台账",
+     "value": "true"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "cross_sample_verified"
+  },
+  {
+   "designer": "old",
+   "rule": "regx",
+   "activeFieldCount": 1,
+   "samples": [
+    {
+     "formId": "1476375813087611457",
+     "formName": "转让公司",
+     "fieldName": "身份证号码",
+     "value": "^[0-9]{6}(18|19|20)?[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{3}([0-9]|[xX])$"
+    }
+   ],
+   "lengthDistribution": {},
+   "verificationLevel": "sample_verified"
+  }
+ ]
+}

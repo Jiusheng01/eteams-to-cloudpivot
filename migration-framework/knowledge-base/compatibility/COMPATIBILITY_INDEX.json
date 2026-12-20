@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:58:04+08:00",
+  "documentType": "cloudpivot-eteams-compatibility-index",
+  "applicableVersion": "8.6.51",
+  "title": "兼容性 / 泛微→云枢映射索引（8.6.51）",
+  "summary": {
+    "mappingEntries": 11,
+    "byStatus": {
+      "static_verified": 1,
+      "needs_dependency": 8,
+      "sample_verified": 2
+    },
+    "sourceWorkflows": 66,
+    "eteamsWfSymbolAllEmpty": true,
+    "externalDetails": 4,
+    "externalDetailEditableSubtable": false
+  },
+  "version": {
+    "cloudpivot": "8.6.51",
+    "eteams": "not_confirmed（证据未记录版本号）"
+  },
+  "workflowMapping": [
+    {
+      "concept": "流程基础信息",
+      "eteams": "workflowName/listInfo/status/desc + basic",
+      "cloudpivot": "header.workflowName/header.workflowCode/header.schemaCode/header.published",
+      "status": "static_verified"
+    },
+    {
+      "concept": "流程编码",
+      "eteams": "wfSymbol（66流程全部为空）",
+      "cloudpivot": "workflowCode（例 address_pool）",
+      "status": "needs_dependency",
+      "note": "需生成/确认唯一 workflowCode，不可从空值直接迁移"
+    },
+    {
+      "concept": "节点",
+      "eteams": "nodes[] nodeType/nodeName/operatorGroups/fieldPermission",
+      "cloudpivot": "nodes[] activityCode/activityType/activityName/participant/propertyPermissions",
+      "status": "sample_verified"
+    },
+    {
+      "concept": "连线",
+      "eteams": "links[] source/target/orderId/isDefault/isReject/conditions",
+      "cloudpivot": "edges[] preActivityCode/postActivityCode/orderId/ruleConditionGroup/utilizeElse",
+      "status": "sample_verified"
+    },
+    {
+      "concept": "发起人权限",
+      "eteams": "orgControl/refInfo 等采集文件",
+      "cloudpivot": "originatePermission(workflow/list_permission)",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "审批人",
+      "eteams": "operatorGroups[].groupName + detail rules",
+      "cloudpivot": "participant.kind=expression|specifiedUsers + participantType",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "字段权限",
+      "eteams": "readFieldIds/writeFieldIds/fieldList[].required",
+      "cloudpivot": "propertyPermissions[].visible/editable/required",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "审批按钮与动作",
+      "eteams": "节点配置 actions（采集 raw）",
+      "cloudpivot": "btnConfigList/permittedAction（submit/agree/rejects 等）",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "通知",
+      "eteams": "节点/流程通知 raw",
+      "cloudpivot": "notifications.*Notify + todoDataItems",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "事件/自动化",
+      "eteams": "流程动作/事件（若有）",
+      "cloudpivot": "beforeActivate/afterActivate.bizActions（地址池全null）",
+      "status": "needs_dependency"
+    },
+    {
+      "concept": "版本/发布",
+      "eteams": "versions[]",
+      "cloudpivot": "header.published/version + draft",
+      "status": "needs_dependency"
+    }
+  ],
+  "relationMappingFile": "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+  "gaps": [
+    "仅地址池一个已发布流程样本；没有在云枢创建/保存新的流程",
+    "无并行分支与条件分支非空样本；事件/加签/转办/撤回未验证"
+  ],
+  "compatibilityNotes": [
+    "泛微 wfSymbol 66 流程全为空 → 不能直接映射为云枢 workflowCode，需生成/确认。",
+    "泛微四类 SubTableControl 为跨表外部明细，不是内嵌可编辑子表 201 → needs_dependency。",
+    "泛微条件语法 conditionCn/sqlwhere → 云枢 ruleConditionGroup/formula 无真实非空云枢样本，不猜测。",
+    "泛微新旧设计器、已删除表单控件类型统计差异见 eteams-research 15-UNRESOLVED-AND-LIMITS.md。"
+  ],
+  "supportedMappings": [
+    "节点",
+    "连线"
+  ],
+  "evidence": [
+    "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+    "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+    "cloudpivot-export/lab-automation/agents/02-relations/report.md"
+  ]
+}

@@ -1,0 +1,3869 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-properties-index",
+  "applicableVersion": "8.6.51",
+  "title": "属性索引（188 属性名 × 1163 实例）",
+  "summary": {
+    "instances": 1163,
+    "distinctNames": 188,
+    "byCategory": {
+      "基础属性": 547,
+      "数据源属性": 111,
+      "数据属性": 81,
+      "状态属性": 135,
+      "显示属性": 117,
+      "联动属性": 97,
+      "校验属性": 75
+    },
+    "byDataType": {
+      "string": 697,
+      "radioGroup": 119,
+      "object": 62,
+      "boolean": 174,
+      "number": 17,
+      "integer": 17,
+      "checkbox": 48,
+      "array": 27,
+      "CheckboxGroup": 1,
+      "url": 1
+    },
+    "withDefaultsEntry": 1163
+  },
+  "byName": [
+    {
+      "property": "span",
+      "occurrences": 51,
+      "controlTypeCount": 51,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        200,
+        201,
+        202,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        300,
+        497,
+        498,
+        499,
+        500
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "name",
+      "occurrences": 49,
+      "controlTypeCount": 49,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        200,
+        201,
+        202,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        300,
+        498,
+        499
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "style",
+      "occurrences": 49,
+      "controlTypeCount": 49,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        200,
+        201,
+        202,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        300,
+        499,
+        500
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "dataItemName",
+      "occurrences": 47,
+      "controlTypeCount": 47,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        300,
+        498,
+        499
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "name_i18n",
+      "occurrences": 46,
+      "controlTypeCount": 46,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        200,
+        201,
+        202,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "object"
+      ]
+    },
+    {
+      "property": "tips",
+      "occurrences": 45,
+      "controlTypeCount": 45,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        200,
+        201,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "dataItemType",
+      "occurrences": 44,
+      "controlTypeCount": 44,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        202,
+        249,
+        250,
+        251,
+        252,
+        300,
+        498,
+        499
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "labelAlign",
+      "occurrences": 44,
+      "controlTypeCount": 44,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "radioGroup",
+        "string"
+      ]
+    },
+    {
+      "property": "visible",
+      "occurrences": 44,
+      "controlTypeCount": 44,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "remarks",
+      "occurrences": 43,
+      "controlTypeCount": 43,
+      "controlTypes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        203,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "labelVisible",
+      "occurrences": 42,
+      "controlTypeCount": 42,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "checkbox"
+      ]
+    },
+    {
+      "property": "widgetType",
+      "occurrences": 40,
+      "controlTypeCount": 40,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109,
+        201,
+        249,
+        250,
+        251,
+        252,
+        300
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "number",
+        "string"
+      ]
+    },
+    {
+      "property": "displayFormula",
+      "occurrences": 39,
+      "controlTypeCount": 39,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        106,
+        201,
+        202,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        498,
+        499
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "verifyFormula",
+      "occurrences": 35,
+      "controlTypeCount": 35,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        90,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "virtualField",
+      "occurrences": 34,
+      "controlTypeCount": 34,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        82,
+        89,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        109
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "onChange",
+      "occurrences": 29,
+      "controlTypeCount": 29,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        90,
+        249,
+        250,
+        251,
+        252
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "readonlyFormula",
+      "occurrences": 29,
+      "controlTypeCount": 29,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        90,
+        249,
+        250,
+        251,
+        252
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "requiredFormula",
+      "occurrences": 28,
+      "controlTypeCount": 28,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        90,
+        249,
+        250,
+        251,
+        252
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "readonlyCondition",
+      "occurrences": 26,
+      "controlTypeCount": 26,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        106,
+        249
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "dataLinkage",
+      "occurrences": 23,
+      "controlTypeCount": 23,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "displayFormulaHiddenEmpty",
+      "occurrences": 23,
+      "controlTypeCount": 23,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "defaultValue",
+      "occurrences": 20,
+      "controlTypeCount": 20,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        14,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        201
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "array",
+        "object",
+        "radioGroup",
+        "string",
+        "url"
+      ]
+    },
+    {
+      "property": "noRepeat",
+      "occurrences": 17,
+      "controlTypeCount": 17,
+      "controlTypes": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        19,
+        24,
+        28,
+        50,
+        51,
+        60,
+        61,
+        62,
+        80
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "aiAutoFill",
+      "occurrences": 11,
+      "controlTypeCount": 11,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        24,
+        28
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "mappings",
+      "occurrences": 10,
+      "controlTypeCount": 10,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81,
+        101,
+        103,
+        106
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "limitRange",
+      "occurrences": 8,
+      "controlTypeCount": 8,
+      "controlTypes": [
+        3,
+        4,
+        6,
+        19,
+        28,
+        51,
+        61,
+        81
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "format",
+      "occurrences": 7,
+      "controlTypeCount": 7,
+      "controlTypes": [
+        3,
+        4,
+        28,
+        89,
+        104,
+        105,
+        300
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer",
+        "string"
+      ]
+    },
+    {
+      "property": "selectMode",
+      "occurrences": 7,
+      "controlTypeCount": 7,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62,
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "CheckboxGroup",
+        "array",
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "shortTextStitch",
+      "occurrences": 7,
+      "controlTypeCount": 7,
+      "controlTypes": [
+        1,
+        2,
+        3,
+        4,
+        17,
+        24,
+        28
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "styleInfo",
+      "occurrences": 7,
+      "controlTypeCount": 7,
+      "controlTypes": [
+        200,
+        202,
+        203,
+        497,
+        498,
+        499,
+        500
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "object"
+      ]
+    },
+    {
+      "property": "format1",
+      "occurrences": 6,
+      "controlTypeCount": 6,
+      "controlTypes": [
+        3,
+        4,
+        28,
+        82,
+        104,
+        105
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer",
+        "string"
+      ]
+    },
+    {
+      "property": "limitDeptSelectionRanges",
+      "occurrences": 6,
+      "controlTypeCount": 6,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62,
+        106
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "maxLength",
+      "occurrences": 6,
+      "controlTypeCount": 6,
+      "controlTypes": [
+        1,
+        2,
+        5,
+        7,
+        17,
+        24
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "roles",
+      "occurrences": 6,
+      "controlTypeCount": 6,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62,
+        106
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array",
+        "string"
+      ]
+    },
+    {
+      "property": "defaultValueType",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "departmentLevels",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "object"
+      ]
+    },
+    {
+      "property": "deptVisible",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "displayType",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "multi",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        7,
+        19,
+        51,
+        61,
+        62
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean",
+        "string"
+      ]
+    },
+    {
+      "property": "orgRoot",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "orgRootValueType",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        50,
+        51,
+        60,
+        61,
+        62
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "placeholder",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        1,
+        2,
+        4,
+        17,
+        24
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "syncFormate",
+      "occurrences": 5,
+      "controlTypeCount": 5,
+      "controlTypes": [
+        3,
+        4,
+        28,
+        104,
+        105
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "checkbox"
+      ]
+    },
+    {
+      "property": "isScan",
+      "occurrences": 4,
+      "controlTypeCount": 4,
+      "controlTypes": [
+        1,
+        17,
+        80,
+        81
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "options",
+      "occurrences": 4,
+      "controlTypeCount": 4,
+      "controlTypes": [
+        5,
+        6,
+        7,
+        19
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "regexp",
+      "occurrences": 4,
+      "controlTypeCount": 4,
+      "controlTypes": [
+        1,
+        2,
+        17,
+        24
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "regexpText",
+      "occurrences": 4,
+      "controlTypeCount": 4,
+      "controlTypes": [
+        1,
+        2,
+        17,
+        24
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "batch",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        9,
+        10,
+        15
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "conditions",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        80,
+        81,
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "emptyValue",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        7,
+        14,
+        19
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "limit",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        9,
+        10,
+        15
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "mobileConditions",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        80,
+        81,
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "onDelete",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        9,
+        10,
+        15
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "onUpload",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        9,
+        10,
+        15
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "schemaCode",
+      "occurrences": 3,
+      "controlTypeCount": 3,
+      "controlTypes": [
+        80,
+        81,
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "autoGetLocation",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        11,
+        14
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "dataItemDefault",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        3,
+        28
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "defaultVal",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "dictionaryData",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        1,
+        17
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "direction",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        5,
+        6
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "displayEmpty",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        7,
+        19
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "displayField",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "displayMode",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        11,
+        90
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "displaySetting",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        5,
+        6
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "isAuthorize",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "limitFields",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        50,
+        51
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "linkMode",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "queryCode",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "relativePropertyMatchCode",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "searchFormula",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "showField",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "treeStartFromRoot",
+      "occurrences": 2,
+      "controlTypeCount": 2,
+      "controlTypes": [
+        80,
+        81
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "activityName",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        254
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "addByExtendLink",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "addWatermark",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "addressDetail",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        14
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "aiConfig",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        252
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "aiTriggerType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        252
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "align",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "allowCustom",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        253
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "checkbox"
+      ]
+    },
+    {
+      "property": "allowToUploadSign",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        15
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "allowToUseLatestSign",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        15
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "appFunctionCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "appPackageCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "buttonActive",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "buttonColor",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "buttonIcon",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "buttonSize",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "colorCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "compressible",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "containerType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        499
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "copyFor",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "currentMaxLength",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        2
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "defaultPageSize",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "defaultSort",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "describe",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "displayContent",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        254
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "displayPosition",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "displayTemplate",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        9
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "editComponentValue",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "editable",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "enableEncrypt",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        1
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "enableMask",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        1
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "expand",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "expandable",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "exportable",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "extendLinkFailureConditions",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "fieldCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "fileNumber",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        9
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "fileTypes",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        9
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "fillDataItems",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        253
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "fillingRules",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        250
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "followFormTheme",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "formPropertyType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        100
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "formulaConfig",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        89
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "headGroup",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "object"
+      ]
+    },
+    {
+      "property": "heads",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        500
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "heightConfig",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        499
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "iconAlign",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "iconType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "identificationType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        250
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "iframeLinkType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        498
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "iframeLinkUrl",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        498
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "iframeParams",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        498
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "imageQuality",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "importFormRelevanceForm",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "importable",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "isAllowAdd",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "isEmptyRow",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "limitNumber",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        9
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "lineStyle",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "object"
+      ]
+    },
+    {
+      "property": "listBtnConfig",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "listCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "listDisplayMode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "locationType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        14
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "mapFieldsWhenAdding",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "maskPrefix",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        1
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "maskSuffix",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        1
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "maskType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        1
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "maxDate",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        3
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "maxRows",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        498
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "minDate",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        3
+      ],
+      "categories": [
+        "校验属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "mobileDisplayMode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "mobileSheetHidden",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "multipleProcessing",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        254
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "number",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "onAddRow",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "onDeleteRow",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "onlyShoot",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "openWith",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        17
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "persistent",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        89
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "presetButtonManage",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "queryDataRange",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "range",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        11
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "referenceField",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        82
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "relativeType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        90
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "relevanceField",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        82
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "rows",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "integer"
+      ]
+    },
+    {
+      "property": "seqNoSetting",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        100
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "sheetCustomBtns",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "sheetFiters",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "showAllEdit",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "状态属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "showEmpty",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        14
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "showSearch",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        11
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "showStyle",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        80
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "showTotal",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "signAttachment",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "signContent",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "signExpireTime",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "signMethod",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "signPerson",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "signTemplate",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "skipFillAndSubmit",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "sourceDataItem",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        253
+      ],
+      "categories": [
+        "联动属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "statisticMode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        300
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "styleType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        200
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "subTableCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        80
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "summary",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "syncSignResult",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        251
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "tabDefaultValue",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        500
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "tableLayout",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        499
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "array"
+      ]
+    },
+    {
+      "property": "templateFile",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        9
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "textAreaType",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        2
+      ],
+      "categories": [
+        "数据属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "textColor",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        249
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    },
+    {
+      "property": "useDataTitle",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        203
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "boolean"
+      ]
+    },
+    {
+      "property": "watermarkFontSize",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        10
+      ],
+      "categories": [
+        "显示属性"
+      ],
+      "dataTypes": [
+        "radioGroup"
+      ]
+    },
+    {
+      "property": "width",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        201
+      ],
+      "categories": [
+        "基础属性"
+      ],
+      "dataTypes": [
+        "number"
+      ]
+    },
+    {
+      "property": "workflowCode",
+      "occurrences": 1,
+      "controlTypeCount": 1,
+      "controlTypes": [
+        254
+      ],
+      "categories": [
+        "数据源属性"
+      ],
+      "dataTypes": [
+        "string"
+      ]
+    }
+  ],
+  "byControlType": [
+    {
+      "controlType": 0,
+      "occurrences": 9
+    },
+    {
+      "controlType": 1,
+      "occurrences": 36
+    },
+    {
+      "controlType": 2,
+      "occurrences": 30
+    },
+    {
+      "controlType": 3,
+      "occurrences": 32
+    },
+    {
+      "controlType": 4,
+      "occurrences": 30
+    },
+    {
+      "controlType": 5,
+      "occurrences": 28
+    },
+    {
+      "controlType": 6,
+      "occurrences": 28
+    },
+    {
+      "controlType": 7,
+      "occurrences": 29
+    },
+    {
+      "controlType": 8,
+      "occurrences": 22
+    },
+    {
+      "controlType": 9,
+      "occurrences": 30
+    },
+    {
+      "controlType": 10,
+      "occurrences": 31
+    },
+    {
+      "controlType": 11,
+      "occurrences": 25
+    },
+    {
+      "controlType": 14,
+      "occurrences": 27
+    },
+    {
+      "controlType": 15,
+      "occurrences": 27
+    },
+    {
+      "controlType": 17,
+      "occurrences": 31
+    },
+    {
+      "controlType": 19,
+      "occurrences": 29
+    },
+    {
+      "controlType": 24,
+      "occurrences": 29
+    },
+    {
+      "controlType": 28,
+      "occurrences": 30
+    },
+    {
+      "controlType": 50,
+      "occurrences": 34
+    },
+    {
+      "controlType": 51,
+      "occurrences": 36
+    },
+    {
+      "controlType": 60,
+      "occurrences": 33
+    },
+    {
+      "controlType": 61,
+      "occurrences": 35
+    },
+    {
+      "controlType": 62,
+      "occurrences": 34
+    },
+    {
+      "controlType": 80,
+      "occurrences": 39
+    },
+    {
+      "controlType": 81,
+      "occurrences": 37
+    },
+    {
+      "controlType": 82,
+      "occurrences": 18
+    },
+    {
+      "controlType": 89,
+      "occurrences": 18
+    },
+    {
+      "controlType": 90,
+      "occurrences": 31
+    },
+    {
+      "controlType": 100,
+      "occurrences": 17
+    },
+    {
+      "controlType": 101,
+      "occurrences": 15
+    },
+    {
+      "controlType": 102,
+      "occurrences": 14
+    },
+    {
+      "controlType": 103,
+      "occurrences": 15
+    },
+    {
+      "controlType": 104,
+      "occurrences": 17
+    },
+    {
+      "controlType": 105,
+      "occurrences": 17
+    },
+    {
+      "controlType": 106,
+      "occurrences": 19
+    },
+    {
+      "controlType": 109,
+      "occurrences": 14
+    },
+    {
+      "controlType": 200,
+      "occurrences": 15
+    },
+    {
+      "controlType": 201,
+      "occurrences": 35
+    },
+    {
+      "controlType": 202,
+      "occurrences": 7
+    },
+    {
+      "controlType": 203,
+      "occurrences": 11
+    },
+    {
+      "controlType": 249,
+      "occurrences": 23
+    },
+    {
+      "controlType": 250,
+      "occurrences": 18
+    },
+    {
+      "controlType": 251,
+      "occurrences": 26
+    },
+    {
+      "controlType": 252,
+      "occurrences": 18
+    },
+    {
+      "controlType": 253,
+      "occurrences": 14
+    },
+    {
+      "controlType": 254,
+      "occurrences": 15
+    },
+    {
+      "controlType": 300,
+      "occurrences": 8
+    },
+    {
+      "controlType": 497,
+      "occurrences": 2
+    },
+    {
+      "controlType": 498,
+      "occurrences": 10
+    },
+    {
+      "controlType": 499,
+      "occurrences": 10
+    },
+    {
+      "controlType": 500,
+      "occurrences": 5
+    }
+  ],
+  "sourceFiles": [
+    "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+    "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+    "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+  ],
+  "notes": [
+    "byName 只做汇总；完整 1163 条实例（含 jsonPath/api/zipPath/evidence/validationStatus/unverified）请读 control-property-matrix.json。",
+    "counts 为独立复算：1163 = matrix rows = schema properties sum；188 = distinct property names。"
+  ]
+}

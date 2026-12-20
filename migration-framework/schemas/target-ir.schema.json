@@ -1,0 +1,1347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eteams-to-cloudpivot:target-ir:3.0.0",
+  "title": "CloudPivot Target IR v3.0.0-alpha (eteams-to-cloudpivot)",
+  "description": "Target intermediate representation for CloudPivot 8.6.51. Same 21 object types as Source IR, with target platform identity, mapping provenance and explicit unsupported/blocked status. This does not certify save/publish/runtime or business equivalence.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FormDocument"
+    },
+    {
+      "$ref": "#/$defs/WorkflowDocument"
+    },
+    {
+      "$ref": "#/$defs/IndexDocument"
+    },
+    {
+      "$ref": "#/$defs/ManifestDocument"
+    },
+    {
+      "$ref": "#/$defs/DeletedFormsDocument"
+    },
+    {
+      "$ref": "#/$defs/MigrationPlanDocument"
+    }
+  ],
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "required": [
+        "path",
+        "kind"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "DependencyRef": {
+      "type": "object",
+      "required": [
+        "targetResourceId",
+        "relationType",
+        "resolutionStatus"
+      ],
+      "properties": {
+        "targetResourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationType": {
+          "type": "string"
+        },
+        "resolutionStatus": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "deleted_excluded",
+            "not_applicable",
+            "external"
+          ]
+        },
+        "targetName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "targetResourceType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidencePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "object"
+        }
+      }
+    },
+    "UnsupportedProperty": {
+      "type": "object",
+      "required": [
+        "property",
+        "reason"
+      ],
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "ValidationStatus": {
+      "type": "object",
+      "required": [
+        "level",
+        "isModelled",
+        "basis"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "static_verified",
+            "sample_verified",
+            "save_verified",
+            "export_verified",
+            "import_verified",
+            "runtime_verified",
+            "needs_dependency",
+            "not_verified"
+          ]
+        },
+        "isModelled": {
+          "type": "boolean"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array"
+        }
+      }
+    },
+    "CommonEnvelope": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "sourcePlatform",
+        "sourceVersion",
+        "resourceId",
+        "resourceCode",
+        "name",
+        "dependencies",
+        "originalEvidence",
+        "normalizationStatus",
+        "unsupportedProperties",
+        "validationStatus",
+        "extensions",
+        "targetPlatform",
+        "targetVersion",
+        "targetResourceId",
+        "mappingEvidence"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "sourcePlatform": {
+          "const": "eteams"
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resourceId": {
+          "type": "string"
+        },
+        "resourceCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DependencyRef"
+          }
+        },
+        "originalEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        },
+        "normalizationStatus": {
+          "enum": [
+            "normalized",
+            "partial",
+            "not_modelled",
+            "excluded"
+          ]
+        },
+        "unsupportedProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UnsupportedProperty"
+          }
+        },
+        "validationStatus": {
+          "$ref": "#/$defs/ValidationStatus"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "targetPlatform": {
+          "const": "cloudpivot"
+        },
+        "targetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetResourceId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mappingEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "mappingStatus": {
+          "enum": [
+            "direct",
+            "transformed",
+            "composite",
+            "needs_dependency",
+            "needs_manual_review",
+            "unsupported",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "ApplicationIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "ApplicationIR"
+            },
+            "module": {
+              "enum": [
+                "workflow",
+                "biaoge",
+                "all"
+              ]
+            },
+            "counts": {
+              "type": "object"
+            },
+            "resourceIndex": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "objectType",
+            "module",
+            "counts",
+            "resourceIndex"
+          ]
+        }
+      ]
+    },
+    "DataModelIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "DataModelIR"
+            },
+            "formId": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "fieldIds": {
+              "type": "array"
+            },
+            "fieldCount": {
+              "type": "integer"
+            },
+            "tableName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "objectType",
+            "formId",
+            "module",
+            "fieldIds",
+            "fieldCount",
+            "tableName"
+          ]
+        }
+      ]
+    },
+    "FieldIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "FieldIR"
+            },
+            "fieldId": {
+              "type": "string"
+            },
+            "formId": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "controlType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "typeRaw": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "objectType",
+            "fieldId",
+            "formId",
+            "module",
+            "controlType",
+            "typeRaw",
+            "required",
+            "readOnly",
+            "hidden",
+            "display",
+            "defaultValue",
+            "options",
+            "optionCount",
+            "templateId",
+            "maxLen",
+            "format",
+            "placeholder",
+            "describe",
+            "subTableId",
+            "groupTitle",
+            "order",
+            "formula",
+            "conditions",
+            "validation",
+            "relation",
+            "codeSource"
+          ]
+        }
+      ]
+    },
+    "FormIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "FormIR"
+            },
+            "formId": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "designer": {
+              "type": "string"
+            },
+            "deleted": {
+              "const": false
+            }
+          },
+          "required": [
+            "objectType",
+            "formId",
+            "module",
+            "designer",
+            "designerLabel",
+            "status",
+            "deleted",
+            "categoryId",
+            "categoryName",
+            "pageCount",
+            "dataModelId",
+            "fieldCount",
+            "subtableCount",
+            "relatedPanelCount",
+            "relationCount",
+            "formulaCount"
+          ]
+        }
+      ]
+    },
+    "ControlIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "ControlIR"
+            },
+            "role": {
+              "enum": [
+                "field",
+                "subtable",
+                "related_panel"
+              ]
+            },
+            "controlId": {
+              "type": "string"
+            },
+            "fieldId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "objectType",
+            "controlId",
+            "formId",
+            "role",
+            "controlType",
+            "fieldId"
+          ]
+        }
+      ]
+    },
+    "ControlPropertyIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "ControlPropertyIR"
+            },
+            "controlId": {
+              "type": "string"
+            },
+            "controlResourceId": {
+              "type": "string"
+            },
+            "propertyKey": {
+              "type": "string"
+            },
+            "present": {
+              "type": "boolean"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "object",
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "objectType",
+            "controlId",
+            "controlResourceId",
+            "formId",
+            "propertyKey",
+            "valueType",
+            "value",
+            "present"
+          ]
+        }
+      ]
+    },
+    "LayoutIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "LayoutIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "layoutId",
+            "formId",
+            "scope",
+            "designerVersion",
+            "terminalType",
+            "layoutType",
+            "pageId",
+            "componentCount"
+          ]
+        }
+      ]
+    },
+    "SubtableIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "SubtableIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "subTableId",
+            "formId",
+            "module",
+            "name",
+            "controlType",
+            "typeRaw",
+            "fieldIds",
+            "fieldCount",
+            "properties"
+          ]
+        }
+      ]
+    },
+    "RelatedPanelIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "RelatedPanelIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "panelId",
+            "subTableId",
+            "formId",
+            "module",
+            "name",
+            "controlType",
+            "typeRaw",
+            "targetFormId",
+            "targetFormName",
+            "targetModule",
+            "targetDataset",
+            "bindLinkToDataSet",
+            "datasetFieldCount",
+            "properties"
+          ]
+        }
+      ]
+    },
+    "RelationIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "RelationIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "relationId",
+            "formId",
+            "module",
+            "sourceFieldId",
+            "sourceFieldName",
+            "kind",
+            "targetFormId",
+            "targetFormName",
+            "filterParams",
+            "filterQueryParams",
+            "conditionOperate",
+            "isAllFormData",
+            "fieldIds",
+            "selectColumn",
+            "columnFields",
+            "relateField",
+            "dataTitle",
+            "isAddForRelation"
+          ]
+        }
+      ]
+    },
+    "FormulaIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "FormulaIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "formulaId",
+            "formId",
+            "module",
+            "ownerFieldId",
+            "ownerFieldName",
+            "name",
+            "expressionText",
+            "bodyAvailable",
+            "parameters",
+            "returnType",
+            "execute",
+            "designerVersion"
+          ]
+        }
+      ]
+    },
+    "WorkflowIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "WorkflowIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "workflowId",
+            "workflowName",
+            "designerVersion",
+            "status",
+            "statusText",
+            "categoryId",
+            "categoryName",
+            "basic",
+            "formBinding",
+            "nodeCount",
+            "edgeCount",
+            "conditionCount"
+          ]
+        }
+      ]
+    },
+    "WorkflowNodeIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "WorkflowNodeIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "nodeId",
+            "workflowId",
+            "nodeName",
+            "nodeType",
+            "nodeTypeName",
+            "nodeAttribute",
+            "position",
+            "operatorSummary",
+            "operatorGroups",
+            "fieldPermissionId",
+            "nodeSettings",
+            "layoutSettings",
+            "flags"
+          ]
+        }
+      ]
+    },
+    "WorkflowEdgeIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "WorkflowEdgeIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "edgeId",
+            "workflowId",
+            "name",
+            "source",
+            "target",
+            "sourceName",
+            "targetName",
+            "orderId",
+            "flags",
+            "conditionKey",
+            "condition",
+            "tipsInfo",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    "PermissionIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "PermissionIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "permissionId",
+            "scope",
+            "formId",
+            "nodeId",
+            "workflowId",
+            "allFieldIds",
+            "readFieldIds",
+            "writeFieldIds",
+            "disabledWriteFieldIds",
+            "defaultPropFieldIds",
+            "readonlyFieldCount"
+          ]
+        }
+      ]
+    },
+    "ViewIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "ViewIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "viewId",
+            "formId",
+            "module",
+            "kind",
+            "availability"
+          ]
+        }
+      ]
+    },
+    "BusinessRuleIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "BusinessRuleIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "ruleId",
+            "kind",
+            "scope",
+            "expressionText"
+          ]
+        }
+      ]
+    },
+    "DataRuleIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "DataRuleIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "ruleId",
+            "kind",
+            "scope",
+            "fieldId",
+            "rule"
+          ]
+        }
+      ]
+    },
+    "ActionIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "ActionIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "actionId",
+            "kind",
+            "scope",
+            "ownerId",
+            "entries"
+          ]
+        }
+      ]
+    },
+    "DependencyIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "DependencyIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "dependencyId",
+            "fromResourceId",
+            "fromResourceType",
+            "toResourceId",
+            "toResourceType",
+            "relationType",
+            "resolutionStatus"
+          ]
+        }
+      ]
+    },
+    "MigrationPlanIR": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CommonEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objectType": {
+              "const": "MigrationPlanIR"
+            }
+          },
+          "required": [
+            "objectType",
+            "planId",
+            "scope",
+            "phases",
+            "resourceOrder",
+            "blockingDependencies",
+            "policy"
+          ]
+        }
+      ]
+    },
+    "FormDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "snapshot",
+        "form",
+        "dataModel",
+        "fields",
+        "controls",
+        "controlProperties",
+        "layouts",
+        "subtables",
+        "relatedPanels",
+        "relations",
+        "formulas",
+        "permissions",
+        "views",
+        "businessRules",
+        "dataRules",
+        "actions",
+        "dependencies",
+        "coverage"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.form"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "form": {
+          "$ref": "#/$defs/FormIR"
+        },
+        "dataModel": {
+          "$ref": "#/$defs/DataModelIR"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldIR"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlIR"
+          }
+        },
+        "controlProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlPropertyIR"
+          }
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LayoutIR"
+          }
+        },
+        "subtables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubtableIR"
+          }
+        },
+        "relatedPanels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelatedPanelIR"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationIR"
+          }
+        },
+        "formulas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormulaIR"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PermissionIR"
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ViewIR"
+          }
+        },
+        "businessRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BusinessRuleIR"
+          }
+        },
+        "dataRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DataRuleIR"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionIR"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DependencyIR"
+          }
+        },
+        "coverage": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "WorkflowDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "snapshot",
+        "workflow",
+        "nodes",
+        "edges",
+        "permissions",
+        "businessRules",
+        "actions",
+        "dataRules",
+        "dependencies",
+        "coverage"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.workflow"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "workflow": {
+          "$ref": "#/$defs/WorkflowIR"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowNodeIR"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowEdgeIR"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PermissionIR"
+          }
+        },
+        "businessRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BusinessRuleIR"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionIR"
+          }
+        },
+        "dataRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DataRuleIR"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DependencyIR"
+          }
+        },
+        "coverage": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "IndexDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "snapshot",
+        "applications",
+        "forms",
+        "workflows",
+        "deletedForms",
+        "dependencySummary",
+        "coverage"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.index"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "applications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ApplicationIR"
+          }
+        },
+        "forms": {
+          "type": "array"
+        },
+        "workflows": {
+          "type": "array"
+        },
+        "deletedForms": {
+          "type": "object"
+        },
+        "dependencySummary": {
+          "type": "object"
+        },
+        "coverage": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "ManifestDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "buildId",
+        "counts",
+        "files",
+        "upstream"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.manifest"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "buildId": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "files": {
+          "type": "array"
+        },
+        "upstream": {
+          "type": "array"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "DeletedFormsDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "total",
+        "deleted",
+        "items",
+        "policy"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.deleted-forms"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "deleted": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "MigrationPlanDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "documentType",
+        "generatedAt",
+        "generator",
+        "migrationPlan"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "3.0.0"
+        },
+        "documentType": {
+          "const": "source-ir.migration-plan"
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string"
+        },
+        "migrationPlan": {
+          "$ref": "#/$defs/MigrationPlanIR"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

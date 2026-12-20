@@ -1,0 +1,390 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:32:33",
+ "summary": {
+  "total": 19,
+  "byClassification": {
+   "empty_config_placeholder": 14,
+   "exists_outside_manage_catalog": 2,
+   "exists_disabled_form_outside_manage_catalog": 3
+  },
+  "byType": {
+   "form_relation_target": 16,
+   "workflow_primary_form": 3
+  },
+  "note": "在既有 19 条未解决依赖基础上，用只读 getForm 接口逐条核查目标（证据 evidence/api-calls/a03-unresolved/）。3 个流程引用表单实际为已存在但停用的 biaoge 表单；【华】差旅制度存在且启用但不在管理目录；其余 14 条为空配置占位。真正“找不到目标”的依赖为 0 条（在可查询范围内）。"
+ },
+ "items": [
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1025165086765883418",
+   "sourceFormName": "BL00碑林2023和2024年0申报的公司清单",
+   "sourceFieldId": "1025165121199513848",
+   "sourceFieldName": "地址编号（新）",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1025165086765883418",
+   "sourceFormName": "BL00碑林2023和2024年0申报的公司清单",
+   "sourceFieldId": "1025165559204388868",
+   "sourceFieldName": "地址编号（原）",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1349164083858038786",
+   "sourceFormName": "全量控件测试",
+   "sourceFieldId": "1349171483951357954",
+   "sourceFieldName": "关联流程",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（Workflow）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "Workflow",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1349164083858038786",
+   "sourceFormName": "全量控件测试",
+   "sourceFieldId": "1349171483951357955",
+   "sourceFieldName": "关联流程",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（Workflow）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "Workflow",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1349164083858038786",
+   "sourceFormName": "全量控件测试",
+   "sourceFieldId": "1349171483951357956",
+   "sourceFieldName": "关联上报",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1349164083858038786",
+   "sourceFormName": "全量控件测试",
+   "sourceFieldId": "1349171483951357957",
+   "sourceFieldName": "关联上报",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "841169216129548288",
+   "sourceFormName": "E.申请工商异常处理",
+   "sourceFieldId": "841169319380942851",
+   "sourceFieldName": "地址池",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1240853293536944129",
+   "sourceFormName": "【华】工资审批表",
+   "sourceFieldId": "1240861578622492672",
+   "sourceFieldName": "关联合同",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1257455489576574992",
+   "sourceFormName": "立项申请单",
+   "sourceFieldId": "1259361050797809664",
+   "sourceFieldName": "标准费率表查询",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1257465707492925442",
+   "sourceFormName": "【华】执业通知书",
+   "sourceFieldId": "1261952165762736129",
+   "sourceFieldName": "业务科目",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1257493985490731008",
+   "sourceFormName": "【华】报告审签表",
+   "sourceFieldId": "1257545202933080070",
+   "sourceFieldName": "业务科目",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1262944582431776788",
+   "sourceFormName": "【华】出差审批单",
+   "sourceFieldId": "1262973912795586561",
+   "sourceFieldName": "费用查询",
+   "targetFormId": "1262952712939282433",
+   "targetFormName": "【华】差旅制度",
+   "reason": "目标表单不在当前表单管理目录中",
+   "classification": "exists_outside_manage_catalog",
+   "resolution": "目标表单 1262952712939282433 通过 getForm(biaoge) 存在（【华】差旅制度），form.status=enable，但不在表单管理 getFormPage 启用/删除目录中（可能被隐藏/停用/分类过滤）",
+   "resolvedByApi": true,
+   "apiEvidence": [
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-biaoge-1262952712939282433.json",
+     "id": "1262952712939282433",
+     "name": "【华】差旅制度",
+     "status": "enable",
+     "describe": null,
+     "code": 200
+    },
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-workflow-1262952712939282433.json",
+     "id": "1262952712939282433",
+     "name": "【华】差旅制度",
+     "status": "enable",
+     "describe": null,
+     "code": 200
+    }
+   ],
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "api_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1263017721421643794",
+   "sourceFormName": "【华】出差报销单",
+   "sourceFieldId": "1271210560435372034",
+   "sourceFieldName": "差旅补贴标准",
+   "targetFormId": "1262952712939282433",
+   "targetFormName": "【华】差旅制度",
+   "reason": "目标表单不在当前表单管理目录中",
+   "classification": "exists_outside_manage_catalog",
+   "resolution": "目标表单 1262952712939282433 通过 getForm(biaoge) 存在（【华】差旅制度），form.status=enable，但不在表单管理 getFormPage 启用/删除目录中（可能被隐藏/停用/分类过滤）",
+   "resolvedByApi": true,
+   "apiEvidence": [
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-biaoge-1262952712939282433.json",
+     "id": "1262952712939282433",
+     "name": "【华】差旅制度",
+     "status": "enable",
+     "describe": null,
+     "code": 200
+    },
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-workflow-1262952712939282433.json",
+     "id": "1262952712939282433",
+     "name": "【华】差旅制度",
+     "status": "enable",
+     "describe": null,
+     "code": 200
+    }
+   ],
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "api_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1343495096316158014",
+   "sourceFormName": "报告审签表修改测试",
+   "sourceFieldId": "1343495096316158101",
+   "sourceFieldName": "业务科目",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（FormComponent）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "FormComponent",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "1622484353985312909",
+   "sourceFormName": "报销",
+   "sourceFieldId": "1622484354274213927",
+   "sourceFieldName": "关联审批流程",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（Workflow）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "Workflow",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "form_relation_target",
+   "sourceFormId": "5215124067166235362",
+   "sourceFormName": "外勤协助申请表",
+   "sourceFieldId": "5215124067169835364",
+   "sourceFieldName": "关联合同审批单",
+   "targetFormId": null,
+   "targetFormName": "",
+   "reason": "目标表单 ID 为空",
+   "classification": "empty_config_placeholder",
+   "resolution": "源字段（Workflow）的 relation.targetFormId/targetFormName 均为空，filterParams=\"[]\" 或 \"{}\"，为控件已放置但未选择目标表单/流程的空配置占位，不属于数据依赖缺失",
+   "sourceFieldControlType": "Workflow",
+   "verificationLevel": "sample_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "workflow_primary_form",
+   "workflowId": "4742760985896824065",
+   "workflowName": "日营业报告",
+   "targetFormId": "4742760985896824065",
+   "targetFormName": "【上报卡片】日营业报告",
+   "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）",
+   "classification": "exists_disabled_form_outside_manage_catalog",
+   "resolution": "getForm(biaoge) 返回该表单存在且 form.status=disable（停用），未在表单管理启用目录中；流程图引用仍存在，属于停用表单/上报卡片形态",
+   "resolvedByApi": true,
+   "apiEvidence": [
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-biaoge-4742760985896824065.json",
+     "id": "4742760985896824065",
+     "name": "日营业报告",
+     "status": "disable",
+     "describe": "营业报告",
+     "code": 200
+    },
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-workflow-4742760985896824065.json",
+     "id": "4742760985896824065",
+     "name": "日营业报告",
+     "status": "disable",
+     "describe": "营业报告",
+     "code": 200
+    }
+   ],
+   "verificationLevel": "api_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "workflow_primary_form",
+   "workflowId": "4742762768484394776",
+   "workflowName": "周营收报表",
+   "targetFormId": "4742762768484394776",
+   "targetFormName": "【上报卡片】周营收报表",
+   "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）",
+   "classification": "exists_disabled_form_outside_manage_catalog",
+   "resolution": "getForm(biaoge) 返回该表单存在且 form.status=disable（停用），未在表单管理启用目录中；流程图引用仍存在，属于停用表单/上报卡片形态",
+   "resolvedByApi": true,
+   "apiEvidence": [
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-biaoge-4742762768484394776.json",
+     "id": "4742762768484394776",
+     "name": "周营收报表",
+     "status": "disable",
+     "describe": "周营收报表",
+     "code": 200
+    },
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-workflow-4742762768484394776.json",
+     "id": "4742762768484394776",
+     "name": "周营收报表",
+     "status": "disable",
+     "describe": "周营收报表",
+     "code": 200
+    }
+   ],
+   "verificationLevel": "api_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  },
+  {
+   "type": "workflow_primary_form",
+   "workflowId": "721697060238852096",
+   "workflowName": "外勤协助申请表",
+   "targetFormId": "4745114955914066589",
+   "targetFormName": "【上报卡片】外勤协助申请表",
+   "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）",
+   "classification": "exists_disabled_form_outside_manage_catalog",
+   "resolution": "getForm(biaoge) 返回该表单存在且 form.status=disable（停用），未在表单管理启用目录中；流程图引用仍存在，属于停用表单/上报卡片形态",
+   "resolvedByApi": true,
+   "apiEvidence": [
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-biaoge-4745114955914066589.json",
+     "id": "4745114955914066589",
+     "name": "外勤协助申请表",
+     "status": "disable",
+     "describe": "设立与解异常等线下任务分配、承接、完成展示",
+     "code": 200
+    },
+    {
+     "file": "evidence/api-calls/a03-unresolved/getForm-workflow-4745114955914066589.json",
+     "id": "4745114955914066589",
+     "name": "外勤协助申请表",
+     "status": "disable",
+     "describe": "设立与解异常等线下任务分配、承接、完成展示",
+     "code": 200
+    }
+   ],
+   "verificationLevel": "api_verified",
+   "evidenceFile": "dependencies/form-dependency-graph.json (unresolvedDependencies) + normalized/forms source field + evidence/api-calls/a03-unresolved/*.json"
+  }
+ ]
+}

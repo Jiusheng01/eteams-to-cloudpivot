@@ -1,0 +1,101 @@
+{
+ "workflowId": "1240798098937847812",
+ "workflowName": "【华】业务费用申请单",
+ "node": {
+  "nodeId": "1240798098937847817",
+  "nodeName": "部门审批",
+  "nodeType": "1",
+  "nodeTypeName": "审批",
+  "operatorNameStr": "上级审批",
+  "hasAddAction": false,
+  "operatorGroups": [
+   {
+    "groupId": "1240835709950328833",
+    "groupName": "上级审批",
+    "ruleCount": 1,
+    "detail": {
+     "present": true,
+     "ok": true,
+     "response": {
+      "code": 200,
+      "msg": "接口返回成功",
+      "status": true,
+      "data": [
+       {
+        "executeOrdersCN": "",
+        "hrmBrowserDataDtos": [
+         {
+          "id": "4197374807641082947",
+          "name": "曹利春",
+          "avatar": {
+           "previewPath": "/api/file/preview?type=redirect&imgFormat=small&fileId=",
+           "appPreviewPath": "/api/app/file/preview?type=redirect&imgFormat=small&fileId=",
+           "name": "曹利春",
+           "gender": "female",
+           "userId": "4197374807641082947"
+          },
+          "_entityType": "user",
+          "delete": false
+         }
+        ],
+        "orSignNum": 0,
+        "groupId": "1240835709950328833",
+        "isExtendType": 0,
+        "customActionClazz": "",
+        "customSqlSourceType": "",
+        "levelObjCN": "",
+        "excludeSetCN": "",
+        "objLevelType": -1,
+        "itemName": "曹利春",
+        "customSql": "",
+        "conditionId": "-1",
+        "id": "1",
+        "competeOtherView": "0",
+        "orSignType": 0,
+        "isBelong": 0,
+        "levelObj": "",
+        "coOperatorDto": "",
+        "objLevelTypeCN": "",
+        "level": "",
+        "extendData": "",
+        "coOperator": "",
+        "includeTypeCN": "",
+        "virtualIdCN": "行政组织",
+        "excludeSet": [],
+        "condition": "",
+        "isOpen": true,
+        "customSqlName": "",
+        "customSqlSource": "",
+        "hrmOperators": "4197374807641082947",
+        "isLastCycleCN": "所有轮次操作者",
+        "orders": "0.00",
+        "executeOrders": "",
+        "nodeId": "1240798098937847817",
+        "workflowId": "1240798098937847812",
+        "coSignOrder": 0,
+        "groupType": "指定人",
+        "competeSignOrder": "0",
+        "hrmOperatorsCN": "曹利春",
+        "operatorSetId": "1247901523817766917",
+        "isLastCycle": -1,
+        "coIsOpen": 0,
+        "coPermissions": [],
+        "signOrderCN": "会签",
+        "includeType": -1,
+        "groupTypeId": "101",
+        "coOperatorCN": "",
+        "signOrder": 1,
+        "isBelongCN": "",
+        "coOperatorType": 0,
+        "bigTypeId": 1,
+        "customActionName": "",
+        "virtualId": "1"
+       }
+      ],
+      "fail": false
+     }
+    }
+   }
+  ]
+ }
+}

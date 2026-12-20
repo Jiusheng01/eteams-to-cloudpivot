@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-relations-index",
+  "applicableVersion": "8.6.51",
+  "title": "关联 / 子表 / 统计索引",
+  "summary": {
+    "relationControls": [
+      80,
+      81,
+      82,
+      90
+    ],
+    "relationPropertyInstances": 125,
+    "subtableControls": [
+      201,
+      300
+    ],
+    "runtimeStatus": "not_verified",
+    "eternalExternalDetail": "needs_dependency"
+  },
+  "evidenceMap": {
+    "relations": "cloudpivot-export/lab-automation/agents/02-relations/report.md"
+  },
+  "relationControls": [
+    {
+      "controlType": 80,
+      "controlKey": "RelevanceForm",
+      "controlName": "关联单选",
+      "propertyCount": 39,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 81,
+      "controlKey": "RelevanceFormEx",
+      "controlName": "关联多选",
+      "propertyCount": 37,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 82,
+      "controlKey": "RelevanceData",
+      "controlName": "关联引用",
+      "propertyCount": 18,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 90,
+      "controlKey": "ReverseRelevance",
+      "controlName": "关联查询",
+      "propertyCount": 31,
+      "validationStatus": "needs_dependency"
+    }
+  ],
+  "subtableControls": [
+    {
+      "controlType": 201,
+      "controlName": "子表",
+      "validationStatus": "save_verified",
+      "schemaPropertyCount": 35
+    },
+    {
+      "controlType": 300,
+      "controlName": "子表汇总",
+      "validationStatus": "save_verified",
+      "schemaPropertyCount": 8
+    }
+  ],
+  "subtableFacts": {
+    "statisticMount": "Sheet.statistics[]",
+    "statKeyRule": "stat-<columnKey>",
+    "defaults": "rows=2, editable=true, showTotal=false, defaultPageSize=50, statisticMode=sum"
+  },
+  "eteamsMapping": {
+    "file": "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+  },
+  "gaps": [
+    "conditions/mobileConditions/searchFormula/queryDataRange/mappings 无非空样本",
+    "sheetFiters/defaultSort/headGroup 无非空样本",
+    "90.fieldCode 对子表列的可用性未确认 (GAP-06)",
+    "四类 eteams SubTableControl 外部明细无云枢等价证据",
+    "所有关联运行时查询/回填/跨应用权限 not_verified"
+  ],
+  "relatedFeatures": [
+    "CP-REL-01",
+    "CP-REL-02",
+    "CP-REL-03",
+    "CP-REL-04",
+    "CP-REL-05"
+  ]
+}

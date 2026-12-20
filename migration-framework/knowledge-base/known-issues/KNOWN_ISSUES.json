@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:58:04+08:00",
+  "documentType": "cloudpivot-known-issues-index",
+  "applicableVersion": "8.6.51",
+  "title": "已知问题与证据缺口索引",
+  "summary": {
+    "total": 19,
+    "bySeverity": {
+      "high": 10,
+      "medium": 6,
+      "info": 3
+    },
+    "byStatus": {
+      "open": 16,
+      "documented": 3
+    }
+  },
+  "issues": [
+    {
+      "id": "KI-01",
+      "title": "Batch1 表单 published=false：只有 draft，运行态未验证",
+      "area": "form",
+      "severity": "high",
+      "status": "open",
+      "description": "Batch1 只做 1 次 bizsheet/update 草稿保存；ZIP 中 publishedAttributesJson / publishedViewJson 为 null；39/39 检查全部基于草稿与导出，不含发布与运行时。",
+      "impact": "不能把 draft_saved 当 publish/runtime；导入若读 published 字段则看不到草稿控件。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/verification-report.md",
+        "cloudpivot-export/batch1-result/batch1/round2/verification.json",
+        "cloudpivot-export/batch1-result/after-batch1.zip"
+      ],
+      "relatedFeatures": [
+        "CP-FORM-01",
+        "CP-FORM-03"
+      ]
+    },
+    {
+      "id": "KI-02",
+      "title": "ApprovalInfo(254) 不能按普通数据项创建",
+      "area": "data-model",
+      "severity": "high",
+      "status": "open",
+      "description": "bizproperty/create(propertyType=254) 返回「未知类型:APPROVAL_INFO」；设计器识别为非数据插件控件；需 workflowCode + activityName。",
+      "impact": "Batch1 未创建 ApprovalInfo；AppleInfo 系工作流依赖。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/batch1/round1-responses/07-prop-create-lab_f_appinfo.json",
+        "cloudpivot-export/batch1-result/verification-report.md"
+      ],
+      "relatedFeatures": [
+        "CP-DM-06",
+        "CP-CTL-254"
+      ]
+    },
+    {
+      "id": "KI-03",
+      "title": "90.fieldCode 只过滤 propertyType 80 的字段，子表列可能不可选",
+      "area": "relation",
+      "severity": "medium",
+      "status": "open",
+      "description": "前端 JS 过滤 propertyType===RelevanceForm(80) 且 relativeCode===当前模型 code 的字段；81 不在过滤内；bizproperty/list 只返回顶层 data（子表列在 subSchema.properties 内）。",
+      "impact": "C2 子表字段 80 反向关联可能无法设计；需 GAP-06 探针或改方案。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/07-relation-experiment/report.md",
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/report.md"
+      ],
+      "relatedFeatures": [
+        "CP-REL-05",
+        "CP-CTL-090"
+      ]
+    },
+    {
+      "id": "KI-04",
+      "title": "81 selectMode 类型歧义：schema default=string，all_001 样本=array",
+      "area": "relation",
+      "severity": "medium",
+      "status": "open",
+      "description": "control_defaults[81].selectMode=\"popup\"（string），但 all_001 81 样本为 [\"popup\"]（array）。",
+      "impact": "Save 时应取哪一形态未确认；已设计回读判定。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/research/source/all_001-8473a9be800d45e9bb7a9fc868599b56/meta/form/all_001.form.json"
+      ],
+      "relatedFeatures": [
+        "CP-CTL-081",
+        "CP-REL-01"
+      ]
+    },
+    {
+      "id": "KI-05",
+      "title": "schema 与 defaults 7 处键差异：defaults 多 optionsSet 等",
+      "area": "controls",
+      "severity": "medium",
+      "status": "open",
+      "description": "5/6/7/19 的 defaults 多 optionsSet；80/81 多 mainTableCode、relativeMainPropertyMatchCode；82 多 referenceFieldPropertyType、referenceFieldControlType。",
+      "impact": "这 7 个键是否可保存进 options 未确认；B2-0 计划以单变量差分确认。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "relatedFeatures": [
+        "CP-CTL-005",
+        "CP-CTL-081",
+        "CP-CTL-082"
+      ]
+    },
+    {
+      "id": "KI-06",
+      "title": "空字符串/空数组默认值不是有效规则：条件/映射/过滤/校验无非空样本",
+      "area": "relation",
+      "severity": "high",
+      "status": "open",
+      "description": "conditions/mobileConditions/searchFormula/queryDataRange/mappings/sheetFiters/defaultSort/headGroup 在所有可读样本均为空；requiredFormula/displayFormula/verifyFormula 等非空样本为 0。",
+      "impact": "不能把空默认当有效过滤表达式；不能宣称语法已实现。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/report.md",
+        "cloudpivot-export/lab-automation/agents/03-forms/report.md",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json"
+      ],
+      "relatedFeatures": [
+        "CP-REL-02",
+        "CP-REL-03",
+        "CP-FORM-05"
+      ]
+    },
+    {
+      "id": "KI-07",
+      "title": "控件计数口径：51 schema 比 50 注册控件多 Label(0)",
+      "area": "controls",
+      "severity": "info",
+      "status": "documented",
+      "description": "51 schema 含未注册 Label(0)（9 属性）；50 注册控件；1163 属性实例含 Label 9；188 不同属性名。catalog 47 项 → registry 补 3（14,203,300）。",
+      "impact": "引用数字时必须带口径；不能把 50 与 51 混用。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json"
+      ],
+      "relatedFeatures": []
+    },
+    {
+      "id": "KI-08",
+      "title": "ZIP 与 API 表示差异和未解决不一致",
+      "area": "zip",
+      "severity": "medium",
+      "status": "open",
+      "description": "枚举 ZIP 字符串 vs API 数字；UTC -8h；包装字段名不同；bindWorkflow trees true vs manifest/folders false；visibleType 1/4 vs 2/5；draft id 与 header id 不同；模型树节点 id != get_all id；app version=null。",
+      "impact": "ZIP 与 API 语义一致但表示层不完全一致；导入/比对不能字面相等。",
+      "evidence": [
+        "cloudpivot-export/research/phase3/zip-api-comparison.json",
+        "cloudpivot-export/research/phase3/completeness-report.md"
+      ],
+      "relatedFeatures": [
+        "CP-ZIP-05"
+      ]
+    },
+    {
+      "id": "KI-09",
+      "title": "动作流：地址池和 44 JS/801 API 路径未发现，但平台级存在性无法确认",
+      "area": "action",
+      "severity": "high",
+      "status": "open",
+      "description": "未发现应用级独立动作流配置（ZIP无文件、业务规则仅系统节点、workflow bizActions 全空）；发现平台 AI 编排 /api/ai/workflow/* 属另一模块。",
+      "impact": "不能断言平台不存在；独立动作流模板/写接口 not_verified。",
+      "evidence": [
+        "cloudpivot-export/research/phase3/actionflow-research.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json"
+      ],
+      "relatedFeatures": [
+        "CP-ACT-01",
+        "CP-ACT-02"
+      ]
+    },
+    {
+      "id": "KI-10",
+      "title": "列表权限 listPermissions 无任何只读接口或 ZIP 暴露",
+      "area": "view",
+      "severity": "high",
+      "status": "open",
+      "description": "query.get(PC/APP) 不返回列表权限；ZIP manifest.permissions=null 且无 ACL 文件；未发现可验证接口。",
+      "impact": "列表权限无法配置验证；not_exposed → not_verified。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "cloudpivot-export/research/phase3/zip-api-comparison.json"
+      ],
+      "relatedFeatures": [
+        "CP-VIEW-06",
+        "CP-PERM-03"
+      ]
+    },
+    {
+      "id": "KI-11",
+      "title": "Workflow update 请求体未确认（WF-0）",
+      "area": "workflow",
+      "severity": "high",
+      "status": "open",
+      "description": "workflow/create、list、get_draft、validate、publish 等端点静态确认；workflow/update 仅确认入参原样作为 body，workflowDesign chunk 95383 未捕获。候选体 wf0-candidate-update.json 含 8 个占位符，not_verified。",
+      "impact": "不能凭候选体写入；WF-1 需先确认 body。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/WF-0.md",
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/api-discovery.json"
+      ],
+      "relatedFeatures": [
+        "CP-WF-02"
+      ]
+    },
+    {
+      "id": "KI-12",
+      "title": "表单事件 frontEndEvents 无非空样本",
+      "area": "form",
+      "severity": "high",
+      "status": "open",
+      "description": "真正事件在 bizsheet options JSON 的 frontEndEvents[]，由 customButtonJson[].bindAction=FRONT_EVENT + actionConfig.frontEndEvents 引用；地址池/all_001/Batch1 均空。",
+      "impact": "无事件结构/触发/服务调用验证；FORM-5 被排除在授权外。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/FORM-5.md",
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/report.md"
+      ],
+      "relatedFeatures": [
+        "CP-FORM-11"
+      ]
+    },
+    {
+      "id": "KI-13",
+      "title": "计算规则 write API 与定时任务 scheduler 结构未确认",
+      "area": "rule",
+      "severity": "high",
+      "status": "open",
+      "description": "计算规则=dataRuleType CALCULATE_RULE(2) 的 bizDataRuleModels；写端点未在已加载 JS 确认；Scheduler=业务规则 bizRuleType=2 的 nodeType=Scheduler + schedulerSetting；无非空样本。",
+      "impact": "不能证明计算规则/定时任务的保存与运行。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/08-api-discovery/RV-3.md",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/calculation-rule-library.json"
+      ],
+      "relatedFeatures": [
+        "CP-RULE-05",
+        "CP-RULE-06",
+        "CP-RULE-07"
+      ]
+    },
+    {
+      "id": "KI-14",
+      "title": "泛微 wfSymbol 66 流程全部为空，不能直接映射 workflowCode",
+      "area": "compatibility",
+      "severity": "medium",
+      "status": "open",
+      "description": "泛微 66 流程 wfSymbol 全部为空；云枢 workflowCode 例 address_pool。需生成唯一 workflowCode。",
+      "impact": "流程迁移需人工/规则生成编码。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/report.md"
+      ],
+      "relatedFeatures": [
+        "CP-WF-01"
+      ]
+    },
+    {
+      "id": "KI-15",
+      "title": "泛微四类外部明细不是可编辑子表 201，云枢等价未验证",
+      "area": "compatibility",
+      "severity": "high",
+      "status": "open",
+      "description": "四类 SubTableControl（收款记录/批量收款记录/开票记录/退款记录）引用其他 workflow 表单记录，按 thisData FormComponent eq 过滤，各有 6 显示列。",
+      "impact": "不能直接建 201 冒充；C1/C3 主表 80 反向，C2 needs_api_discovery，C4 needs_dependency。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/report.md"
+      ],
+      "relatedFeatures": [
+        "CP-REL-05"
+      ]
+    },
+    {
+      "id": "KI-16",
+      "title": "e-teams 统计口径修订 AUD-01/02/03 与 19 未解决依赖已核查",
+      "area": "eteams",
+      "severity": "info",
+      "status": "documented",
+      "description": "启用控件类型 43 类（含已删除 46）；旧 normalized 漏收老版 7 个 SubTableControl，已补录；条件连线按 links[].hasCondition 复算 34（旧报告 35）为准；19 未解决 → 14 empty placeholder + 2 目录外 + 3 已停用；真实缺失 0。",
+      "impact": "引用泛微数字必须用修订值。",
+      "evidence": [
+        "eteams-research/knowledge-base/15-UNRESOLVED-AND-LIMITS.md",
+        "eteams-research/knowledge-base/00-OVERVIEW.md"
+      ],
+      "relatedFeatures": []
+    },
+    {
+      "id": "KI-17",
+      "title": "checkType=4 语义未声明，不猜测",
+      "area": "rule",
+      "severity": "info",
+      "status": "documented",
+      "description": "地址池 8 条数据规则 dataRuleType=1 CHECK_RULE、checkType=4、{maxLength:200}；API 无枚举说明。",
+      "impact": "只能记录原值，不能推断校验子类型。",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/research/phase3/data-rules-full.json"
+      ],
+      "relatedFeatures": [
+        "CP-RULE-04"
+      ]
+    },
+    {
+      "id": "KI-18",
+      "title": "工具/环境：Chrome DevTools MCP list_pages 超时；state_store 自测挂起未计入通过",
+      "area": "tooling",
+      "severity": "medium",
+      "status": "open",
+      "description": "本轮无在线采集；experiment-runner self-test 仅本地校验；state_store 持久化因沙箱超时已停止，不算通过。",
+      "impact": "本轮证据全部来自既有文件；未做在线核验。",
+      "evidence": [
+        "VALIDATION_MATRIX.json",
+        "cloudpivot-export/lab-automation/agents/06-automation/report.md"
+      ],
+      "relatedFeatures": []
+    },
+    {
+      "id": "KI-19",
+      "title": "无 import_verified / runtime_verified 结论",
+      "area": "verification",
+      "severity": "high",
+      "status": "open",
+      "description": "所有功能清单条目的 verificationStatus 分布中 import_verified=0、runtime_verified=0；Batch1 只有 save_verified(12)/export_verified(2) 的个别对象。",
+      "impact": "不得将静态/sample/save 状态泛化为运行时通过。",
+      "evidence": [
+        "cloudpivot-export/batch1-result/verification-report.md",
+        "VALIDATION_MATRIX.json"
+      ],
+      "relatedFeatures": []
+    }
+  ]
+}

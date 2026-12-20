@@ -1,0 +1,561 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:58:09",
+ "project": "泛微 e-teams 源端配置研究与知识库建设（只读）",
+ "verificationLevels": [
+  "static_verified",
+  "api_verified",
+  "sample_verified",
+  "cross_sample_verified",
+  "inferred",
+  "needs_dependency",
+  "not_verified"
+ ],
+ "summary": {
+  "capabilities": 26,
+  "byLevel": {
+   "api_verified": 15,
+   "sample_verified": 6,
+   "cross_sample_verified": 4,
+   "static_verified": 1
+  },
+  "acceptanceBuckets": {
+   "已发现的功能（discovered）": 20,
+   "已采集的配置（collected）": "180 表单 / 66 流程 / 1215+ 原始响应 / 50 公式正文 / 200 函数",
+   "已验证的配置（verified, api/sample/cross）": 25,
+   "尚未验证的配置（not_verified）": 8,
+   "无法读取的配置（unreadable）": 1,
+   "需要平台实验的配置（needs_experiment）": 8
+  },
+  "honestyNote": "验证等级严格按证据：static_verified=仅前端代码；api_verified=真实只读接口响应；sample_verified=真实配置样本；cross_sample_verified=多独立样本交叉；未发现证据一律 not_verified，不推测平台能力。"
+ },
+ "capabilities": [
+  {
+   "id": "CAP-FORM-CATALOG",
+   "module": "表单",
+   "capability": "表单目录（启用/已删除、分页、分组）",
+   "discovered": true,
+   "collected": 180,
+   "total": 180,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "eteams-form-export/catalog/form-catalog.json",
+    "eteams-form-export/catalog/form-groups.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-FORM-NEW",
+   "module": "表单",
+   "capability": "新版设计器表单配置（完整字段/布局/属性/选项/关联）",
+   "discovered": true,
+   "collected": 115,
+   "total": 115,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "eteams-form-export/normalized/forms/*（designer=new）",
+    "eteams-form-export/raw/forms/*/layout.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-FORM-OLD",
+   "module": "表单",
+   "capability": "老版设计器表单配置",
+   "discovered": true,
+   "collected": 42,
+   "total": 42,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "eteams-form-export/normalized/forms/*（designer=old）",
+    "eteams-form-export/raw/forms/*/preview.json|fields.json"
+   ],
+   "gaps": "老版 SubTableControl 7 个已由 Agent03/06 补齐"
+  },
+  {
+   "id": "CAP-FIELDS",
+   "module": "表单",
+   "capability": "启用表单字段",
+   "discovered": true,
+   "collected": 2655,
+   "total": 2655,
+   "coverageRate": 100.0,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "reports/baseline-verification.json",
+    "agents/01-controls/control-property-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-CONTROL-TYPES",
+   "module": "控件",
+   "capability": "启用表单控件类型（含已删除共 46 类；平台注册 414 组件）",
+   "discovered": true,
+   "collected": 43,
+   "total": 43,
+   "coverageRate": 100.0,
+   "verificationLevel": "cross_sample_verified",
+   "evidence": [
+    "agents/01-controls/control-registry.json"
+   ],
+   "gaps": "启用口径 43 类；仅已删除表单出现 Switch/EinvoiceComponent/PositionComponent"
+  },
+  {
+   "id": "CAP-CONTROL-PROPS",
+   "module": "控件",
+   "capability": "控件属性定义（rawConfig 属性名统计 + 新版55/老版41组件属性）",
+   "discovered": true,
+   "collected": 281,
+   "total": 281,
+   "coverageRate": 100.0,
+   "verificationLevel": "cross_sample_verified",
+   "evidence": [
+    "agents/01-controls/control-property-registry.json"
+   ],
+   "gaps": "属性语义/枚举值部分未验证；出厂默认未获取"
+  },
+  {
+   "id": "CAP-FORMULAS",
+   "module": "公式",
+   "capability": "公式字段正文（/api/excel/formula/detail）",
+   "discovered": true,
+   "collected": 50,
+   "total": 50,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/02-form-logic/formula-registry.json",
+    "evidence/api-calls/a02-formula/details/"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-FUNCTIONS",
+   "module": "公式",
+   "capability": "公式函数注册表（/api/excel/formula/funcList）",
+   "discovered": true,
+   "collected": 200,
+   "total": 200,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/02-form-logic/formula-function-registry.json"
+   ],
+   "gaps": "函数运行时行为未验证"
+  },
+  {
+   "id": "CAP-FLINKAGE",
+   "module": "公式/联动",
+   "capability": "字段条件规则与关联筛选条件",
+   "discovered": true,
+   "collected": 268,
+   "total": null,
+   "coverageRate": null,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "agents/02-form-logic/field-linkage-registry.json"
+   ],
+   "gaps": "新版字段级显隐/必填联动条件未在布局响应中发现（not_verified）"
+  },
+  {
+   "id": "CAP-VALIDATION",
+   "module": "校验",
+   "capability": "字段校验规则（required/typeLen/regular/unique/maxNum/minNum/customcheck）",
+   "discovered": true,
+   "collected": 11,
+   "total": null,
+   "coverageRate": null,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "agents/02-form-logic/validation-rule-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-EVENTS",
+   "module": "事件/按钮",
+   "capability": "组件级事件 eventGroup / comButton / 表单级事件",
+   "discovered": true,
+   "collected": 11,
+   "total": null,
+   "coverageRate": null,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "agents/02-form-logic/form-event-registry.json"
+   ],
+   "gaps": "未见表单级事件/业务规则对象；真实按钮样本 0"
+  },
+  {
+   "id": "CAP-RELATIONS",
+   "module": "关联",
+   "capability": "外部关联明细 FormComponent 字段（引用+过滤+映射）",
+   "discovered": true,
+   "collected": 235,
+   "total": 235,
+   "coverageRate": 100.0,
+   "verificationLevel": "cross_sample_verified",
+   "evidence": [
+    "agents/03-relations/relation-type-registry.json",
+    "agents/03-relations/external-detail-schema.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-SUBTABLE",
+   "module": "子表",
+   "capability": "内嵌存储子表 DataTable/DetailTable",
+   "discovered": true,
+   "collected": 30,
+   "total": 30,
+   "coverageRate": 100.0,
+   "verificationLevel": "cross_sample_verified",
+   "evidence": [
+    "agents/03-relations/subtable-schema.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-SUBTABLE-DISPLAY",
+   "module": "子表/关联",
+   "capability": "关联子表展示 SubTableControl（新12/老7）",
+   "discovered": true,
+   "collected": 19,
+   "total": 19,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/03-relations/external-detail-schema.json"
+   ],
+   "gaps": "老版 7 个为 AUD-02 修订补录"
+  },
+  {
+   "id": "CAP-TEMPLATES",
+   "module": "数据源",
+   "capability": "数据源模板（8 模板/72 选项/72 引用）",
+   "discovered": true,
+   "collected": 8,
+   "total": 8,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/03-relations/datasource-template-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-DEP-GRAPH",
+   "module": "依赖",
+   "capability": "统一依赖图（含 SubTableControl 展示边与环检测）",
+   "discovered": true,
+   "collected": 795,
+   "total": null,
+   "coverageRate": null,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "agents/03-relations/dependency-graph.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-UNRESOLVED",
+   "module": "依赖",
+   "capability": "19 条未解决依赖逐条核查",
+   "discovered": true,
+   "collected": 19,
+   "total": 19,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/03-relations/unresolved-dependencies.json",
+    "evidence/api-calls/a03-unresolved/"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-BASIC",
+   "module": "流程",
+   "capability": "流程基础配置/版本/绑定",
+   "discovered": true,
+   "collected": 66,
+   "total": 66,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflow-list.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-NODES",
+   "module": "流程",
+   "capability": "流程节点（4 类节点）",
+   "discovered": true,
+   "collected": 339,
+   "total": 339,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-node-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-EDGES",
+   "module": "流程",
+   "capability": "流程连线与条件明细（34 条件连线/34 条件明细）",
+   "discovered": true,
+   "collected": 301,
+   "total": 301,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-edge-schema.json",
+    "agents/04-workflows/workflow-condition-schema.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-PARTICIPANTS",
+   "module": "流程",
+   "capability": "操作组/操作者规则（11 类 groupType，已脱敏）",
+   "discovered": true,
+   "collected": 507,
+   "total": 507,
+   "coverageRate": 100.0,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-participant-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-PERMISSION",
+   "module": "流程",
+   "capability": "节点字段权限",
+   "discovered": true,
+   "collected": 241,
+   "total": 339,
+   "coverageRate": 71.09,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-permission-schema.json"
+   ],
+   "gaps": "98 节点无独立字段权限"
+  },
+  {
+   "id": "CAP-WORKFLOW-ACTIONS",
+   "module": "流程",
+   "capability": "节点操作菜单（25 项固定菜单/56 menutype，含 hidden）",
+   "discovered": true,
+   "collected": 16247,
+   "total": null,
+   "coverageRate": null,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-action-registry.json"
+   ],
+   "gaps": ""
+  },
+  {
+   "id": "CAP-WORKFLOW-FORM-MAP",
+   "module": "流程",
+   "capability": "流程↔表单主绑定解析",
+   "discovered": true,
+   "collected": 63,
+   "total": 66,
+   "coverageRate": 95.45,
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "agents/04-workflows/workflow-form-mapping.json"
+   ],
+   "gaps": "3 个未解析表单已核实存在但停用"
+  },
+  {
+   "id": "CAP-PLATFORM-FEATURES",
+   "module": "平台",
+   "capability": "功能目录评估（20 项功能点）",
+   "discovered": true,
+   "collected": 20,
+   "total": 20,
+   "coverageRate": 100.0,
+   "verificationLevel": "static_verified",
+   "evidence": [
+    "agents/05-platform/platform-feature-catalog.json"
+   ],
+   "gaps": "打印模板/视图列表/自动化/通知模板未发现证据（not_verified）"
+  },
+  {
+   "id": "CAP-IR",
+   "module": "工具/IR",
+   "capability": "Source IR 模型 + 示例 + 工具链 + 离线测试",
+   "discovered": true,
+   "collected": 4,
+   "total": 4,
+   "coverageRate": 100.0,
+   "verificationLevel": "sample_verified",
+   "evidence": [
+    "source-ir/source-ir-schema.json",
+    "source-ir/examples/",
+    "agents/06-automation/tests/RESULTS.json"
+   ],
+   "gaps": "离线测试 12/12 通过；在线采集本轮未执行"
+  }
+ ],
+ "moduleStatus": {
+  "01-controls": {
+   "agent": "01-controls",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "control-registry.json",
+    "control-property-registry.json",
+    "control-defaults.json",
+    "designer-version-diff.json",
+    "control-evidence-index.json",
+    "report.md"
+   ],
+   "stats": {
+    "totalRegistryEntries": 445,
+    "usedEnabledControlTypes": 43,
+    "usedIncludingDeleted": 46,
+    "registeredAllFields": 414,
+    "newCompTypes": 55,
+    "oldCompKeys": 41,
+    "distinctFieldProperties": 281,
+    "verificationLevels": {
+     "api_verified": 41,
+     "cross_sample_verified": 39,
+     "sample_verified": 7,
+     "static_verified": 358
+    }
+   }
+  },
+  "02-form-logic": {
+   "agent": "02-form-logic",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "formula-registry.json",
+    "formula-function-registry.json",
+    "formula-field-mapping.json",
+    "form-event-registry.json",
+    "field-linkage-registry.json",
+    "validation-rule-registry.json",
+    "report.md"
+   ],
+   "stats": {
+    "formulaFields": 50,
+    "formulaBodiesFromApi": 50,
+    "functions": 200,
+    "usedFunctions": 9,
+    "conditionItems": 268,
+    "eventGroupConfigs": 11,
+    "comButtonConfigs": 0
+   }
+  },
+  "03-relations": {
+   "agent": "03-relations",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "relation-type-registry.json",
+    "relation-property-registry.json",
+    "subtable-schema.json",
+    "external-detail-schema.json",
+    "datasource-template-registry.json",
+    "dependency-graph.json",
+    "unresolved-dependencies.json",
+    "report.md"
+   ],
+   "stats": {
+    "relationSubtableDisplay": {
+     "new": 12,
+     "old": 7
+    },
+    "embeddedSubtables": 30,
+    "externalRelatedDetailFields": 235,
+    "templates": 19,
+    "unresolved": 19,
+    "unresolvedByClass": {
+     "empty_config_placeholder": 14,
+     "exists_outside_manage_catalog": 2,
+     "exists_disabled_form_outside_manage_catalog": 3
+    }
+   }
+  },
+  "04-workflows": {
+   "agent": "04-workflows",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "workflow-schema.json",
+    "workflow-node-registry.json",
+    "workflow-edge-schema.json",
+    "workflow-condition-schema.json",
+    "workflow-participant-registry.json",
+    "workflow-permission-schema.json",
+    "workflow-action-registry.json",
+    "workflow-form-mapping.json",
+    "report.md"
+   ],
+   "stats": {
+    "workflows": 66,
+    "nodes": 339,
+    "links": 301,
+    "conditionalLinks": 34,
+    "conditions": 34,
+    "operatorGroups": 347,
+    "operatorRules": 507,
+    "fieldPermissionNodes": 241,
+    "menuTypes": 56,
+    "formMappingResolved": 63
+   }
+  },
+  "05-platform": {
+   "agent": "05-platform",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "platform-feature-catalog.json",
+    "application-schema.json",
+    "view-schema.json",
+    "automation-schema.json",
+    "print-template-schema.json",
+    "permission-reference-schema.json",
+    "report.md"
+   ],
+   "stats": {
+    "features": 20,
+    "apiVerified": 6,
+    "staticVerified": 8,
+    "notVerified": 4,
+    "staticApiPaths": 84
+   }
+  },
+  "06-automation": {
+   "agent": "06-automation",
+   "status": "DONE_BY_LEAD",
+   "outputs": [
+    "api-registry.json",
+    "source-ir-schema.json",
+    "source-ir-examples/",
+    "collector/",
+    "validators/",
+    "tests/",
+    "usage.md",
+    "report.md"
+   ],
+   "stats": {
+    "apiEndpoints": 52,
+    "irExamples": 4,
+    "testsPassed": 12,
+    "testsTotal": 12,
+    "testsAllPassed": true
+   }
+  }
+ },
+ "tests": {
+  "passed": 12,
+  "total": 12,
+  "allPassed": true
+ }
+}

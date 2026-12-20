@@ -1,0 +1,35 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:47:50",
+ "status": "not_found_except_component_events",
+ "summary": {
+  "automationRulesConfigFound": false,
+  "scheduledTaskConfigFound": false,
+  "notificationTemplateConfigFound": false,
+  "componentEventConfigs": 11,
+  "nodeMenuNotificationItem": "MESSAGE_SET（消息接收设置）",
+  "workflowTriggerConditionFound": false
+ },
+ "finding": "本轮在 157 启用表单 + 23 删除表单的 raw 配置、66 流程 raw 响应、29 个前端 JS 中均未发现独立“自动化规则 / 定时任务 / 触发器 / 通知模板”配置对象或只读接口。已证实的仅有：(1) 新版设计器组件级 eventGroup（11 处，4 表单，事件类型如 CLICKDATA→NewPage）；(2) 流程节点菜单 MESSAGE_SET/REMIND/SUPERVISE 等操作项；(3) 字段级公式、条件、校验（见 Agent 02）。",
+ "componentEventSchema": {
+  "path": "new layout comps[].config.eventGroup",
+  "shape": "[[{type:\"CLICKDATA\", name:\"单击每一条数据\", id, disableDelete, events:[{type:\"NewPage\", id, linkInfo:{page:{pageId,pageName,pageType,openMode}, openMode, params:[{name,type,value}]}}], actionDesc:{}}]]",
+  "observedEventTypes": [
+   "CLICKDATA",
+   "NewPage"
+  ],
+  "evidence": "agents/02-form-logic/form-event-registry.json"
+ },
+ "notificationReference": {
+  "nodeMenuItems": [
+   "MESSAGE_SET(消息接收设置)",
+   "REMIND(催办)",
+   "SUPERVISE(督办)"
+  ],
+  "smsApiStatic": "/api/bs/sms/getDefaultSignForNotice（仅前端静态路径）"
+ },
+ "unverified": [
+  "是否存在独立的自动化规则/定时任务/通知模板配置模块未验证（not_verified），不得据此断言平台没有该功能",
+  "流程触发条件/流程事件配置未在 27 个已采集流程接口响应中发现"
+ ]
+}

@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-layout",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams layout components -> CloudPivot 8.6.51 layout candidate. Complex grids/groups/tabs remain needs_dependency until layout experiments.",
+  "evidencePolicy": "Legacy layout-mapping reference + CloudPivot control registry/property matrix. static_verified only structural/static; no layout save/export/runtime verification.",
+  "summary": {
+    "entries": 17,
+    "byClassification": {
+      "composite": 2,
+      "needs_dependency": 2,
+      "transformed": 7,
+      "direct": 2,
+      "needs_manual_review": 2,
+      "unsupported": 2
+    }
+  },
+  "items": [
+    {
+      "mappingId": "LM-001",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "ColumnTwo",
+      "targetType": "cloudpivotLayoutRow",
+      "targetProperty": "options.span=[12,12] candidate for one-control-per-column rows",
+      "transformation": "Candidate 24-grid row [12,12] only when each of two source columns holds exactly one simple control; otherwise manual.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Empty columns/multi-control slots/nested containers/mobile wrap not equivalent."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "composite",
+      "candidateTargetProperty": "options.span=[12,12] candidate for one-control-per-column rows"
+    },
+    {
+      "mappingId": "LM-002",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "ColumnThree",
+      "targetType": "cloudpivotLayoutRow",
+      "targetProperty": "options.span=[8,8,8] candidate for one-control-per-column rows",
+      "transformation": "Candidate 24-grid row [8,8,8] only for simple rows; empty/multi-control slots require manual layout.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Empty middle slot etc. cannot be flattened vertically and claimed equivalent."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "composite",
+      "candidateTargetProperty": "options.span=[8,8,8] candidate for one-control-per-column rows"
+    },
+    {
+      "mappingId": "LM-003",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "MultiColumn",
+      "targetType": "cloudpivotLayoutRow",
+      "targetProperty": "unknown width-derived spans",
+      "transformation": "Derive spans from source column widths only after layout experiment; not auto-emitted.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Widths/empty slots/nesting unresolved."
+      ],
+      "confidence": "none",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "unknown width-derived spans"
+    },
+    {
+      "mappingId": "LM-004",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "Collapse",
+      "targetType": "cloudpivotControl:200",
+      "targetProperty": "controlType=200;controlKey=Group;propertyType=null",
+      "transformation": "Map eteams Collapse to CloudPivot Group title 200; preserve title/order and closeCollapse only as candidate.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Group scope/folding may not match source children; non-empty nested layout sample absent."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=200;controlKey=Group;propertyType=null"
+    },
+    {
+      "mappingId": "LM-005",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "Paragraph",
+      "targetType": "cloudpivotControl:202",
+      "targetProperty": "controlType=202;controlKey=Description;propertyType=null",
+      "transformation": "Map static text Paragraph to CloudPivot Description 202; HTML/alignment not copied automatically.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Rich HTML/style parity unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=202;controlKey=Description;propertyType=null"
+    },
+    {
+      "mappingId": "LM-006",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "SimpleText",
+      "targetType": "cloudpivotControl:202",
+      "targetProperty": "controlType=202;controlKey=Description;propertyType=null",
+      "transformation": "Map SimpleText to Description 202.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Style parity unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=202;controlKey=Description;propertyType=null"
+    },
+    {
+      "mappingId": "LM-007",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "DivideLine",
+      "targetType": "cloudpivotControl:497",
+      "targetProperty": "controlType=497;controlKey=DivisionLine;propertyType=null",
+      "transformation": "Map DivideLine to DivisionLine 497.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Visual style not migrated."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "controlType=497;controlKey=DivisionLine;propertyType=null"
+    },
+    {
+      "mappingId": "LM-008",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "Container",
+      "targetType": "cloudpivotControl:499",
+      "targetProperty": "controlType=499;controlKey=FormContainer;propertyType=null",
+      "transformation": "Map eteams Container to FormContainer 499; nested children serialization must be validated.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Only empty container sample exists; non-empty child layout/path unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "controlType=499;controlKey=FormContainer;propertyType=null"
+    },
+    {
+      "mappingId": "LM-009",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "Frame",
+      "targetType": "cloudpivotControl:499|498",
+      "targetProperty": "candidate FormContainer 499 or Iframe 498",
+      "transformation": "Inspect Frame content: layout-only frame might use 499, embedded URL might use 498. Do not auto-decide.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Ambiguous semantics; embedded code/URL must not be copied without approval."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "candidateTargetProperty": "candidate FormContainer 499 or Iframe 498"
+    },
+    {
+      "mappingId": "LM-010",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "TabControl",
+      "targetType": "cloudpivotControl:500",
+      "targetProperty": "controlType=500;controlKey=Tabs;propertyType=null",
+      "transformation": "Map TabControl to Tabs 500; map tab titles/order to options.heads/panels after sample validation.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Only empty tab panels verified; non-empty nested tabs unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=500;controlKey=Tabs;propertyType=null"
+    },
+    {
+      "mappingId": "LM-011",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "CustomPage",
+      "targetType": "cloudpivotControl:498",
+      "targetProperty": "candidate controlType=498;controlKey=Iframe",
+      "transformation": "Component type candidate Iframe 498 only; do not copy source URL/scripts automatically.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Security approval and URL/embed semantics unverified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "candidateTargetProperty": "candidate controlType=498;controlKey=Iframe"
+    },
+    {
+      "mappingId": "LM-012",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "InternalContainer",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Structural column slot only; do not emit target control.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Not a business control."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "LM-013",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "DetailTable",
+      "targetType": "cloudpivotControl:201",
+      "targetProperty": "controlType=201;controlKey=Sheet;propertyType=8",
+      "transformation": "Map embedded storage subtable to CloudPivot Sheet 201; child columns require field mapping and schema check.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Child columns/save roundtrip not verified; only draft save sample exists."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=201;controlKey=Sheet;propertyType=8"
+    },
+    {
+      "mappingId": "LM-014",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "SubTable",
+      "targetType": "cloudpivotControl:201",
+      "targetProperty": "controlType=201;controlKey=Sheet;propertyType=8",
+      "transformation": "Map embedded storage SubTable to CloudPivot Sheet 201 when data is stored with parent; not for dynamic cross-form display.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Cross-form SubTableControl must not be mapped here; see relation-mapping.json."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType=201;controlKey=Sheet;propertyType=8"
+    },
+    {
+      "mappingId": "LM-015",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "SubTableControl",
+      "targetType": "cloudpivotControl:90 candidate",
+      "targetProperty": "candidate ReverseRelevance 90 / relation query; not 201",
+      "transformation": "Cross-form dynamic display: candidate related query/reverse relevance, not editable subtable storage.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Contract ledger four instances are specific not universal; filter/columns equivalence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "candidate ReverseRelevance 90 / relation query; not 201"
+    },
+    {
+      "mappingId": "LM-016",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "default_flow_single_column",
+      "targetType": "cloudpivotLayoutRow",
+      "targetProperty": "draft/publishedViewJson rows with single control per row (span 24 candidate)",
+      "transformation": "Default linear field flow can be represented as 24-grid rows with one control; preserve source order.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Static layout only; runtime rendering/mobile not tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "draft/publishedViewJson rows with single control per row (span 24 candidate)"
+    },
+    {
+      "mappingId": "LM-017",
+      "sourceType": "eteamsLayoutOrStyle",
+      "sourceProperty": "source_css_and_custom_script",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Do not migrate source CSS/colours/background/custom scripts; target uses default native style.",
+      "prerequisites": [
+        "Extract source layout tree via flow.parent/flow.linkedNodes, not offsetTop guess",
+        "Validate target layout via dedicated layout experiment before use"
+      ],
+      "dependencies": [
+        "CloudPivot 24-grid layout sample; non-empty container/tabs samples needed"
+      ],
+      "limitations": [
+        "Visual parity intentionally not claimed."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_layout_mapping_present"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "candidateTargetProperty": null
+    }
+  ]
+}

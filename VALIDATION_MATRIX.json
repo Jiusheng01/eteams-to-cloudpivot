@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T13:56:35.042Z",
+  "project": "奥哲云枢8.6.51全功能研究与自动化迁移工程",
+  "policy": {
+    "allowedStatuses": [
+      "static_verified",
+      "sample_verified",
+      "save_verified",
+      "export_verified",
+      "import_verified",
+      "runtime_verified",
+      "needs_dependency",
+      "not_verified"
+    ],
+    "note": "每条只给当前证据能支持的最高适用状态；不得由静态分析推导运行时通过。本轮无 import_verified/runtime_verified 结论。"
+  },
+  "coverage": {
+    "static_verified": 2,
+    "sample_verified": 5,
+    "save_verified": 1,
+    "export_verified": 1,
+    "import_verified": 0,
+    "runtime_verified": 0,
+    "needs_dependency": 2,
+    "not_verified": 5
+  },
+  "items": [
+    {
+      "id": "VM-001",
+      "name": "控件目录与注册表（50 控件口径）",
+      "configType": "control-registry",
+      "validationStatus": "static_verified",
+      "scope": "51 个 schema；目录 47 项，前端注册表补足至 50 注册控件；15 个内部枚举另记",
+      "evidence": [
+        "cloudpivot-export/batch1-result/inputs/control_catalog.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/frontend-source/main.af392519.js",
+        "cloudpivot-export/batch1-result/analysis/control-creation-matrix.json"
+      ],
+      "unverified": [
+        "50 类控件并非全部运行时渲染已验证",
+        "各控件真实保存/导入可用性按类别见后续项"
+      ]
+    },
+    {
+      "id": "VM-002",
+      "name": "控件属性实例与属性名计数",
+      "configType": "control-schema",
+      "validationStatus": "static_verified",
+      "scope": "51 个 schema，1163 个属性实例，188 个不同属性名（本轮从 schema 复算）",
+      "evidence": [
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/analysis/schema-property-classification.json"
+      ],
+      "unverified": [
+        "属性运行时语义、表达式语法、组合效果未因静态计数而验证"
+      ]
+    },
+    {
+      "id": "VM-003",
+      "name": "Batch1 控件创建与草稿保存",
+      "configType": "batch1-save",
+      "validationStatus": "save_verified",
+      "scope": "lab_b1_missing：lab_f_sheet 创建 + 1 次 bizsheet/update 草稿保存；5 顶层控件+2 子列+1 SheetStatistic；39/39 checks",
+      "evidence": [
+        "cloudpivot-export/batch1-result/verification-report.md",
+        "cloudpivot-export/batch1-result/batch1/round2/verification.json"
+      ],
+      "unverified": [
+        "未发布、publishedAttributesJson 为空",
+        "运行时显示/校验/联动/子表统计未验证"
+      ]
+    },
+    {
+      "id": "VM-004",
+      "name": "Batch1 after-batch1.zip 草稿导出",
+      "configType": "batch1-export",
+      "validationStatus": "export_verified",
+      "scope": "14541 bytes，SHA-256 7eb1cf0a1413967dc0b8addd80f43d77a6c7390174db8cbef1801da8b86fbdbe，10 条目，草稿与 API 回读一致",
+      "evidence": [
+        "cloudpivot-export/batch1-result/after-batch1.zip",
+        "cloudpivot-export/batch1-result/batch1/round2/verification.json"
+      ],
+      "unverified": [
+        "只有 draftAttributesJson/draftViewJson；published 属性为空",
+        "未做重新导入"
+      ]
+    },
+    {
+      "id": "VM-005",
+      "name": "Batch1 原生 ZIP 重新导入",
+      "configType": "batch1-import",
+      "validationStatus": "not_verified",
+      "scope": "after-batch1.zip 仅被解析验证，未执行导入",
+      "evidence": [
+        "cloudpivot-export/batch1-result/README.md"
+      ],
+      "unverified": [
+        "导入接口、幂等、往返保真未验证"
+      ]
+    },
+    {
+      "id": "VM-006",
+      "name": "Batch1 发布态与运行时行为",
+      "configType": "runtime-behavior",
+      "validationStatus": "not_verified",
+      "scope": "表单 published=false；未调用 publish；运行时未执行",
+      "evidence": [
+        "cloudpivot-export/batch1-result/verification-report.md",
+        "cloudpivot-export/batch1-result/batch1/round2/verification.json"
+      ],
+      "unverified": [
+        "表单渲染、显隐、必填只读、公式校验、子表统计显示、移动端"
+      ]
+    },
+    {
+      "id": "VM-007",
+      "name": "ApprovalInfo(254) 表单控件",
+      "configType": "workflow-dependent-control",
+      "validationStatus": "needs_dependency",
+      "scope": "作为普通 bizproperty/create 失败（未知类型:APPROVAL_INFO）；设计器识别为非数据插件控件；需 workflowCode/activityName",
+      "evidence": [
+        "cloudpivot-export/batch1-result/analysis/approval-info-analysis.md",
+        "cloudpivot-export/batch1-result/verification-report.md"
+      ],
+      "unverified": [
+        "未在真实 Workflow 上下文创建/发布/运行时验证"
+      ]
+    },
+    {
+      "id": "VM-008",
+      "name": "地址池应用第三阶段 API 与原生 ZIP 样本",
+      "configType": "application-config-sample",
+      "validationStatus": "sample_verified",
+      "scope": "wef_3155597513032468371：45只读GET+1只读导出POST；模型24/27/28口径、表单12控件、视图、5节点流程、7业务规则、8数据规则与ZIP比较",
+      "evidence": [
+        "cloudpivot-export/research/phase3/completeness-report.md",
+        "cloudpivot-export/research/phase3/data-model-full.json",
+        "cloudpivot-export/research/phase3/form-full.json",
+        "cloudpivot-export/research/phase3/view-full.json",
+        "cloudpivot-export/research/phase3/workflow-full.json",
+        "cloudpivot-export/research/phase3/zip-api-comparison.json"
+      ],
+      "unverified": [
+        "未由本轮写入或运行时触发",
+        "列表权限 not_exposed",
+        "动作流未确认"
+      ]
+    },
+    {
+      "id": "VM-009",
+      "name": "独立动作流/自动化编排",
+      "configType": "actionflow",
+      "validationStatus": "needs_dependency",
+      "scope": "地址池范围内未发现；44 个JS/801 API路径/原生ZIP无独立动作流证据；平台级能力不能断言不存在",
+      "evidence": [
+        "cloudpivot-export/research/phase3/actionflow-research.json",
+        "cloudpivot-export/research/phase3/completeness-report.md"
+      ],
+      "unverified": [
+        "接口/结构/执行语义均未确认"
+      ]
+    },
+    {
+      "id": "VM-010",
+      "name": "泛微 66 个审批流程采集",
+      "configType": "eteams-workflow-sample",
+      "validationStatus": "sample_verified",
+      "scope": "桌面 eteams-workflow-export：workflow-list.json total=66，workflows/ 66 JSON，声称全部 complete（以报告复核）",
+      "evidence": [
+        "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflow-list.json",
+        "C:/Users/imac/Desktop/泛微/eteams-workflow-export/completeness-report.md"
+      ],
+      "unverified": [
+        "云枢 Workflow 创建/发布/运行时映射未验证",
+        "部分接口语义/枚举需对照"
+      ]
+    },
+    {
+      "id": "VM-011",
+      "name": "泛微合同台账及13表单依赖样本",
+      "configType": "eteams-form-sample",
+      "validationStatus": "sample_verified",
+      "scope": "桌面 eteams-7962678682880711187（6文件）与 eteams-dependency-7962678682880711187（13表单，45文件）；含四类外部关联明细采集",
+      "evidence": [
+        "C:/Users/imac/Desktop/泛微/eteams-7962678682880711187/completeness-report.md",
+        "C:/Users/imac/Desktop/泛微/eteams-dependency-7962678682880711187/completeness-report.md"
+      ],
+      "unverified": [
+        "泛微到云枢映射、云枢等价配置及运行时效果尚未验证"
+      ]
+    },
+    {
+      "id": "VM-012",
+      "name": "Chrome DevTools MCP list_pages 可用性",
+      "configType": "tooling-check",
+      "validationStatus": "not_verified",
+      "scope": "本轮独立只读验收调用返回 REQUEST_TIMEOUT；不能确认页面数量",
+      "evidence": [
+        "本轮工具调用记录（无文件）"
+      ],
+      "unverified": [
+        "页面/实时API采集未在本轮验证"
+      ]
+    },
+    {
+      "id": "VM-013",
+      "name": "泛微工作区 eteams-form-export 外部采集（已结束）",
+      "configType": "mutable-external-collection",
+      "validationStatus": "not_verified",
+      "scope": "外部采集已结束：total=180, done=175, failed=5, running=false；无 catalog/normalized/reports 汇总；六子智能体确认不是自己启动",
+      "evidence": [
+        "eteams-form-export/raw/logs/collection.log",
+        "eteams-form-export/raw/_progress.json"
+      ],
+      "unverified": [
+        "采集失败5项及最终完整性需后续只读复核；未作为API注册表来源"
+      ]
+    },
+    {
+      "id": "VM-014",
+      "name": "泛微合同台账四类外部关联明细",
+      "configType": "eteams-relation-mapping",
+      "validationStatus": "sample_verified",
+      "scope": "合同台账 subtable-config：4个SubTableControl；收款记录→收款登记单、批量收款记录→批量收款登记、开票记录→发票申请、退款记录→退款与业务支出申请表；每项6显示列+thisData FormComponent eq过滤；不是内嵌可编辑子表",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "C:/Users/imac/Desktop/泛微/eteams-7962678682880711187/subtable-config.json"
+      ],
+      "unverified": [
+        "云枢等价关联查询/关联列表配置及运行时尚未验证",
+        "映射到201会语义错误，不能直接迁"
+      ]
+    },
+    {
+      "id": "VM-015",
+      "name": "Agent06 本地自动化验证工具自测",
+      "configType": "tool-validation",
+      "validationStatus": "sample_verified",
+      "scope": "experiment-runner self-test：batch1 27/27、zip 17/17、phase3引用30/30、单变量diff断言通过；validate-plan master 27批valid；dry-run writes=0",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/06-automation/self-test-report.json",
+        "cloudpivot-export/lab-automation/integration/MASTER_PLAN_VALIDATION.json"
+      ],
+      "unverified": [
+        "无端到端迁移测试/无平台写入；state_store文件自测受沙箱限制未通过",
+        "API注册表仅来自已有目录，不是本轮实测"
+      ]
+    },
+    {
+      "id": "VM-016",
+      "name": "NEXT精确授权清单（关联/子表实验+最小流程基线）",
+      "configType": "next-execution-plan",
+      "validationStatus": "not_verified",
+      "scope": "52个配置写操作（5模型+29属性+16表单保存+2流程基线）+1只读导出；17 hydration GET+99 readback GET；结构/拓扑/冲突预检通过；无授权无执行",
+      "evidence": [
+        "cloudpivot-export/lab-automation/integration/NEXT_EXECUTION_PLAN.json",
+        "cloudpivot-export/lab-automation/integration/NEXT_EXECUTION_PLAN_VALIDATION.json"
+      ],
+      "unverified": [
+        "未执行任何写操作；全部操作validationStatus=not_verified",
+        "WF0-UPDATE仍是候选体；C2/C4/过滤表达式等needs_dependency"
+      ]
+    }
+  ],
+  "environmentChecks": [
+    {
+      "check": "终端输出 DSH_TERMINAL_OK",
+      "result": "success"
+    },
+    {
+      "check": "工作区根列举与现有文本读取",
+      "result": "success"
+    },
+    {
+      "check": "Chrome DevTools MCP list_pages",
+      "result": "failed: REQUEST_TIMEOUT"
+    },
+    {
+      "check": "实际启动子智能体并等待",
+      "result": "success: readonly-probe returned DSH_SUBAGENT_OK"
+    },
+    {
+      "check": "并发上限",
+      "result": "6 running / limit 6; six research agents launched simultaneously"
+    }
+  ],
+  "nextVerificationGates": [
+    "用户一次批量授权（仅 cplab_exp_01）",
+    "草稿保存→API回读→ZIP导出→重导入→运行时验证逐级证据；未获授权前全部保持 not_verified"
+  ],
+  "deliverableAcceptance": {
+    "status": "accepted",
+    "requiredFiles": 41,
+    "jsonValid": 34,
+    "bytes": 2180745,
+    "modulesAccepted": 6,
+    "source": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+  },
+  "subagentOutcome": "六个子智能体已实际并发启动(6/6)，均遇QUOTA HTTP429无最终消息；六模块由Leader接管补全并验收。",
+  "nextExecutionPreparation": {
+    "status": "prepared_not_executed",
+    "plan": "cloudpivot-export/lab-automation/integration/NEXT_EXECUTION_PLAN.json",
+    "planSha256": "a765d2cf75fef0da978b415de9f488c58b2126149e71f3be14bf09f71f34fe83",
+    "operationCount": 52,
+    "plannedConfigWrites": 52,
+    "plannedHydrationGets": 17,
+    "plannedReadbackGets": 99,
+    "plannedExports": 1,
+    "operationInternalHttpCalls": 169,
+    "preparationActualReadOnlyGetCalls": 15,
+    "preparationActualWriteCalls": 0,
+    "executed": false,
+    "authorization": "pending_user_single_batch_authorization"
+  },
+  "v3Alpha": {
+    "updatedAt": "2026-12-18T17:55:44.217Z",
+    "file": "migration-framework/VALIDATION_MATRIX.json",
+    "summary": "L3 draft save + L4 export + only-model L6; L5/L7/L8 not verified",
+    "frameworkTests": "140/140",
+    "postRunChecks": "32/32"
+  }
+}

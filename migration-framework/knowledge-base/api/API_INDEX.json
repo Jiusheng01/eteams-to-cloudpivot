@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-api-index",
+  "applicableVersion": "8.6.51",
+  "title": "API 索引（只读注册表 + 写入候选）",
+  "summary": {
+    "totalApis": 73,
+    "byPlatform": {
+      "cloudpivot": 34,
+      "eteams": 39
+    },
+    "byCallStatus": {
+      "discovered_not_called": 12,
+      "observed_ok": 60,
+      "observed_in_page": 1
+    },
+    "byMethod": {
+      "GET": 56,
+      "POST": 17
+    },
+    "writeEndpointsExcluded": 16,
+    "failedProbes": 10,
+    "apiDiscoveryOperations": 18
+  },
+  "sourceFiles": [
+    "cloudpivot-export/lab-automation/agents/06-automation/api-registry.json",
+    "cloudpivot-export/lab-automation/agents/08-api-discovery/api-discovery.json"
+  ],
+  "apis": [
+    {
+      "id": "cloudpivot.get.appgroup-exist-app",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/exist_app",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.appgroup-get",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/get",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.appgroup-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.list-v2",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list/v2",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "获取应用分组列表（扁平分组，不含应用）"
+    },
+    {
+      "id": "cloudpivot.get.appgroup-list-app-by-group",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list_app_by_group",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "按分组分页获取应用"
+    },
+    {
+      "id": "cloudpivot.get.appgroup-list-find",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list_find",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.appgroup-list-page",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list_page",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.appgroup-list-page-v2",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/appgroup/list_page_v2",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "分页获取应用分组及应用列表 V2（应用管理页主数据接口）；trigger: 打开 /admin#/apps 应用管理页面时由前端自动发起（本次 reload 捕获为 reqid=80）"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-apppackage",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/appPackage",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 code 返回应用列表条目结构（34 键，与列表条目一致）"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-dependencies",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/dependencies",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management",
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1",
+        "cloudpivot-phase2"
+      ],
+      "purpose": "返回应用被引用的外部对象集合（部门/用户/角色/字典/应用/页面/数据源等 16 类）"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-get",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/get",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 appCode 获取单个应用完整元数据（基础字段 33 个）"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-list-all",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/list_all",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management",
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1",
+        "cloudpivot-phase2"
+      ],
+      "purpose": "返回全平台 16 个应用（包含目标应用的同一结构），用于批量获取/交叉核对"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-list-all-group",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/list_all_group",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "获取完整应用分组树（含全部应用，可用于全量应用清单）"
+    },
+    {
+      "id": "cloudpivot.get.apppackage-list-relatives",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/list_relatives",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.recycle-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/recycle/list",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": ""
+    },
+    {
+      "id": "cloudpivot.get.apppackage-trees",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/apppackage/trees",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "返回应用下的目录/模型树节点（本应用仅 Folder + BizModel 2 个节点）"
+    },
+    {
+      "id": "cloudpivot.get.bizdatarule-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizdatarule/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回数据规则定义（8 条，绑定到模型字段 propertyCode）"
+    },
+    {
+      "id": "cloudpivot.get.bizmodels-get-all",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizmodels/get_all",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回模型快照：id、code、name、published、businessRuleEnable、summary、properties[27]、bizDataRuleModels[0]、parentSchema/subSchema 等"
+    },
+    {
+      "id": "cloudpivot.get.bizmodels-get-summary",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizmodels/get_summary",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "返回模型摘要字段配置（data 为 JSON 字符串数组）"
+    },
+    {
+      "id": "cloudpivot.get.bizmodels-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizmodels/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "无参数时返回跨应用 24 条 type=Folder 记录（各应用模型分组）；带 appCode 返回结果完全相同（参数被忽略）"
+    },
+    {
+      "id": "cloudpivot.get.bizproperty-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizproperty/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回 24 个数据项（字段 code/name/propertyType/propertyLength/...）"
+    },
+    {
+      "id": "cloudpivot.get.quote-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizproperty/quote/list",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "GET /api/api/app/bizproperty/quote/list"
+    },
+    {
+      "id": "cloudpivot.get.bizsheet-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/bizsheet/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回表单元数据数组（本次 1 条默认表单）"
+    },
+    {
+      "id": "cloudpivot.get.businessrule-get",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/businessrule/get",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "GET /api/api/app/businessrule/get（规则详情）"
+    },
+    {
+      "id": "cloudpivot.get.businessrule-list-by-schemacode",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/businessrule/list_by_schemacode",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回业务规则设计态列表（7 条：Available/Cancel/Create/Delete/GetList/Load/Update）"
+    },
+    {
+      "id": "cloudpivot.get.businessrule-list-history-exclude-content",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/businessrule/list_history_exclude_content",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "GET /api/api/app/businessrule/list_history_exclude_content?schemaCode=&ruleCode=（需 ruleCode，未调用）"
+    },
+    {
+      "id": "cloudpivot.get.query-dependencies",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/query/dependencies",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "GET /api/api/app/query/dependencies（未确认路径）"
+    },
+    {
+      "id": "cloudpivot.get.query-get",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/query/get",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回视图详情（列、操作、条件、展示方式等）"
+    },
+    {
+      "id": "cloudpivot.get.query-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/app/query/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回列表视图元数据数组（本次 1 条 LIST 视图）"
+    },
+    {
+      "id": "cloudpivot.get.page-get",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/custom/page/get",
+      "callStatus": "discovered_not_called",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "GET /api/api/custom/page/get（自定义页面，本阶段未验证）"
+    },
+    {
+      "id": "cloudpivot.get.user-info-login",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/organization/user/info_login",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "获取当前登录用户信息（用于判定登录态）"
+    },
+    {
+      "id": "cloudpivot.get.business-rule-list-by-schemacode",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/runtime/business_rule/list_by_schemacode",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回已发布业务规则（7 条，templateType=PUBLISH，ruleVersion=1）"
+    },
+    {
+      "id": "cloudpivot.get.system-checkusercreateappperm",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/system/checkUserCreateAppPerm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-management"
+      ],
+      "catalogs": [
+        "cloudpivot-phase1"
+      ],
+      "purpose": "查询当前用户是否有创建应用权限"
+    },
+    {
+      "id": "cloudpivot.get.workflow-list",
+      "platform": "cloudpivot",
+      "method": "GET",
+      "path": "/api/api/workflow/list",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "app-config-readonly"
+      ],
+      "catalogs": [
+        "cloudpivot-phase2"
+      ],
+      "purpose": "按 schemaCode 返回绑定到该业务模型的流程模板头（本次 1 条，workflowCode=address_pool）"
+    },
+    {
+      "id": "eteams.post.baseset-getbaseinfolefttree",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoLeftTree",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "列表页左侧树（GET 不支持，页面用 POST）"
+    },
+    {
+      "id": "eteams.post.baseset-getbaseinfolist",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "流程列表分页表格接口（流程名称/类型/表单类型/关联类型/描述/所属分部等）"
+    },
+    {
+      "id": "eteams.post.baseset-getbaseinfolisttree",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoListTree",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "获取流程管理页左侧分类树 + 全部分类下流程（id/title/status/type/desc），本次一次返回 66 个流程及 6 个分类"
+    },
+    {
+      "id": "eteams.get.baseset-geteditform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/getEditForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "流程基础设置：workflowName、workflowType、relateForm/relateFormMode、对应表单 formId 列表、status、isFree、isLock、wfSymbol(编码)、orderId、workflowDesc、createClient/createPcShow/createMobileShow、stopFlowData 等"
+    },
+    {
+      "id": "eteams.get.baseset-getpathlistmorebtns",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/getPathListMoreBtns",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "列表页更多操作按钮权限/配置"
+    },
+    {
+      "id": "eteams.get.baseset-getrelateform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/getRelateForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "流程关联表单"
+    },
+    {
+      "id": "eteams.get.baseset-getsearchcondition",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/getSearchCondition",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "列表页可搜索字段定义"
+    },
+    {
+      "id": "eteams.get.baseset-judgehashistory",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/judgeHasHistory",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "是否存在历史数据/版本"
+    },
+    {
+      "id": "eteams.post.chart-getxml",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/bs/workflow/pathdef/chart/getXml",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "流程图 mxGraph XML：节点(mxCell vertex, nodeType/nodeId/operatorNameStr/nodeAttriBute)、连线(mxCell edge, linkId/source/target/hasCondition/isDefault/isReject/linkConditionInfo)、模板/审批配置/linkCondition 映射等"
+    },
+    {
+      "id": "eteams.get.frame-getpathlistframeinfo",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/frame/getPathListFrameInfo",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "列表页框架信息"
+    },
+    {
+      "id": "eteams.get.global-gettenantinfo",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/global/getTenantInfo",
+      "callStatus": "observed_in_page",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "租户信息"
+    },
+    {
+      "id": "eteams.get.nodebase-getnodesetform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeBase/getNodeSetForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点设置表单：节点名称、节点类型、操作者(operator 列表: 操作组 id/name)、节点属性、会签/投票/超时/自动处理/子流程/字段校验/字段权限字段(fieldPermission{formid,permissionid})、菜单/加签/抄送等数据值，以及表单 items 元数据"
+    },
+    {
+      "id": "eteams.get.nodelayout-getdisplaylayoutform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeLayout/getDisplayLayoutForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点显示布局设置：defaultLayoutId/layoutId/isSync/permissionId/displayLayoutForm"
+    },
+    {
+      "id": "eteams.get.nodelink-getlinkmoresetform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeLink/getLinkMoreSetForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "出口更多设置：生成编号 isBuildCode、出口提示 tipsInfo"
+    },
+    {
+      "id": "eteams.get.nodelink-getlinksetform",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeLink/getLinkSetForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "出口设置：linkName/isReject/isDefault/addAction/tipsInfo/conditionKey{conditionKey,source,sourceName,hasCondition}"
+    },
+    {
+      "id": "eteams.get.nodelink-getwfpnodelinktable",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeLink/getWfpNodeLinkTable",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点出口连线表：id/linkName/srcNodeId/destNodeId/isDefault/isReject/hasCondition/conditionKey/isMustPass 等"
+    },
+    {
+      "id": "eteams.get.nodemenu-getwfpnodemenuinfo",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeMenu/getWfpNodeMenuInfo",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点操作菜单配置：moremenu/topmenu（撤回/提交/退回/转发/加签/转交/自定义菜单等）、feedbackControlOptions"
+    },
+    {
+      "id": "eteams.get.nodeoperator-getflowfields",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getFlowFields",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点操作者条件可用的流程字段列表"
+    },
+    {
+      "id": "eteams.get.nodeoperator-getgrouplist",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getGroupList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点下操作者组列表（id/groupName）"
+    },
+    {
+      "id": "eteams.get.nodeoperator-getnodeitems",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getNodeItems",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点操作者/操作项相关 tabs 配置项"
+    },
+    {
+      "id": "eteams.get.nodeoperator-getoperatorgrouplist",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getOperatorGroupList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "操作组内每一条操作者规则：itemName/hrmOperators/hrmBrowserDataDtos/groupType/condition/executeOrders/orders/level/limitLevel/cycleType/orSignNum/signOrder/includeType/virtualId/coOperator 等"
+    },
+    {
+      "id": "eteams.get.orgcontrol-getconfig",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/orgControl/getConfig",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "组织权限/管控配置"
+    },
+    {
+      "id": "eteams.get.publicflow-workflowrefinfo",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/publicFlow/workflowRefInfo",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "公共流程引用信息（段落等）"
+    },
+    {
+      "id": "eteams.get.quickbuild-getallversioninfo",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/quickBuild/getAllVersionInfo",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "流程版本列表（versionId/isActive/workflowDesc/workflowId）"
+    },
+    {
+      "id": "eteams.get.tenant-right",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/ebuilder/app/tenant/right",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-root-form"
+      ],
+      "purpose": "E10/ebuilder 租户权限标识，返回 data=false；与设计器配置无关。"
+    },
+    {
+      "id": "eteams.post.datasources-querydatatemplatebyid",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/form/datasources/queryDataTemplateById",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "根据 layout 中 Select 的 templateId 获取数据源模板定义（名称、类型 custom、dropDownLevel=1、是否关联等）。"
+    },
+    {
+      "id": "eteams.post.local-findcommonfield",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/form/local/findCommonField",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-root-form"
+      ],
+      "purpose": "返回当前 module 的“常用字段模板库”（8 条），是可选组件模板，不是本表单的字段定义。"
+    },
+    {
+      "id": "eteams.post.local-findintrocount",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/form/local/findIntroCount",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-root-form"
+      ],
+      "purpose": "老版编辑器初始化时的新手引导/介绍计数，与表单配置无关，未作为配置来源。"
+    },
+    {
+      "id": "eteams.post.biaoge-querydatedetailsbydetails",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/formdatareport/biaoge/queryDateDetailsByDetails",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "读取数据源模板的一级选项明细（detailsLevel=1），用于还原 Select 的完整选项列表。"
+    },
+    {
+      "id": "eteams.post.core-checknewform",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/formdatareport/form/core/checkNewForm",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "判断是否新版设计器；结果为 newForm=false，确认走老版台账设计器。"
+    },
+    {
+      "id": "eteams.post.old-finddeletefield",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/formdatareport/form/old/findDeleteField",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "返回该表单/布局下已删除的历史字段（delete=true），用于解释历史字段；不参与当前设计。需携带 layoutMultiId，否则 formFields 返回空数组。"
+    },
+    {
+      "id": "eteams.post.old-findfieldlayoutlist",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/formdatareport/form/old/findFieldLayoutList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "返回当前表单全部字段与面板的扁平清单（49 条：40 个 field + 9 个 panel），每条含 layoutDetail 字符串。"
+    },
+    {
+      "id": "eteams.post.old-findpreviewfrom",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/formdatareport/form/old/findPreviewFrom",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure",
+        "form-design"
+      ],
+      "catalogs": [
+        "eteams-dependency",
+        "eteams-root-form"
+      ],
+      "purpose": "设计器核心接口：返回 formLayout（含完整 layoutDetail JSON 字符串）、form（表单元数据）、formLayoutMultiple（布局版本/终端）；这是完整原始配置的主来源。"
+    },
+    {
+      "id": "eteams.get.bridgeform-getfieldpermissionviewdatabyid",
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/workflow/core/bridgeform/getFieldPermissionViewDataById",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "节点字段权限：allFieldIds/readFieldIds/writeFieldIds/disabledWriteFieldIds/allowModify/initPermissionDetails/fieldList 等"
+    },
+    {
+      "id": "eteams.post.old-finddeletefield-2",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/core/form/old/findDeleteField",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure"
+      ],
+      "catalogs": [
+        "eteams-dependency"
+      ],
+      "purpose": "流程表单已删除字段/复合控件/子表"
+    },
+    {
+      "id": "eteams.post.old-findfieldlayoutlist-2",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/core/form/old/findFieldLayoutList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure"
+      ],
+      "catalogs": [
+        "eteams-dependency"
+      ],
+      "purpose": "流程表单字段/面板/子表定义清单"
+    },
+    {
+      "id": "eteams.post.old-findpreviewfrom-2",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/core/form/old/findPreviewFrom",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "form-dependency-closure"
+      ],
+      "catalogs": [
+        "eteams-dependency"
+      ],
+      "purpose": "流程表单主配置（4 个目标流程表单 + 合同流转）"
+    },
+    {
+      "id": "eteams.post.condition-getconditionlist",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/pathdef/rule/condition/getConditionList",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "出口条件明细：conditionId/conditionCn(条件表达式中文)/conditionName/sqlwhere/source"
+    },
+    {
+      "id": "eteams.post.condition-getconditionset",
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/pathdef/rule/condition/getConditionSet",
+      "callStatus": "observed_ok",
+      "readOnly": true,
+      "surfaces": [
+        "workflow-design"
+      ],
+      "catalogs": [
+        "eteams-workflow-export"
+      ],
+      "purpose": "获取出口条件设计器配置：mapBaseId/conditionKey/relation/haveData/hasQuote/权限标记等"
+    }
+  ],
+  "writeEndpointsExcluded": [
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/appgroup/create",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/appgroup/update",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/appgroup/delete",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/appgroup/batch_update",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/import",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/check",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/publish",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/physically_delete",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/recycle/restore",
+      "reason": "phase1 writeEndpointsNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/businessrule/publish",
+      "reason": "phase2 writeApisNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/bizdatarule/calculate",
+      "reason": "phase2 writeApisNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/apppackage/publish",
+      "reason": "phase2 writeApisNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/bizmodels/create",
+      "reason": "phase2 writeApisNotCalled; not called"
+    },
+    {
+      "platform": "cloudpivot",
+      "method": "POST",
+      "path": "/api/api/app/bizsheet/history",
+      "reason": "phase2 writeApisNotCalled; not called"
+    },
+    {
+      "platform": "eteams",
+      "method": "POST",
+      "path": "/api/workflow/pathdef/rule/condition/saveConditionSet",
+      "reason": "写接口；仅在人工打开出口条件设计器页面时由前端自动触发过一次（未确认保存任何修改）。批量采集器从未调用。"
+    },
+    {
+      "platform": "eteams",
+      "method": null,
+      "path": "/api/bs/workflow/pathdef/chart/checkin 及其他保存/发布/删除接口",
+      "reason": "任何修改流程配置的写接口均未调用。"
+    }
+  ],
+  "failedProbes": [
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoLeftTree",
+      "result": "405",
+      "note": "列表页实际为 POST"
+    },
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getNodeItemsByWorkflowId",
+      "result": "405",
+      "note": "方法不允许"
+    },
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getMaTrixItems",
+      "result": "405",
+      "note": "方法不允许"
+    },
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getOperatorExecuteOrderList",
+      "result": "500",
+      "note": "服务端异常"
+    },
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getEBFormFields",
+      "result": "500",
+      "note": "服务端异常"
+    },
+    {
+      "platform": "eteams",
+      "method": "GET",
+      "path": "/api/bs/workflow/pathdef/nodeOperator/getOperatorGroupList",
+      "result": "500",
+      "note": "必须传 paramGroupId"
+    },
+    {
+      "platform": "eteams",
+      "method": null,
+      "path": "/api/workflow/core/form/checkNewForm",
+      "result": "HTTP 404 Not Found",
+      "note": "流程模块不存在该路径，改用 /api/formdatareport/form/core/checkNewForm（module=workflow）成功。"
+    },
+    {
+      "platform": "eteams",
+      "method": null,
+      "path": "/api/formdatareport/form/old/findPreviewFrom",
+      "result": "HTTP 200, code 500 \"Cannot invoke Form.getSourceId() because form is null\"",
+      "note": "流程表单必须使用 /api/workflow/core/form/old/* 前缀。"
+    },
+    {
+      "platform": "eteams",
+      "method": null,
+      "path": "/api/formdatareport/form/builder/getFormLayout",
+      "result": "code 500 \"Form.getId()/getModule() because form is null\"；form-urlencoded 返回“程序异常”",
+      "note": "新版设计器页面加载时使用的接口，入参格式未能确定；新版布局已通过 findPreviewFrom.pageLayouts 完整获取。"
+    },
+    {
+      "platform": "eteams",
+      "method": null,
+      "path": "/api/formdatareport/form/field/manage/list/all/fields",
+      "result": "返回控件元数据/调色板列表（91 项），非表单字段定义",
+      "note": "不作为字段来源，未纳入导出。"
+    }
+  ],
+  "discoveryOperations": [
+    {
+      "id": "WF0-R0",
+      "topic": "WF-0",
+      "title": "创建前只读基线：workflow/list 确认 workflowCode 未占用",
+      "api": "/api/api/workflow/list",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-W1",
+      "topic": "WF-0",
+      "title": "创建最小流程模板头（create）",
+      "api": "/api/api/workflow/create",
+      "method": "POST",
+      "status": "static_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-R1",
+      "topic": "WF-0",
+      "title": "创建后回读草稿（get_draft）并取服务器生成字段",
+      "api": "/api/api/workflow/get_draft",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-W2",
+      "topic": "WF-0",
+      "title": "草稿保存：POST workflow/update（最小 START→1 PARTICIPANT→END 候选体）",
+      "api": "/api/api/workflow/update",
+      "method": "POST",
+      "status": "needs_dependency",
+      "executed": false
+    },
+    {
+      "id": "WF0-R2",
+      "topic": "WF-0",
+      "title": "保存后回读 get_draft，与候选体逐项对比",
+      "api": "/api/api/workflow/get_draft",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-R3",
+      "topic": "WF-0",
+      "title": "可选：workflow/validate 只读校验（POST 但无配置副作用；不调用 publish）",
+      "api": "/api/api/workflow/validate",
+      "method": "POST",
+      "status": "needs_dependency",
+      "executed": false
+    },
+    {
+      "id": "WF0-R4",
+      "topic": "WF-0",
+      "title": "只读导出 ZIP：确认 workflow 草稿进入原生包",
+      "api": "/api/api/app/apppackage/export",
+      "method": "POST",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-R5",
+      "topic": "WF-0",
+      "title": "回读 workflow 头与权限基线（只读）",
+      "api": "/api/api/workflow/get_header",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "WF0-R6",
+      "topic": "WF-0",
+      "title": "可选：runtime workflow activities 只读对照（未发布时可能无结果）",
+      "api": "/api/api/runtime/workflow/get_wfActivity_bySchemaCode",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "FORM5-R0",
+      "topic": "FORM-5",
+      "title": "只读发现：扫描现有表单是否存在非空前端事件（必须先行）",
+      "api": "/api/api/app/bizsheet/list",
+      "method": "GET",
+      "status": "needs_dependency",
+      "executed": false
+    },
+    {
+      "id": "FORM5-W1",
+      "topic": "FORM-5",
+      "title": "候选：向 bizsheet/update 保存非空 frontEndEvents（当前禁止执行）",
+      "api": "/api/api/app/bizsheet/update",
+      "method": "POST",
+      "status": "needs_dependency",
+      "executed": false
+    },
+    {
+      "id": "FORM5-R1",
+      "topic": "FORM-5",
+      "title": "回读 bizsheet/get：核对 options.frontEndEvents 与 customButtonJson",
+      "api": "/api/api/app/bizsheet/get",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "FORM5-R2",
+      "topic": "FORM-5",
+      "title": "ZIP 只读回读：确认事件配置进入原生包",
+      "api": "/api/api/app/apppackage/export",
+      "method": "POST",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "RV3-R0",
+      "topic": "RV-3",
+      "title": "只读盘点：业务规则/数据规则/业务方法/编程规则/页面",
+      "api": "/api/api/app/bizdatarule/list",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "RV3-R1",
+      "topic": "RV-3",
+      "title": "只读查看业务规则详情（含 bizRuleType/schedulerSetting/node）",
+      "api": "/api/api/app/businessrule/get",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "RV3-R2",
+      "topic": "RV-3",
+      "title": "只读查看 bizdatarule/list 的 dataRuleType / calculateRule 字段",
+      "api": "/api/api/app/bizdatarule/list",
+      "method": "GET",
+      "status": "sample_verified",
+      "executed": false
+    },
+    {
+      "id": "RV3-W1",
+      "topic": "RV-3",
+      "title": "候选：业务规则 create/update（可承载定时任务节点；当前不可执行）",
+      "api": "/api/api/app/businessrule/create",
+      "method": "POST",
+      "status": "needs_dependency",
+      "executed": false
+    },
+    {
+      "id": "RV3-W2",
+      "topic": "RV-3",
+      "title": "候选：计算规则写入（bizdatarule）——写接口未确认",
+      "api": "<unconfirmed: /api/api/app/bizdatarule/* write endpoint>",
+      "method": "<unconfirmed>",
+      "status": "needs_dependency",
+      "executed": false
+    }
+  ],
+  "notes": [
+    "api-registry 是既有只读目录的合并，未在本轮联网调用；callStatus 继承自原目录。",
+    "写入候选（workflow update/create、businessrule create/update、form frontEndEvents）均未授权未执行；writeEndpointsExcluded 里的应用包 import/publish 也未调用。",
+    "stage2 的 801 条 /api 路径提取仅静态发现，不是已验证 API。"
+  ]
+}

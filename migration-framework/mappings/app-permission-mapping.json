@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "3.0.0",
+  "mappingId": "cloudpivot-app-permission-target-mapping",
+  "targetVersion": "8.6.51",
+  "scope": "cplab_exp_01 (lab0) experiment application only",
+  "evidence": {
+    "static": "admin async chunk 72111.acab0928.js (permission API client) and 99847.68511906.js (AppPermission UI)",
+    "sample": "artifacts/permission-research/get_group_wq.json, get_apppackage.json, function_details_wq/*.json"
+  },
+  "apiBase": "/api/api/system/permission",
+  "apis": {
+    "listGroups": {
+      "method": "GET",
+      "path": "/api/api/system/permission/get_apppackage",
+      "params": [
+        "appCode"
+      ]
+    },
+    "getGroup": {
+      "method": "GET",
+      "path": "/api/api/system/permission/get_group",
+      "params": [
+        "id",
+        "appCode"
+      ]
+    },
+    "getFunctionDetail": {
+      "method": "GET",
+      "path": "/api/api/system/permission/get-function-permission-detail",
+      "params": [
+        "functionPermissionId",
+        "permissionGroupId",
+        "schemaCode"
+      ]
+    },
+    "createGroup": {
+      "method": "POST",
+      "path": "/api/api/system/permission/create_group"
+    },
+    "deleteGroup": {
+      "method": "POST",
+      "path": "/api/api/system/permission/delete_group?id={groupId}"
+    },
+    "copyGroup": {
+      "method": "POST",
+      "path": "/api/api/system/permission/copy_group"
+    },
+    "updateGroupAndFunctions": {
+      "method": "POST",
+      "path": "/api/api/system/permission/updatePermissionGroupAndFunction"
+    },
+    "updateFunction": {
+      "method": "POST",
+      "path": "/api/api/system/permission/update_function",
+      "body": "array of FunctionPermissionDTO"
+    },
+    "updateGroupStatus": {
+      "method": "POST",
+      "path": "/api/api/system/permission/updatePermissionGroupStatus",
+      "body": "array of {id, enabled}"
+    },
+    "updateAppPackageVisible": {
+      "method": "POST",
+      "path": "/api/api/system/permission/update_apppackage"
+    },
+    "countEnabledGroups": {
+      "method": "GET",
+      "path": "/api/api/system/permission/countEnabledGroups",
+      "params": [
+        "appCode"
+      ]
+    },
+    "listCondition": {
+      "method": "GET",
+      "path": "/api/api/system/permission/list_condition",
+      "params": [
+        "schemaCode",
+        "functionId"
+      ]
+    },
+    "getPermissionCombination": {
+      "method": "GET",
+      "path": "/api/api/system/permission/getPermissionCombination",
+      "params": [
+        "schemaCode"
+      ]
+    },
+    "getGroupBySchemaCode": {
+      "method": "GET",
+      "path": "/api/api/system/permission/getGroupBySchemaCode"
+    },
+    "getBasicPerm": {
+      "method": "GET",
+      "path": "/api/api/system/permission/getBasicPerm"
+    },
+    "mergeUserPermissionGroup": {
+      "method": "POST",
+      "path": "/api/api/organization/authorization/mergePermissionsGroup"
+    },
+    "listOrgPermissionGroups": {
+      "method": "POST",
+      "path": "/api/api/organization/authorization/listPermissionGroups"
+    },
+    "getCustomButtons": {
+      "method": "GET",
+      "path": "/api/api/system/getCustomButtons",
+      "params": [
+        "schemaCode"
+      ]
+    },
+    "getChildTableCustomButtons": {
+      "method": "GET",
+      "path": "/api/api/system/getChildTableCustomButtons",
+      "params": [
+        "schemaCode",
+        "formCode"
+      ]
+    },
+    "getFields": {
+      "method": "GET",
+      "path": "/api/api/app/bizproperty/list",
+      "params": [
+        "schemaCode"
+      ]
+    },
+    "getExtendedFields": {
+      "method": "GET",
+      "path": "/api/api/system/getExtendedFields",
+      "params": [
+        "schemaCode"
+      ]
+    }
+  },
+  "dataScope": {
+    "enumField": "dataPermissionType",
+    "values": {
+      "1": {
+        "name": "ALL",
+        "zh": "全部可见",
+        "saveVerified": true
+      },
+      "2": {
+        "name": "DEPT",
+        "zh": "本部门",
+        "saveVerified": false
+      },
+      "3": {
+        "name": "SELF",
+        "zh": "仅自己",
+        "saveVerified": false
+      },
+      "4": {
+        "name": "CUSTOM",
+        "zh": "自定义",
+        "saveVerified": false
+      },
+      "5": {
+        "name": "ROLE_MANAGED",
+        "zh": "按角色管理范围",
+        "saveVerified": false
+      },
+      "6": {
+        "name": "NONE",
+        "zh": "均不可见",
+        "saveVerified": false
+      }
+    },
+    "primaryFilterField": "filterType",
+    "observedDefaultFilterType": 1
+  },
+  "buttons": {
+    "view": [
+      "ADD",
+      "DELETE",
+      "IMPORT",
+      "IMPORT_ATTACHMENT",
+      "EXPORT",
+      "EXPORT_ATTACHMENT",
+      "BATCH_UPDATE",
+      "BATCH_PRINT",
+      "QR_CODE",
+      "EDITOWNER"
+    ],
+    "form": [
+      "EDIT",
+      "TEMPORARY",
+      "SUBMIT",
+      "COPY",
+      "EDITOWNER",
+      "PRINT"
+    ],
+    "subtable": [
+      "ADD",
+      "IMPORT",
+      "EXPORT",
+      "DELETE",
+      "BATCH_UPDATE"
+    ],
+    "storage": {
+      "view": "permissionAttributeModel.customButtonViewPerm[0].customBtns[].enabled",
+      "form": "permissionAttributeModel.customButtonFormPerm[0].customBtns[].enabled",
+      "subtable": "permissionAttributeModel.customButtonFormPerm[0].childTableBtns[].customBtns[].enabled"
+    },
+    "note": "Subtable buttons live inside customButtonFormPerm[].childTableBtns[], not in customButtonViewPerm and not in the outer form customBtns list. childTableBtns=null means not configured.",
+    "newModelObservedExtraViewButtons": [
+      "BATCH_SUBMIT"
+    ],
+    "newModelDefaultTemplateNote": "A model created via bizmodels/create (lab_perm_probe) exposed 11 view buttons incl BATCH_SUBMIT; all disabled by default; dataPermissionType=6; visibleConfig false/false; form buttons all disabled; propertityPermissionGroups=[]."
+  },
+  "menu": {
+    "fields": [
+      "visibleConfig.pcAble (Web端可见)",
+      "visibleConfig.mobileAble (移动端可见)"
+    ],
+    "note": "visibleConfig is stored on each dataPermissionGroup (per model), not only at app package level."
+  },
+  "fields": {
+    "storage": "propertityPermissionGroups[]",
+    "identity": [
+      "schemaCode",
+      "propertyCode"
+    ],
+    "viewField": "visible",
+    "editField": "writeAble",
+    "subtableEncoding": "subtable fields appear in the same propertityPermissionGroups array with schemaCode=<subtable schema>; the subtable column itself appears with propertyType=8 and schemaCode=<main schema>",
+    "uiRebuild": "mergeDataitemData rebuilds the array from getDataItemList + getExtendedFields: {bizPermType:4,name,propertyCode,propertyType,schemaCode,writeAble,visible,decryptAble}; missing entries become visible=false/writeAble=false."
+  },
+  "permissionInheritances": {
+    "note": "Present on model permission JSON; empty in all observed groups. Role/cross-team inheritance not part of the baseline FULL target."
+  },
+  "businessInvoke": {
+    "field": "businessInvokePermissionList",
+    "observedCodes": [
+      "EDIT",
+      "DELETE",
+      "EDITOWNER"
+    ],
+    "checkedField": "checked",
+    "dataPermissionTypeField": "dataPermissionType",
+    "note": "Observed in get-function-permission-detail; full target marks checked=true and dataPermissionType=1."
+  },
+  "save": {
+    "updateFunction": "POST array of DTOs produced by frontend saveDataPermissionGroup (functionCode, businessInvokePermissionList, customButtonFormPerm, customButtonViewPerm, dataPermissionType, permissionGroupId, schemaCode, propertityPermissionGroups, permissionInheritances, visibleConfig, schemaName, conditions). Array payload is required: a single object yielded errcode 10009 类型转换异常 in a controlled negative test.",
+    "updateGroupAndFunctions": "POST whole groupDetail with dataPermissionGroups omitted, plus functionPermissions=[same DTO...] and enabled flag (used by the group-level Save button)."
+  },
+  "verification": {
+    "updateFunction": "save_verified (single field writeAble false->true on wq/lab_rel_pay, readback matched)",
+    "updateGroupStatus": "not_verified",
+    "createGroup": "not_verified",
+    "copyGroup": "not_verified",
+    "deleteGroup": "not_verified",
+    "updateGroupAndFunctions": "not_verified",
+    "multiGroupMerge": "not_verified",
+    "newModelDefault": "not_verified",
+    "newFieldDefault": "not_verified",
+    "zipPermission": "not_verified"
+  }
+}

@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-control-property",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams field/control rawConfig property -> CloudPivot control option candidate. Values marked static_verified are structural static evidence only; unknown/needs_dependency must not be auto-applied as verified.",
+  "evidencePolicy": "Source property semantics from eteams control-property-registry and v2.2.5 migration_rules.py HANDLED list; target option names from CloudPivot control-property-matrix/control_schemas. No runtime or save-verified property equivalence claimed.",
+  "summary": {
+    "entries": 39,
+    "byClassification": {
+      "direct": 3,
+      "transformed": 28,
+      "unknown": 8
+    }
+  },
+  "items": [
+    {
+      "mappingId": "CP-001",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "title",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.name",
+      "transformation": "Copy eteams field title to CloudPivot control options.name.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "i18n variants/labels beyond zh not mapped automatically."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "options.name",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-002",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "name",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.name",
+      "transformation": "Copy field name to control options.name when title absent.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "options.name",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-003",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "fieldId",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "dataItem.code / control.key",
+      "transformation": "Field identifier must be re-generated as a valid CloudPivot dataItem code; never copy arbitrary numeric id blindly as display title.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Source fieldId is traceability only; target code generation policy needed."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "dataItem.code / control.key",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-004",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "dataKey",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "dataItem.code / control.key",
+      "transformation": "Use target data item code as control.key; preserve source dataKey only in lineage metadata.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "No automatic collision-free code generator in this mapping file."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "dataItem.code / control.key",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-005",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "componentKey",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "controlType (via control-mapping)",
+      "transformation": "Resolve source componentKey/controlType through control-mapping.json; do not emit unknown componentKey as target type.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Only controls mapped in control-mapping.json are candidates."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "controlType (via control-mapping)",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-006",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "display",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.visible",
+      "transformation": "Normalize legacy string/bool and combine with isHide: visible = display && !isHide.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Runtime visibility and expression-driven display not tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.visible",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-007",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "isHide",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.visible",
+      "transformation": "Invert: visible = display && !isHide; report conflicting display/isHide flags.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Conflicts must be surfaced, not silently resolved."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.visible",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-008",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "required",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.required",
+      "transformation": "Normalize bool/string and map to CloudPivot required option.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Conditional/dynamic required not mapped here."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.required",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-009",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "isMust",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.required",
+      "transformation": "Legacy alias of required; normalize string \"true\"/\"false\" then map to options.required.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Conflicting required/isMust values require manual review."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.required",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-010",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "readOnly",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.readonlyFormula",
+      "transformation": "Map readOnly OR disableEdit to CloudPivot options.readonlyFormula (per v2.2.5 migration_rules).",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Runtime read-only behaviour not tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.readonlyFormula",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-011",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "disableEdit",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.readonlyFormula",
+      "transformation": "Map readOnly OR disableEdit to CloudPivot options.readonlyFormula.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Runtime read-only behaviour not tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.readonlyFormula",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-012",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "isHideTitle",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.labelVisible",
+      "transformation": "Invert isHideTitle: labelVisible = !isHideTitle.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Label rendering not tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.labelVisible",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-013",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "typeLen",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.maxLength",
+      "transformation": "Map text length to options.maxLength for text controls; compare with maxLen and report differences.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Differences between typeLen/maxLen and target maxLength are flagged unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.maxLength",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-014",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "maxLen",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.maxLength",
+      "transformation": "Candidate only: maxLen -> options.maxLength for text controls; v2.2.5 reports text_length_difference when differing from target.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "maxLen vs typeLen precedence unresolved; target maxLength may differ."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.maxLength",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-015",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "maxlen",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.maxLength",
+      "transformation": "Legacy lowercase maxlen alias; candidate to options.maxLength after legacy normalization.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Legacy string values and precedence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.maxLength",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-016",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "unique",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.noRepeat",
+      "transformation": "Candidate: uniqueness flag -> options.noRepeat; conflicts with isUnique must be reported.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Runtime uniqueness not verified; conflicting flags observed in source research."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.noRepeat",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-017",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "isUnique",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.noRepeat",
+      "transformation": "Candidate: isUnique -> options.noRepeat after bool normalization.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Runtime uniqueness not verified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.noRepeat",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-018",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "isDefault",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.defaultValue",
+      "transformation": "Candidate default-value handling; only if defaultValue can be normalized to target option format.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Default value semantics/format unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.defaultValue",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-019",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "defaultValue",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.defaultValue",
+      "transformation": "Candidate default value copy after target format validation.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Option/date/number default formats unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.defaultValue",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-020",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "options",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.options",
+      "transformation": "Candidate choice option conversion: map label/value/order; verify stored value serialization and option identity.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Choice identity/storage values/runtime behaviour not verified; do not assume index equality."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.options",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-021",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "placeholder",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.placeholder",
+      "transformation": "Copy placeholder text to options.placeholder when target supports it.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Minor UI wording differences possible."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "options.placeholder",
+      "note": "Static structural mapping from v2.2.5 migration_rules/CloudPivot schema; not save/runtime verified."
+    },
+    {
+      "mappingId": "CP-022",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "format",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.format",
+      "transformation": "Candidate format string mapping; date/number/money formats need per-control verification.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Source and target format syntax not proven equal."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.format",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-023",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "layout",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.span / layout rows",
+      "transformation": "Translate layout offset/width into 24-grid candidate only for simple cases; otherwise keep for manual layout.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Complex nested layouts/empty slots/mobile wrapping unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.span / layout rows",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-024",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "columnRatio",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.span",
+      "transformation": "Candidate column width ratio -> 24-grid span rounding; only for simple rows.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Rounding/unequal widths not verified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.span",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-025",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "singleRow",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No verified direct target property; used only as layout hint.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Not an independent target option confirmed."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "layout newline hint",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-026",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "wrapped",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No verified direct target property; used only as layout hint.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Not an independent target option confirmed."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "layout newline hint",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-027",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "closeCollapse",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Collapse/expand initial state not confirmed in target Group 200.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Behaviour unverified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "options.closeCollapse (Group 200 candidate)",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-028",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "ffExpress",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.formulaConfig (via formula conversion)",
+      "transformation": "New-designer formula fields only hold {name,id} reference; full body must be retrieved and converted by formula converter.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Reference-only metadata cannot be used as formula text."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.formulaConfig (via formula conversion)",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-029",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "express",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "options.formulaConfig (via formula conversion)",
+      "transformation": "Old/new express reference may contain inline formula for old designer; convert with formula converter.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Mixed inline/reference shapes; body must be resolved."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.formulaConfig (via formula conversion)",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-030",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "condition",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "field linkage/displayFormula/business rule",
+      "transformation": "Source field condition rules have no verified target structure; candidate business rule or displayFormula only after experiment.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Old conditions.condition structure is not a target formula; new designer displayFormula non-empty sample absent."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "field linkage/displayFormula/business rule",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-031",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "filterParams",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "relation query conditions",
+      "transformation": "Candidate relation filter conversion to target relevance query conditions; operator/term mapping unverified.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Only candidate; not equivalent until target relation experiment passes."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "relation query conditions",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-032",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "filterQueryParams",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "relation query conditions",
+      "transformation": "Candidate relation query filter; target field references/operator semantics unverified.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Only candidate."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "relation query conditions",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-033",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "sformId",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "relation target schema binding",
+      "transformation": "Candidate: resolve target form id to target model/schema code before binding relation control 80/81/90.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "No target schema mapping available in this library."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "relation target schema binding",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-034",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "formName",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Display metadata only; never use form name as target schema code.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Target schema resolution needed."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "relation display metadata",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-035",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "dataTitle",
+      "targetType": "cloudpivotControlOptionCandidate",
+      "targetProperty": "relation display field",
+      "transformation": "Candidate: map target title/displayField for relation control.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Target display field config unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "relation display field",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-036",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "scan",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for barcode/scan behaviour in captured evidence.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Manual review; do not silently drop."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unsupported",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-037",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "size",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Source UI size hint has no confirmed target property; do not invent.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Manual review."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unsupported",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-038",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "eventGroup",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Component event group (e.g. row CLICKDATA -> NewPage) has no verified target configuration sample.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "CloudPivot target event/business rule sample non-empty absent."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "component events/business rule action",
+      "note": ""
+    },
+    {
+      "mappingId": "CP-039",
+      "sourceType": "eteamsControlProperty",
+      "sourceProperty": "comButton",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Source comButton non-empty samples absent (11 present keys all empty arrays); no verified mapping.",
+      "prerequisites": [
+        "Normalize legacy string/bool values and resolve control type first",
+        "Validate target option against CloudPivot control schema/defaults before save"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "No real custom button sample to verify."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/scripts/migration_rules.py",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_property_mapping_has_required_fields"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "custom buttons/action flow",
+      "note": ""
+    }
+  ]
+}

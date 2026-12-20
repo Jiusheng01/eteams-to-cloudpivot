@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-actions-index",
+  "applicableVersion": "8.6.51",
+  "title": "动作 / 事件 / 自动化索引",
+  "summary": {
+    "appLevelIndependentActionFlowConfig": "未发现（地址池范围内）",
+    "platformLevelExistence": "无法确认",
+    "jsResourcesScanned": 44,
+    "apiPathsFromPhase2": 801,
+    "actionFlowLikePaths": [],
+    "automationTimedTask": "not_verified"
+  },
+  "actionflow": {
+    "summary": {
+      "appLevelIndependentActionFlowConfig": "未发现（地址池范围内）",
+      "platformLevelExistence": "无法确认",
+      "jsResourcesScanned": 44,
+      "jsChars": 17530025,
+      "apiPathsFromPhase2": 801,
+      "actionFlowLikePaths": [],
+      "runtimeEvidence": {
+        "businessRules": {
+          "count": 7,
+          "customActionNodes": 0,
+          "note": "仅系统默认规则节点，无动作流节点/自定义动作。"
+        },
+        "dataRules": {
+          "count": 8,
+          "type": "CHECK_RULE / checkType=4 / maxLength=200",
+          "customActionNodes": 0
+        },
+        "workflowActivitiesWithBizActions": [],
+        "workflowActivityTypes": [
+          "CIRCULATE",
+          "END",
+          "PARTICIPANT",
+          "START"
+        ],
+        "bizMethodsCount": 0,
+        "programmingSourcesCount": 0,
+        "formButtons": 0,
+        "viewCustomButtons": 0,
+        "zip": {
+          "bizButtonModels": 0,
+          "businessRuleDecisionModels": 0,
+          "businessRuleSource": 0,
+          "schemaTemplateModels": 0,
+          "workflowResources": {},
+          "hasActionFlowFile": false,
+          "zipEntries": 11
+        }
+      }
+    },
+    "conclusion": {
+      "appLevelIndependentActionFlowConfig": "未发现（本应用范围内：API 无动作流资源接口，ZIP 无动作流文件/按钮/决策模型，业务规则节点仅系统节点，工作流 bizActions 全空，业务方法与编程规则为空）。",
+      "platformLevelActionFlowExistence": "无法确认。已加载前端资源与现有接口未发现名为动作流/actionflow 的独立应用配置模块；发现平台独立的「AI编排」模块（/api/ai/workflow/*），但它不是应用动作流配置，不能据此判断平台是否存在其他未加载/未暴露的动作流能力。",
+      "finalJudgment": "无法确认",
+      "judgmentExplanation": "本应用范围内未见独立动作流配置；但按采集原则，不因当前 JS 未发现接口即断言平台不存在动作流产品能力。该模块判定为「无法确认」，而非「不存在」。",
+      "unresolved": [
+        "未穷举云枢全部未加载前端 chunk / 其他租户功能开关。",
+        "AI编排（/api/ai/workflow/*）未调用验证其与应用的关联性，已单独标记为平台 AI 模块。"
+      ]
+    },
+    "items": [
+      {
+        "id": "ACTIONFLOW-GAP-01",
+        "name": "独立应用动作流",
+        "status": "needs_dependency",
+        "jsonPath": null,
+        "api": null,
+        "zipPath": null,
+        "evidence": [
+          "cloudpivot-export/research/phase3/actionflow-research.json"
+        ],
+        "note": "未发现接口/配置；不等于平台不存在。"
+      }
+    ],
+    "unverified": [
+      "未穷举未加载前端chunk/租户功能开关",
+      "AI编排 /api/ai/workflow/* 是平台AI模块，不等同应用动作流",
+      "未验证运行时动作触发"
+    ]
+  },
+  "automation": {
+    "summary": {
+      "timedTask": "not_verified",
+      "trigger": "not_verified",
+      "automationTask": "not_verified",
+      "workflowNotification": "sample_verified (config only)",
+      "businessRuleScheduling": "extensionSetting.cycleOn=false / schedulerSetting=null (地址池样本)",
+      "actionflow": "needs_dependency"
+    },
+    "items": [
+      {
+        "name": "工作流通知配置",
+        "configType": "workflow_notifications",
+        "jsonPath": "workflow draft notifications",
+        "default": null,
+        "allowedValues": null,
+        "dependencies": [
+          "Workflow模板"
+        ],
+        "api": [
+          "GET /api/api/workflow/get_draft"
+        ],
+        "zipPath": "meta/workflow/<appCode>.workflow.json",
+        "evidence": [
+          "cloudpivot-export/research/phase3/workflow-full.json"
+        ],
+        "validationStatus": "sample_verified",
+        "unverified": [
+          "只读配置样本；未发送通知、未验证触发"
+        ]
+      },
+      {
+        "name": "业务规则调度/周期设置",
+        "configType": "rule_scheduler",
+        "jsonPath": "businessRule.extensionSetting.cycleOn / schedulerSetting",
+        "default": "cycleOn=false; schedulerSetting=null",
+        "allowedValues": null,
+        "dependencies": [
+          "businessRule"
+        ],
+        "api": [
+          "GET /api/api/app/businessrule/get"
+        ],
+        "zipPath": "meta/dm/<appCode>.dm.json#/businessRule",
+        "evidence": [
+          "cloudpivot-export/research/phase3/business-rules-full.json"
+        ],
+        "validationStatus": "sample_verified",
+        "unverified": [
+          "没有启用调度/定时任务非空样本"
+        ]
+      },
+      {
+        "name": "定时任务/自动化任务/触发器",
+        "configType": "unknown_automation_module",
+        "jsonPath": null,
+        "default": null,
+        "allowedValues": null,
+        "dependencies": null,
+        "api": null,
+        "zipPath": null,
+        "evidence": [
+          "cloudpivot-export/research/phase3/actionflow-research.json"
+        ],
+        "validationStatus": "needs_dependency",
+        "unverified": [
+          "本应用/已加载JS/现有API未发现独立配置；平台级存在性无法确认"
+        ]
+      }
+    ],
+    "unverified": [
+      "不能把未发现当不存在；未调用未验证的AI编排模块"
+    ]
+  },
+  "workflowEvents": {
+    "note": "address_pool advancedSettings startEventHandler/afterActivate 等为 null；bizActions 全空"
+  },
+  "formEvents": {
+    "note": "地址池/all_001/Batch1 frontEndEvents 均为空；候选事件对象 08-api-discovery/form5-candidate-event.json 未写入",
+    "candidate": "cloudpivot-export/lab-automation/agents/08-api-discovery/form5-candidate-event.json"
+  },
+  "relatedFeatures": [
+    "CP-ACT-01",
+    "CP-ACT-02",
+    "CP-ACT-03",
+    "CP-FORM-11",
+    "CP-WF-11"
+  ]
+}

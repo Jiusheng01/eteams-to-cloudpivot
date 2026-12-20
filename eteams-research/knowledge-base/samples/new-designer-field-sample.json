@@ -1,0 +1,47 @@
+{
+ "formId": "1343495096316158014",
+ "formName": "报告审签表修改测试",
+ "designer": "new",
+ "field": {
+  "fieldId": "1343495096316158094",
+  "name": "合同台账",
+  "code": "httz_906747530608362",
+  "controlType": "FormComponent",
+  "typeRaw": "FormData",
+  "required": true,
+  "readOnly": false,
+  "hidden": false,
+  "defaultValue": {
+   "isDefault": false,
+   "defaultExtend": null,
+   "content": null
+  },
+  "options": [],
+  "validation": {
+   "required": true,
+   "typeLen": 20
+  },
+  "conditions": {
+   "conditionOperate": "or",
+   "filterParams": "{}",
+   "filterQueryParams": "{}",
+   "filterIsNull": true,
+   "typeLen": 20
+  },
+  "relation": {
+   "kind": "external_related_detail",
+   "targetFormId": "1343952501802696705",
+   "targetFormName": "【华】业务台账（测试）",
+   "filterParams": "{}",
+   "filterQueryParams": "{}",
+   "conditionOperate": "or",
+   "isAllFormData": false,
+   "fieldIds": [],
+   "selectColumn": [],
+   "columnFields": [],
+   "relateField": null,
+   "dataTitle": "name",
+   "isAddForRelation": false
+  }
+ }
+}

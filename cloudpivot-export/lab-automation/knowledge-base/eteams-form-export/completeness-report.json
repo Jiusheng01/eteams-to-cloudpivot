@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-18T17:54:19",
+  "acceptance": {
+    "catalogTotalActive": 157,
+    "catalogTotalDeleted": 23,
+    "catalogTotalAll": 180,
+    "catalogBreakdown": {
+      "workflowActive": 64,
+      "workflowDeleted": 23,
+      "biaogeActive": 93,
+      "biaogeDeleted": 0
+    },
+    "successCollected": 157,
+    "failedCollected": 5,
+    "successCollectedActive": 157,
+    "failedCollectedActive": 0,
+    "successCollectedIncludingDeleted": 180,
+    "newDesignerFormsActive": 115,
+    "oldDesignerFormsActive": 42,
+    "newDesignerFormsAll": 117,
+    "oldDesignerFormsAll": 63,
+    "totalFieldsActive": 2655,
+    "totalFieldsAll": 2813,
+    "subtableCountActive": 42,
+    "subtableCountAll": 43,
+    "subtableFieldCountActive": 216,
+    "relationDependencyCount": 235,
+    "formRefEdgeCount": 252,
+    "uniqueFormPairCount": 211,
+    "crossAppReferenceCount": 76,
+    "fieldLevelDependencyCount": 386,
+    "templateCount": 8,
+    "templateRefEdgeCount": 72,
+    "workflowCount": 66,
+    "workflowPrimaryFormResolved": 63,
+    "workflowCoverageRate": 95.45,
+    "formWorkflowLinkCoverageRate": 40.13,
+    "formsLinkedToWorkflow": 63,
+    "independentForms": 94,
+    "unresolvedDependencyCount": 19,
+    "unresolvedWorkflowFormCount": 3,
+    "unresolvedRelationTargetCount": 16
+  },
+  "byModule": {
+    "workflow": {
+      "active": 64,
+      "deleted": 23,
+      "fieldsActive": 1211,
+      "subtablesActive": 28,
+      "newActive": 29,
+      "oldActive": 35
+    },
+    "biaoge": {
+      "active": 93,
+      "deleted": 0,
+      "fieldsActive": 1444,
+      "subtablesActive": 14,
+      "newActive": 86,
+      "oldActive": 7
+    }
+  },
+  "configItemCoverage": {
+    "formBasicInfo": "captured (catalog + detail.json)",
+    "fieldsNameCodeType": "captured (new: dataKey/columnName; old: fieldId as code fallback)",
+    "controlProperties": "captured rawConfig full properties in normalized/forms/*",
+    "layout": "captured (new: pageLayouts/comps flow tree; old: nested layoutDetail tree + fields.json)",
+    "fieldOptions": "captured (options inline + data source templates with options)",
+    "defaultValue": "captured (isDefault/content/defaultExtend)",
+    "requiredReadOnly": "captured (required/readOnly/isMust/isReadOnly)",
+    "visibilityConditions": "captured where present in layout config (condition/displayRule/conditionOperate/filterParams)",
+    "formulas": "old: full formula text captured in express.formula; new: only formula reference {id,name}(ffExpress) exposed by getFormLayout; formula body API not exposed in collected responses",
+    "fieldLinkage": "captured where present in layout config (linkage/related/relateField/filter params); new designer linkage definitions may be partially stored in separate runtime config",
+    "validation": "captured where present (regular/regx/customcheck/unique/maxlen/min/max)",
+    "subtables": "captured (new: DataTable/SubTable/DetailTable; old: DataTable/SubTableControl; children linked by subFormId/ancestor)",
+    "externalRelatedDetail": "captured (FormComponent with sformId/formName/filterParams/fieldIds/selectColumn/columnFields)",
+    "relationFields": "captured (relateField/sformId/field mapping)",
+    "relationFilters": "captured (filterParams/filterQueryParams/conditionOperate)",
+    "fieldMapping": "captured where present (fieldIds/selectColumn/columnFields/relateField)",
+    "customButtons": "captured if Button/FormButton components exist in layout (count=0 active)",
+    "formEventsAndBusinessRules": "not found as separate objects in designer layout responses; no read-only endpoint discovered for form-level events/rules (0 items captured)",
+    "otherConfig": "raw responses preserved under raw/forms/...; formBaseSetting/formTableList/formLayoutMultiple/formModuleStyle/pageVersion captured in raw layout.json"
+  },
+  "notCollected": [
+    "新版设计器函数公式正文（getFormLayout 仅返回 ffExpress={name,id} 引用；公式详情由 @weapp/excel ExcelFormulaSelect 组件独立加载，未在本次只读接口响应中暴露）",
+    "新版设计器表单级事件/业务规则独立定义（若存在独立配置接口，当前设计器布局响应未返回，未发现可验证的只读列表接口）",
+    "已删除且无布局的 3 个表单（layoutDetail 为空）与 2 个接口返回 form=null 的已删除表单（均非启用表单）",
+    "流程绑定但不在表单管理目录的 3 个上报卡片表单（4742760985896824065、4742762768484394776、4745114955914066589）",
+    "表单历史业务数据、组织权限明细（按安全边界不采集）"
+  ],
+  "failedForms": [
+    {
+      "formId": "5215769846611194893",
+      "name": "退款申请",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "5215044317981383996",
+      "name": "地址逾期通知",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "5215044142500266763",
+      "name": "税务关网报解异常",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "1622484353993912923",
+      "name": "员工健康日报",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_unavailable",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [
+        {
+          "file": "preview.json",
+          "path": "/api/workflow/core/form/old/findPreviewFrom",
+          "code": 500,
+          "msg": "Cannot invoke \"com.weaver.common.form.metadata.Form.getFormLayouts()\" because \"form\" is null"
+        }
+      ],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "1622484353999012932",
+      "name": "还款",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_unavailable",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [
+        {
+          "file": "preview.json",
+          "path": "/api/workflow/core/form/old/findPreviewFrom",
+          "code": 500,
+          "msg": "Cannot invoke \"com.weaver.common.form.metadata.Form.getFormLayouts()\" because \"form\" is null"
+        }
+      ],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    }
+  ],
+  "unresolvedDependencies": [
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1025165086765883418",
+      "sourceFormName": "BL00碑林2023和2024年0申报的公司清单",
+      "sourceFieldId": "1025165121199513848",
+      "sourceFieldName": "地址编号（新）",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1025165086765883418",
+      "sourceFormName": "BL00碑林2023和2024年0申报的公司清单",
+      "sourceFieldId": "1025165559204388868",
+      "sourceFieldName": "地址编号（原）",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1349164083858038786",
+      "sourceFormName": "全量控件测试",
+      "sourceFieldId": "1349171483951357954",
+      "sourceFieldName": "关联流程",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1349164083858038786",
+      "sourceFormName": "全量控件测试",
+      "sourceFieldId": "1349171483951357955",
+      "sourceFieldName": "关联流程",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1349164083858038786",
+      "sourceFormName": "全量控件测试",
+      "sourceFieldId": "1349171483951357956",
+      "sourceFieldName": "关联上报",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1349164083858038786",
+      "sourceFormName": "全量控件测试",
+      "sourceFieldId": "1349171483951357957",
+      "sourceFieldName": "关联上报",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "841169216129548288",
+      "sourceFormName": "E.申请工商异常处理",
+      "sourceFieldId": "841169319380942851",
+      "sourceFieldName": "地址池",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1240853293536944129",
+      "sourceFormName": "【华】工资审批表",
+      "sourceFieldId": "1240861578622492672",
+      "sourceFieldName": "关联合同",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1257455489576574992",
+      "sourceFormName": "立项申请单",
+      "sourceFieldId": "1259361050797809664",
+      "sourceFieldName": "标准费率表查询",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1257465707492925442",
+      "sourceFormName": "【华】执业通知书",
+      "sourceFieldId": "1261952165762736129",
+      "sourceFieldName": "业务科目",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1257493985490731008",
+      "sourceFormName": "【华】报告审签表",
+      "sourceFieldId": "1257545202933080070",
+      "sourceFieldName": "业务科目",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1262944582431776788",
+      "sourceFormName": "【华】出差审批单",
+      "sourceFieldId": "1262973912795586561",
+      "sourceFieldName": "费用查询",
+      "targetFormId": "1262952712939282433",
+      "targetFormName": "【华】差旅制度",
+      "reason": "目标表单不在当前表单管理目录中"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1263017721421643794",
+      "sourceFormName": "【华】出差报销单",
+      "sourceFieldId": "1271210560435372034",
+      "sourceFieldName": "差旅补贴标准",
+      "targetFormId": "1262952712939282433",
+      "targetFormName": "【华】差旅制度",
+      "reason": "目标表单不在当前表单管理目录中"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1343495096316158014",
+      "sourceFormName": "报告审签表修改测试",
+      "sourceFieldId": "1343495096316158101",
+      "sourceFieldName": "业务科目",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "1622484353985312909",
+      "sourceFormName": "报销",
+      "sourceFieldId": "1622484354274213927",
+      "sourceFieldName": "关联审批流程",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "form_relation_target",
+      "sourceFormId": "5215124067166235362",
+      "sourceFormName": "外勤协助申请表",
+      "sourceFieldId": "5215124067169835364",
+      "sourceFieldName": "关联合同审批单",
+      "targetFormId": null,
+      "targetFormName": "",
+      "reason": "目标表单 ID 为空"
+    },
+    {
+      "type": "workflow_primary_form",
+      "workflowId": "4742760985896824065",
+      "workflowName": "日营业报告",
+      "targetFormId": "4742760985896824065",
+      "targetFormName": "【上报卡片】日营业报告",
+      "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）"
+    },
+    {
+      "type": "workflow_primary_form",
+      "workflowId": "4742762768484394776",
+      "workflowName": "周营收报表",
+      "targetFormId": "4742762768484394776",
+      "targetFormName": "【上报卡片】周营收报表",
+      "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）"
+    },
+    {
+      "type": "workflow_primary_form",
+      "workflowId": "721697060238852096",
+      "workflowName": "外勤协助申请表",
+      "targetFormId": "4745114955914066589",
+      "targetFormName": "【上报卡片】外勤协助申请表",
+      "reason": "流程绑定表单不在当前表单管理目录（可能为上报卡片/已删除/其他模块）"
+    }
+  ],
+  "rawEvidence": {
+    "files": 1215,
+    "bytes": 11641985
+  },
+  "outputs": {
+    "catalog": [
+      "catalog/form-catalog.json",
+      "catalog/form-groups.json"
+    ],
+    "normalized": [
+      "normalized/forms/<module>/<formId>.json",
+      "normalized/form-field-index.json",
+      "normalized/control-type-registry.json",
+      "normalized/data-source-templates.json"
+    ],
+    "dependencies": [
+      "dependencies/form-dependency-graph.json"
+    ],
+    "workflowMapping": [
+      "workflow-mapping/form-workflow-mapping.json"
+    ],
+    "evidence": [
+      "evidence/api-catalog.json",
+      "evidence/formmanager-reload-network.json",
+      "evidence/formmanager-reload-network2.json",
+      "evidence/new-designer-network.json"
+    ],
+    "logs": [
+      "logs/export-progress.json",
+      "logs/failed-forms.json"
+    ],
+    "reports": [
+      "reports/completeness-report.json",
+      "reports/report.md"
+    ]
+  }
+}

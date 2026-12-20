@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-layouts-index",
+  "applicableVersion": "8.6.51",
+  "title": "布局索引（表单布局 / 24 栅格）",
+  "summary": {
+    "addressPoolControls": 12,
+    "addressPoolRows": 7,
+    "gridColumns": 24,
+    "batch1DraftViewJson": "[[lab_f_addr],[lab_f_ddmulti],[lab_ctl_ocr],[lab_ctl_esign],[lab_f_sheet]]",
+    "batch1TopControls": 5
+  },
+  "addressPool": {
+    "rows": [
+      {
+        "rowIndex": 0,
+        "controlCount": 1,
+        "controls": [
+          {
+            "name": "地址池",
+            "type": 203,
+            "span": 24,
+            "isDataField": false
+          }
+        ]
+      },
+      {
+        "rowIndex": 1,
+        "controlCount": 2,
+        "controls": [
+          {
+            "name": "地址区域",
+            "type": 7,
+            "span": 12,
+            "isDataField": true
+          },
+          {
+            "name": "路号",
+            "type": 1,
+            "span": 12,
+            "isDataField": true
+          }
+        ]
+      },
+      {
+        "rowIndex": 2,
+        "controlCount": 2,
+        "controls": [
+          {
+            "name": "楼号",
+            "type": 1,
+            "span": 12,
+            "isDataField": true
+          },
+          {
+            "name": "地址编号",
+            "type": 1,
+            "span": 12,
+            "isDataField": true
+          }
+        ]
+      },
+      {
+        "rowIndex": 3,
+        "controlCount": 2,
+        "controls": [
+          {
+            "name": "地址状态",
+            "type": 7,
+            "span": 12,
+            "isDataField": true
+          },
+          {
+            "name": "业务员",
+            "type": 51,
+            "span": 12,
+            "isDataField": true
+          }
+        ]
+      },
+      {
+        "rowIndex": 4,
+        "controlCount": 2,
+        "controls": [
+          {
+            "name": "公司名称",
+            "type": 1,
+            "span": 12,
+            "isDataField": true
+          },
+          {
+            "name": "公司类型",
+            "type": 7,
+            "span": 12,
+            "isDataField": true
+          }
+        ]
+      },
+      {
+        "rowIndex": 5,
+        "controlCount": 2,
+        "controls": [
+          {
+            "name": "签约日期",
+            "type": 3,
+            "span": 12,
+            "isDataField": true
+          },
+          {
+            "name": "截止日期",
+            "type": 3,
+            "span": 12,
+            "isDataField": true
+          }
+        ]
+      },
+      {
+        "rowIndex": 6,
+        "controlCount": 1,
+        "controls": [
+          {
+            "name": "统一社会信用代码",
+            "type": 1,
+            "span": 24,
+            "isDataField": true
+          }
+        ]
+      }
+    ],
+    "rawGrid": [
+      [
+        "title1797327247838"
+      ],
+      [
+        "f_4745725919086724270",
+        "f_4745725919086724271"
+      ],
+      [
+        "f_4745725919086724272",
+        "f_3505598182375359599"
+      ],
+      [
+        "f_1475597544833619637",
+        "StaffMulti1797493787732"
+      ],
+      [
+        "f_1475597525638619624",
+        "f_1475846922244230589"
+      ],
+      [
+        "f_1475597525638619625",
+        "f_1475597544833619636"
+      ],
+      [
+        "f_1347241819758084096"
+      ]
+    ]
+  },
+  "batch1": {
+    "draftViewJson": [
+      "lab_f_addr",
+      "lab_f_ddmulti",
+      "lab_ctl_ocr",
+      "lab_ctl_esign",
+      "lab_f_sheet"
+    ],
+    "draftViewJsonIsRowArray": true,
+    "note": "Batch1 draftViewJson=[[lab_f_addr],[lab_f_ddmulti],[lab_ctl_ocr],[lab_ctl_esign],[lab_f_sheet]]"
+  },
+  "jsonPath": "bizSheets[0].draftViewJson (JSON string) → rows → control keys; 控件 options.span 控制 24 栅格宽度",
+  "relatedFeatures": [
+    "CP-FORM-04",
+    "CP-CTL-201",
+    "CP-CTL-500"
+  ],
+  "sourceFiles": [
+    "cloudpivot-export/research/phase3/form-full.json",
+    "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+    "cloudpivot-export/batch1-result/batch1/round2/verification.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "3.0.0",
+  "sourcePlatform": "eteams",
+  "sourceVersion": "1.0",
+  "targetPlatform": "cloudpivot",
+  "targetVersion": "8.6.51",
+  "resourceId": "eteams:form:example",
+  "targetResourceId": null,
+  "resourceCode": "example",
+  "name": "example",
+  "dependencies": [],
+  "originalEvidence": [
+    {
+      "path": "x",
+      "pointer": null,
+      "kind": "example"
+    }
+  ],
+  "mappingEvidence": [],
+  "normalizationStatus": "partial",
+  "unsupportedProperties": [],
+  "validationStatus": {
+    "level": "not_verified",
+    "isModelled": false
+  },
+  "extensions": {},
+  "objectType": "FormIR",
+  "formId": "example",
+  "module": "workflow",
+  "designer": "new",
+  "designerLabel": "x",
+  "status": "active",
+  "deleted": false,
+  "categoryId": null,
+  "categoryName": null,
+  "pageCount": 1,
+  "dataModelId": null,
+  "fieldCount": 0,
+  "subtableCount": 0,
+  "relatedPanelCount": 0,
+  "relationCount": 0,
+  "formulaCount": 0
+}

@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:58:04+08:00",
+  "documentType": "cloudpivot-experiments-index",
+  "applicableVersion": "8.6.51",
+  "title": "实验索引（仅设计，未授权未执行）",
+  "summary": {
+    "masterBatchCount": 27,
+    "batchesWithWrites": 22,
+    "masterStatus": "designed_not_authorized",
+    "masterExecuted": false,
+    "nextPlanStatus": "designed_not_authorized",
+    "nextPlanExecuted": false,
+    "nextPlanSha256": "a765d2cf75fef0da978b415de9f488c58b2126149e71f3be14bf09f71f34fe83",
+    "nextPlanOperations": 52,
+    "nextPlanOperationKinds": {
+      "write.model.create": 5,
+      "write.property.create": 29,
+      "write.bizsheet.update": 16,
+      "write.workflow.create": 1,
+      "write.workflow.update": 1
+    },
+    "nextPlanCallBudget": {
+      "includedConfigWriteOperations": 52,
+      "plannedConfigWriteCalls": 52,
+      "plannedHydrationReadCalls": 17,
+      "plannedReadbackCalls": 99,
+      "plannedPostWriteExportCalls": 1,
+      "plannedTotalHttpCalls": 169,
+      "note": "Counted from normalized operations: 50 relation writes +2 workflow writes, hydration GETs, readback GETs and 1 export. Preflight/read-only confirmation GETs (RQ-01..07) are additional and listed separately; this is planned count, not actual count. Actual calls must be recorded by ledger."
+    },
+    "nextPlanValidation": {
+      "operationCount": 52,
+      "preflightWithoutAuthValid": false,
+      "preflightWithShapeValid": true,
+      "status": "designed_not_authorized"
+    },
+    "preparationActualCalls": {
+      "httpApiGetCalls": 15,
+      "successfulHttp200": 10,
+      "authRejectedHttp401": 5,
+      "httpApiWriteCalls": 0,
+      "notes": "本次只读准备：5次无token探测401 + 5次带页面token GET实验应用状态 +3次GET默认视图/流程列表 +2次GET all_001关联字段样本；另只读获取静态JS chunk（非API）。无任何写调用。"
+    },
+    "executedBatches": 0
+  },
+  "batches": [
+    {
+      "module": "01-controls",
+      "batchId": "B2-0",
+      "title": "基线校准与边界探针",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "验证 schema/defaults 键差异与宽度/长度边界；建立后续单变量对照基线"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-1",
+      "title": "状态属性差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "goal": "visible/requiredFormula/readonlyFormula/readonlyCondition/editable等状态属性的存储与运行时语义"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-2",
+      "title": "显示条件与隐藏清空差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "displayFormula、displayFormulaHiddenEmpty 的表达式结构与隐藏清空语义"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-3",
+      "title": "联动/带出属性差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "goal": "dataLinkage、onChange、mappings、fillDataItems、shortTextStitch、aiAutoFill 等联动配置"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-4",
+      "title": "校验属性差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "regexp、verifyFormula、limitRange、noRepeat、minDate/maxDate 等校验的保存与触发"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-5",
+      "title": "数据源与关联属性差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "goal": "options、dictionaryData、schemaCode、queryCode、conditions、searchFormula、orgRoot 等数据源配置"
+    },
+    {
+      "module": "01-controls",
+      "batchId": "B2-6",
+      "title": "Batch1 既有样本复核（非新增实验）",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "estimatedExportCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "goal": "不重复写入；仅归档已存在的 save_verified/export_verified 证据"
+    },
+    {
+      "module": "02-relations",
+      "batchId": "REL-0",
+      "title": "关联基线/数据源辅助模型准备",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "建立可引用辅助模型/字段与基准关联控件；dry-run确认依赖"
+    },
+    {
+      "module": "02-relations",
+      "batchId": "REL-1",
+      "title": "80/81/82/90 关联配置差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "批量保存四类关联控件，比较 schemaCode/queryCode/displayField/showField/relativePropertyMatchCode/mappings/conditions"
+    },
+    {
+      "module": "02-relations",
+      "batchId": "REL-2",
+      "title": "子表201/统计300 回归与差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "不重复Batch1保存，用批量对照补 showTotal/statisticMode/format/rows/editable/mobile"
+    },
+    {
+      "module": "02-relations",
+      "batchId": "REL-3",
+      "title": "合同台账四类跨表明细等价实验",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 3
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "用辅助模型与关联查询/列表候选验证四类明细的跨表展示；优先用只读列表方案"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-0",
+      "title": "行为基线校准",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "estimatedExportCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "goal": "复用 Agent01 B2-0；确认空值默认与显隐/必填/只读单变量基线"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-1",
+      "title": "显隐/必填/只读/只读条件差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "goal": "批量对照 displayFormula、displayFormulaHiddenEmpty、requiredFormula、readonlyCondition、readonlyFormula、visible"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-2",
+      "title": "动态赋值与计算公式",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "批量对照 formulaConfig(89)、onChange、dataLinkage、mappings、fillDataItems"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-3",
+      "title": "校验与提交前行为",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "regexp、verifyFormula、limitRange、noRepeat、minDate/maxDate；提交前校验运行时设计"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-4",
+      "title": "布局、分组、子表交互、PC/移动",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "span/行布局/分组/容器/移动端 mobileDisplayMode/mobileSheetHidden 的批量对照"
+    },
+    {
+      "module": "03-forms",
+      "batchId": "FORM-5",
+      "title": "表单事件/提交前钩子",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "estimatedExportCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "goal": "先只读探测 draftActionsJson 的真实非空事件结构，再决定是否实验"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-0",
+      "title": "只读映射核对与写API确认",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "estimatedExportCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "goal": "从已加载前端源码确认Workflow创建/草稿保存API与payload；建立最小模板差分规格"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-1",
+      "title": "最小审批流程基线（开始-审批-结束）",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 3
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "在 cplab_exp_01 创建最小流程模板并草稿保存、回读、导出"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-2",
+      "title": "节点与审批人批量映射",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 3
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "同模板批量节点类型；Originator expression与指定人；部门/角色/岗位动态审批后续"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-3",
+      "title": "条件/并行/流转条件",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "用2条分支+else批量对照条件组与流转表达式，检查跨节点引用"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-4",
+      "title": "字段权限、按钮、驳回/撤回/转交、通知",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 2,
+        "max": 4
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "goal": "逐类批量对照节点权限矩阵和动作配置"
+    },
+    {
+      "module": "04-workflows",
+      "batchId": "WF-5",
+      "title": "发布/导入/运行时验收（后续单独门禁）",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 3
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "确认流程发布和运行时行为，仅计划"
+    },
+    {
+      "module": "05-rules-views",
+      "batchId": "RV-0",
+      "title": "视图基线/列与查询动作差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "在 cplab_exp_01 批量保存PC/APP视图基线，变更列配置、可见性、宽度、显示格式；对照查询动作"
+    },
+    {
+      "module": "05-rules-views",
+      "batchId": "RV-1",
+      "title": "查询条件/排序/分组/筛选/自定义按钮",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "批量对照 queryConditions/querySorts/queryLayer/queryPresentation/customButtons 非空配置"
+    },
+    {
+      "module": "05-rules-views",
+      "batchId": "RV-2",
+      "title": "业务规则/数据规则批量差分",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 1,
+        "max": 2
+      },
+      "estimatedExportCalls": {
+        "min": 1,
+        "max": 1
+      },
+      "goal": "7条默认业务规则不重复；批量创建自定义节点/路由/数据规则参数并保存回读"
+    },
+    {
+      "module": "05-rules-views",
+      "batchId": "RV-3",
+      "title": "计算规则/动作流/自动化任务发现",
+      "status": "designed_not_authorized",
+      "executed": false,
+      "estimatedWriteCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "estimatedExportCalls": {
+        "min": 0,
+        "max": 0
+      },
+      "goal": "只读查找API/JS/ZIP模块，先补样本再设计实验"
+    }
+  ],
+  "masterPlan": {
+    "planId": "MASTER-BATCH-2026-12-18",
+    "status": "designed_not_authorized",
+    "authorizationStatus": "pending_user_single_batch_authorization",
+    "appCode": "cplab_exp_01",
+    "evidence": [
+      "cloudpivot-export/lab-automation/integration/BATCH_EXPERIMENT_MASTER_PLAN.json",
+      "cloudpivot-export/lab-automation/integration/BATCH_EXPERIMENT_MASTER_PLAN.md"
+    ]
+  },
+  "nextExecutionPlan": {
+    "planId": "NEXT-EXECUTION-PLAN-2026-12-18",
+    "title": "云枢8.6.51 统一关联/子表实验 + 最小流程基线 精确授权清单",
+    "objective": "统一关联/子表实验 REL-0~3 + B2-5 关联部分；最小流程基线",
+    "status": "designed_not_authorized",
+    "authorizationStatus": "pending_user_single_batch_authorization",
+    "planSha256": "a765d2cf75fef0da978b415de9f488c58b2126149e71f3be14bf09f71f34fe83",
+    "callBudget": {
+      "includedConfigWriteOperations": 52,
+      "plannedConfigWriteCalls": 52,
+      "plannedHydrationReadCalls": 17,
+      "plannedReadbackCalls": 99,
+      "plannedPostWriteExportCalls": 1,
+      "plannedTotalHttpCalls": 169,
+      "note": "Counted from normalized operations: 50 relation writes +2 workflow writes, hydration GETs, readback GETs and 1 export. Preflight/read-only confirmation GETs (RQ-01..07) are additional and listed separately; this is planned count, not actual count. Actual calls must be recorded by ledger."
+    },
+    "operations": [
+      {
+        "id": "OP-M01",
+        "experimentId": "REL-0-01",
+        "batchId": "REL-0",
+        "kind": "write.model.create",
+        "api": "/api/api/app/bizmodels/create",
+        "method": "POST",
+        "title": "创建模型 lab_rel_contract（LAB_关联实验_合同台账）"
+      },
+      {
+        "id": "OP-M02",
+        "experimentId": "REL-0-01",
+        "batchId": "REL-0",
+        "kind": "write.model.create",
+        "api": "/api/api/app/bizmodels/create",
+        "method": "POST",
+        "title": "创建模型 lab_rel_pay（LAB_关联实验_普通收款）"
+      },
+      {
+        "id": "OP-M03",
+        "experimentId": "REL-0-01",
+        "batchId": "REL-0",
+        "kind": "write.model.create",
+        "api": "/api/api/app/bizmodels/create",
+        "method": "POST",
+        "title": "创建模型 lab_rel_bpay（LAB_关联实验_批量收款）"
+      },
+      {
+        "id": "OP-M04",
+        "experimentId": "REL-0-01",
+        "batchId": "REL-0",
+        "kind": "write.model.create",
+        "api": "/api/api/app/bizmodels/create",
+        "method": "POST",
+        "title": "创建模型 lab_rel_invoice（LAB_关联实验_开票申请）"
+      },
+      {
+        "id": "OP-M05",
+        "experimentId": "REL-0-01",
+        "batchId": "REL-0",
+        "kind": "write.model.create",
+        "api": "/api/api/app/bizmodels/create",
+        "method": "POST",
+        "title": "创建模型 lab_rel_refund（LAB_关联实验_退款申请）"
+      },
+      {
+        "id": "OP-F001",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_c_no（LAB_合同编号）"
+      },
+      {
+        "id": "OP-F002",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_c_amount（LAB_合同金额）"
+      },
+      {
+        "id": "OP-F003",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_c_date（LAB_签约日期）"
+      },
+      {
+        "id": "OP-F004",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_c_state（LAB_合同状态）"
+      },
+      {
+        "id": "OP-F005",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_contract（LAB_关联合同_主表80）"
+      },
+      {
+        "id": "OP-F006",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_contracts（LAB_关联合同_多选81）"
+      },
+      {
+        "id": "OP-F007",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_ref（LAB_合同编号引用_82）"
+      },
+      {
+        "id": "OP-F008",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_amount（LAB_到账金额）"
+      },
+      {
+        "id": "OP-F009",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_received（LAB_核收金额）"
+      },
+      {
+        "id": "OP-F010",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_date（LAB_到款时间）"
+      },
+      {
+        "id": "OP-F011",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_p_state（LAB_收款状态）"
+      },
+      {
+        "id": "OP-F012",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_contract（LAB_关联合同_主表80）"
+      },
+      {
+        "id": "OP-F013",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_no（LAB_批次号）"
+      },
+      {
+        "id": "OP-F014",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_amount（LAB_到账金额）"
+      },
+      {
+        "id": "OP-F015",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_received（LAB_核收金额）"
+      },
+      {
+        "id": "OP-F016",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_date（LAB_到款时间）"
+      },
+      {
+        "id": "OP-F017",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_bp_state（LAB_批次状态）"
+      },
+      {
+        "id": "OP-F018",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_contract（LAB_关联合同_80）"
+      },
+      {
+        "id": "OP-F019",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_no（LAB_发票号码）"
+      },
+      {
+        "id": "OP-F020",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_amount（LAB_开票金额）"
+      },
+      {
+        "id": "OP-F021",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_date（LAB_开票日期）"
+      },
+      {
+        "id": "OP-F022",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_type（LAB_发票类型）"
+      },
+      {
+        "id": "OP-F023",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_r_contract（LAB_合同台账_80）"
+      },
+      {
+        "id": "OP-F024",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_r_amount（LAB_退款支出金额）"
+      },
+      {
+        "id": "OP-F025",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_r_date（LAB_申请日期）"
+      },
+      {
+        "id": "OP-F026",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_r_reason（LAB_退款支出原因）"
+      },
+      {
+        "id": "OP-F027",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_r_payee（LAB_实际收款人）"
+      },
+      {
+        "id": "OP-F028",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建子表数据项 lab_rel_bp_lines（含 6 子列，其中 1 个 80 关联列）"
+      },
+      {
+        "id": "OP-F029",
+        "experimentId": "REL-0-02",
+        "batchId": "REL-0",
+        "kind": "write.property.create",
+        "api": "/api/api/app/bizproperty/create",
+        "method": "POST",
+        "title": "创建字段 lab_rel_i_unit（LAB_开票单位）"
+      },
+      {
+        "id": "OP-S01",
+        "experimentId": "REL-0-04",
+        "batchId": "REL-0",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "首次草稿保存 lab_rel_contract 表单（16 个顶层控件，含 baseline+variants）"
+      },
+      {
+        "id": "OP-S02",
+        "experimentId": "REL-0-04",
+        "batchId": "REL-0",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "首次草稿保存 lab_rel_pay 表单（23 个顶层控件，含 baseline+variants）"
+      },
+      {
+        "id": "OP-S03",
+        "experimentId": "REL-0-04",
+        "batchId": "REL-0",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "首次草稿保存 lab_rel_bpay 表单（7 个顶层控件，含 baseline+variants）"
+      },
+      {
+        "id": "OP-S04",
+        "experimentId": "REL-0-04",
+        "batchId": "REL-0",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "首次草稿保存 lab_rel_invoice 表单（6 个顶层控件，含 baseline）"
+      },
+      {
+        "id": "OP-S05",
+        "experimentId": "REL-0-04",
+        "batchId": "REL-0",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "首次草稿保存 lab_rel_refund 表单（5 个顶层控件，含 baseline+variants）"
+      },
+      {
+        "id": "OP-S06",
+        "experimentId": "REL-2-01",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 01：statisticMode \"sum\"→\"avg\""
+      },
+      {
+        "id": "OP-S07",
+        "experimentId": "REL-2-02",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 02：statisticMode \"avg\"→\"min\""
+      },
+      {
+        "id": "OP-S08",
+        "experimentId": "REL-2-03",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 03：statisticMode \"min\"→\"max\""
+      },
+      {
+        "id": "OP-S09",
+        "experimentId": "REL-2-04",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 04：statisticMode \"max\"→\"none\""
+      },
+      {
+        "id": "OP-S10",
+        "experimentId": "REL-2-05",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 05：statisticMode \"none\"→\"sum\""
+      },
+      {
+        "id": "OP-S11",
+        "experimentId": "REL-2-06",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 06：statFormat \"integer\"→\"tenths\""
+      },
+      {
+        "id": "OP-S12",
+        "experimentId": "REL-2-07",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 07：showTotal true→false"
+      },
+      {
+        "id": "OP-S13",
+        "experimentId": "REL-2-08",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 08：rows 2→5"
+      },
+      {
+        "id": "OP-S14",
+        "experimentId": "REL-2-09",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 09：editable true→false"
+      },
+      {
+        "id": "OP-S15",
+        "experimentId": "REL-2-10",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 10：mobileDisplayMode \"page\"→\"table\""
+      },
+      {
+        "id": "OP-S16",
+        "experimentId": "REL-2-11",
+        "batchId": "REL-2",
+        "kind": "write.bizsheet.update",
+        "api": "/api/api/app/bizsheet/update",
+        "method": "POST",
+        "title": "REL-2 状态 11：mobileSheetHidden false→true"
+      },
+      {
+        "id": "WF0-CREATE",
+        "experimentId": "WF-0-01",
+        "batchId": "WF-0",
+        "kind": "write.workflow.create",
+        "api": "/api/api/workflow/create",
+        "method": "POST",
+        "title": "创建最小流程模板头 LAB_WF0_MIN"
+      },
+      {
+        "id": "WF0-UPDATE",
+        "experimentId": "WF-0-02",
+        "batchId": "WF-0",
+        "kind": "write.workflow.update",
+        "api": "/api/api/workflow/update",
+        "method": "POST",
+        "title": "草稿保存最小 START→1 PARTICIPANT→END 流程"
+      }
+    ],
+    "excludedFromCurrentAuthorization": [
+      {
+        "id": "FORM-5",
+        "reason": "needs_dependency: no non-empty frontEndEvents sample; candidate event object not authorized"
+      },
+      {
+        "id": "RV-3",
+        "reason": "needs_dependency: calculation-rule write API, scheduler structure and independent action flow not confirmed"
+      },
+      {
+        "id": "REL-1-DISC / REL-2-DISC",
+        "reason": "no non-empty conditions/searchFormula/queryDataRange/sheetFiters/defaultSort/headGroup samples; no guessed values authorized"
+      },
+      {
+        "id": "B2-5 non-relation",
+        "reason": "71 remaining data-source property occurrences stay in prior B2-5 scope, not duplicated here"
+      },
+      {
+        "id": "workflow/validate, publish, delete, notify, approvals",
+        "reason": "not in authorization; publish/delete/notification/real approval forbidden"
+      },
+      {
+        "id": "runtime tests with business data",
+        "reason": "requires separate authorization; no business data writes in current scope"
+      }
+    ],
+    "validation": {
+      "operationCount": 52,
+      "status": "designed_not_authorized",
+      "executed": false
+    }
+  },
+  "authorizationStatus": "designed_not_authorized（所有写入等待用户一次批量授权，仅 cplab_exp_01）",
+  "executed": false,
+  "evidenceBoundary": "所有 batch 的 executed 必须为 false；任何 status=designed_not_authorized 不能当已执行。"
+}

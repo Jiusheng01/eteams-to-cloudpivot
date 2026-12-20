@@ -1,0 +1,3779 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-control",
+  "sourcePlatform": "eteams",
+  "targetPlatform": "cloudpivot",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams control -> CloudPivot 8.6.51 control mapping. Source registry has 445 entries incl. EB components; this file covers all 43 enabled-form controls plus designer layout controls with observed usage. Unmatched source controls are unsupported/unknown, not silently dropped.",
+  "evidencePolicy": "Only static/structural mappings marked static_verified. No entry is save_verified/export_verified/import_verified/runtime_verified/passed by this mapping library.",
+  "summary": {
+    "mappedEntries": 76,
+    "byClassification": {
+      "direct": 14,
+      "needs_dependency": 31,
+      "composite": 2,
+      "transformed": 15,
+      "unsupported": 6,
+      "needs_manual_review": 8
+    },
+    "targetRegisteredControls": 50
+  },
+  "items": [
+    {
+      "mappingId": "CM-0001",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Text",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "transformation": "Preserve as CloudPivot Text (1/SHORT_TEXT); carry title/length/required/options per control-property-mapping.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Structure only; runtime behaviour not executed."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 566,
+      "sourceEnabledFormCount": 148,
+      "sourceNewLayoutCount": 411,
+      "sourceOldLayoutCount": 194,
+      "candidateTargetControlTypes": [
+        1
+      ],
+      "candidateTargetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0002",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Select",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=7;controlKey=Dropdown;propertyType=14;mappedDataItemTypeName=Dropdown",
+      "transformation": "Map eteams Select to CloudPivot Dropdown (7/DROPDOWN_BOX).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Option codes/order/default/cascading not runtime tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 311,
+      "sourceEnabledFormCount": 113,
+      "sourceNewLayoutCount": 247,
+      "sourceOldLayoutCount": 75,
+      "candidateTargetControlTypes": [
+        7
+      ],
+      "candidateTargetProperty": "controlType=7;controlKey=Dropdown;propertyType=14;mappedDataItemTypeName=Dropdown",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "207",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0003",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "RadioBox",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=5;controlKey=Radio;propertyType=12;mappedDataItemTypeName=Radio",
+      "transformation": "Map eteams RadioBox to CloudPivot Radio (5/RADIO).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Stored values/order/colours not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 194,
+      "sourceEnabledFormCount": 109,
+      "sourceNewLayoutCount": 134,
+      "sourceOldLayoutCount": 66,
+      "candidateTargetControlTypes": [
+        5
+      ],
+      "candidateTargetProperty": "controlType=5;controlKey=Radio;propertyType=12;mappedDataItemTypeName=Radio",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "207",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0004",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Employee",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Conditional candidate: CloudPivot StaffSelector (50) when single-select, StaffMultiSelector (51) when multi-select; mode must be established first.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Source selection mode/behaviour not uniformly resolved; cannot auto-choose 50 vs 51."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 188,
+      "sourceEnabledFormCount": 119,
+      "sourceNewLayoutCount": 121,
+      "sourceOldLayoutCount": 73,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "215",
+      "sourceBehavior": "org_or_system_reference"
+    },
+    {
+      "mappingId": "CM-0005",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "TextArea",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=2;controlKey=Textarea;propertyType=1;mappedDataItemTypeName=LongText",
+      "transformation": "Preserve as CloudPivot Textarea (2/LONG_TEXT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Structure only; maxLength runtime not tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 165,
+      "sourceEnabledFormCount": 125,
+      "sourceNewLayoutCount": 129,
+      "sourceOldLayoutCount": 51,
+      "candidateTargetControlTypes": [
+        2
+      ],
+      "candidateTargetProperty": "controlType=2;controlKey=Textarea;propertyType=1;mappedDataItemTypeName=LongText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0006",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DateComponent",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=3;controlKey=Date;propertyType=3;mappedDataItemTypeName=Date",
+      "transformation": "Map normalized eteams DateComponent to CloudPivot Date (3/DATE).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Format/precision not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 265,
+      "sourceEnabledFormCount": 123,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 78,
+      "candidateTargetControlTypes": [
+        3
+      ],
+      "candidateTargetProperty": "controlType=3;controlKey=Date;propertyType=3;mappedDataItemTypeName=Date",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0007",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "NumberComponent",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "transformation": "Map normalized eteams NumberComponent to CloudPivot Number (4/NUMERICAL).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Precision/format not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 259,
+      "sourceEnabledFormCount": 56,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 71,
+      "candidateTargetControlTypes": [
+        4
+      ],
+      "candidateTargetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0008",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "FormComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate only: generic CloudPivot relation single 80 or multi 81. Filter params, back-fill mappings and target model must be verified.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified target model binding; not a direct 1:1 conversion; contract-specific filter config is not universal."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 235,
+      "sourceEnabledFormCount": 112,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 51,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0009",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ColumnTwo",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Candidate: CloudPivot 24-grid row with span [12,12] only for simple one-control-per-column rows; complex/multi-field slots not equivalent.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Layout conversion not save/export verified; width and mobile wrapping unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "composite",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 280,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0010",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Number",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "transformation": "Map eteams Number to CloudPivot Number (4/NUMERICAL).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Precision/format/rounding not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 223,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        4
+      ],
+      "candidateTargetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0011",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Date",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=3;controlKey=Date;propertyType=3;mappedDataItemTypeName=Date",
+      "transformation": "Map eteams Date to CloudPivot Date (3/DATE).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Date/time format/precision not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 208,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        3
+      ],
+      "candidateTargetProperty": "controlType=3;controlKey=Date;propertyType=3;mappedDataItemTypeName=Date",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "208",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0012",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "FormData",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate only: generic relation 80/81 when target model is established; do not auto-bind.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Semantics of 关联上报 not confirmed as generic relation."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 184,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0013",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "CustomerComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External CRM object reference has no confirmed native CloudPivot equivalent; only consider generic relation 80/81 after target model exists.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Not a form-target relation; binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 138,
+      "sourceEnabledFormCount": 103,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 30,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0014",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ColumnThree",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Candidate: CloudPivot 24-grid row with span [8,8,8] only for simple one-control-per-column rows; empty slots/multi-field slots need manual layout.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Layout conversion not save/export verified; width/mobile wrapping unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "composite",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 147,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0015",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Paragraph",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=202;controlKey=Description;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map static eteams Paragraph to CloudPivot Description (202).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "HTML/alignment rendering unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 67,
+      "sourceOldLayoutCount": 59,
+      "candidateTargetControlTypes": [
+        202
+      ],
+      "candidateTargetProperty": "controlType=202;controlKey=Description;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "210",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0016",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Customer",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External CRM object reference has no confirmed native CloudPivot equivalent; only consider generic relation 80/81 after target model exists.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Not a form-target relation; binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 112,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0017",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "FileComponent",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=9;controlKey=Attachment;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Map eteams FileComponent to CloudPivot Attachment (9/ATTACHMENT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "File limits/preview/permissions not runtime tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 72,
+      "sourceEnabledFormCount": 49,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 36,
+      "candidateTargetControlTypes": [
+        9
+      ],
+      "candidateTargetProperty": "controlType=9;controlKey=Attachment;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0018",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Money",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "transformation": "Represent as CloudPivot Number (4) with amount display format; currency/thousands/rounding need verification.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Money is not a separate target control."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 48,
+      "sourceEnabledFormCount": 21,
+      "sourceNewLayoutCount": 8,
+      "sourceOldLayoutCount": 44,
+      "candidateTargetControlTypes": [
+        4
+      ],
+      "candidateTargetProperty": "controlType=4;controlKey=Number;propertyType=2;mappedDataItemTypeName=Number",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0019",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "CheckBox",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=6;controlKey=Checkbox;propertyType=13;mappedDataItemTypeName=Checkbox",
+      "transformation": "Map eteams CheckBox to CloudPivot Checkbox (6/CHECKBOX).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Multi-value serialization/min/max not compared."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 41,
+      "sourceEnabledFormCount": 29,
+      "sourceNewLayoutCount": 24,
+      "sourceOldLayoutCount": 21,
+      "candidateTargetControlTypes": [
+        6
+      ],
+      "candidateTargetProperty": "controlType=6;controlKey=Checkbox;propertyType=13;mappedDataItemTypeName=Checkbox",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "207",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0020",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Collapse",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=200;controlKey=Group;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map eteams Collapse to CloudPivot Group (200); group title and scope need layout verification.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Whether target group collapse covers exactly source children is unverified; no non-empty nested layout sample."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 60,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        200
+      ],
+      "candidateTargetProperty": "controlType=200;controlKey=Group;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0021",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Monitor",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot mapping for Monitor layout/decoration control.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 33,
+      "sourceOldLayoutCount": 22,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "199",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0022",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Phone",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=24;controlKey=Phone;propertyType=0;mappedDataItemTypeName=ShortText",
+      "transformation": "Map eteams Phone to CloudPivot Phone (24/SHORT_TEXT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Validation/dial behaviour not tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 25,
+      "sourceEnabledFormCount": 12,
+      "sourceNewLayoutCount": 20,
+      "sourceOldLayoutCount": 5,
+      "candidateTargetControlTypes": [
+        24
+      ],
+      "candidateTargetProperty": "controlType=24;controlKey=Phone;propertyType=0;mappedDataItemTypeName=ShortText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0023",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "File",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=9;controlKey=Attachment;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Map eteams File to CloudPivot Attachment (9/ATTACHMENT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "File limits/preview/permissions not runtime tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 43,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        9
+      ],
+      "candidateTargetProperty": "controlType=9;controlKey=Attachment;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0024",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Department",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Conditional candidate: CloudPivot DepartmentSelector (60) or DepartmentMultiSelector (61) once selection mode is known.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Selection mode unresolved in source sample."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 20,
+      "sourceEnabledFormCount": 18,
+      "sourceNewLayoutCount": 10,
+      "sourceOldLayoutCount": 12,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "215",
+      "sourceBehavior": "org_or_system_reference"
+    },
+    {
+      "mappingId": "CM-0025",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DataSource",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Options come from eteams data source template; target option/datasource binding requires dependency mapping.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No target control mapping established; datasource template not migrated here."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 13,
+      "sourceEnabledFormCount": 7,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 14,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "209",
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0026",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "MultiColumn",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Derive target 24-grid spans from source widths only after layout experiment; not auto-converted.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Source widths/empty columns/nesting unresolved."
+      ],
+      "confidence": "none",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 26,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "6",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0027",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ODocReceiveComponent",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No CloudPivot equivalent identified; unsupported.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 12,
+      "sourceEnabledFormCount": 6,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 12,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0028",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Workflow",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate only: model linkage to a target workflow/form via 80/81 or platform workflow relation; target structure unverified.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Related workflow semantics not equivalent to plain form relation."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 14,
+      "sourceEnabledFormCount": 11,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 10,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0029",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ContactComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External contact reference has no confirmed native equivalent; generic relation candidate only.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 14,
+      "sourceEnabledFormCount": 8,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 6,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0030",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DateInterval",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No single CloudPivot control equivalent; consider two date fields only after requirement review.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Semantics/format unverified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 12,
+      "sourceEnabledFormCount": 10,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 7,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0031",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DetailTable",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=201;controlKey=Sheet;propertyType=8;mappedDataItemTypeName=Sheet",
+      "transformation": "Map embedded storage DetailTable to CloudPivot Sheet (201, propertyType 8); child fields require verification.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Child field/schema conversion unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 17,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        201
+      ],
+      "candidateTargetProperty": "controlType=201;controlKey=Sheet;propertyType=8;mappedDataItemTypeName=Sheet",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "subtable_storage"
+    },
+    {
+      "mappingId": "CM-0032",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Mobile",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=24;controlKey=Phone;propertyType=0;mappedDataItemTypeName=ShortText",
+      "transformation": "Candidate: CloudPivot Phone (24/SHORT_TEXT) plus mobile-number validation.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Validation regex/behaviour unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 7,
+      "sourceEnabledFormCount": 7,
+      "sourceNewLayoutCount": 6,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [
+        24
+      ],
+      "candidateTargetProperty": "controlType=24;controlKey=Phone;propertyType=0;mappedDataItemTypeName=ShortText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0033",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ImageComponent",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=10;controlKey=Image;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Map eteams ImageComponent to CloudPivot Image (10/ATTACHMENT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Image crop/compress not tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 7,
+      "sourceEnabledFormCount": 5,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 5,
+      "candidateTargetControlTypes": [
+        10
+      ],
+      "candidateTargetProperty": "controlType=10;controlKey=Image;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0034",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "SubTable",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=201;controlKey=Sheet;propertyType=8;mappedDataItemTypeName=Sheet",
+      "transformation": "Candidate structural map to CloudPivot Sheet (201, propertyType 8); child columns and storage behaviour require verification.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Child field/schema conversion unverified; only draft save sample exists."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 12,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        201
+      ],
+      "candidateTargetProperty": "controlType=201;controlKey=Sheet;propertyType=8;mappedDataItemTypeName=Sheet",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "210",
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0035",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DivideLine",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=497;controlKey=DivisionLine;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map eteams DivideLine to CloudPivot DivisionLine (497).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Visual style not migrated."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 11,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        497
+      ],
+      "candidateTargetProperty": "controlType=497;controlKey=DivisionLine;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "210",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0036",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "SignatureComponent",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=15;controlKey=Signature;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Candidate: eteams SignatureComponent to CloudPivot Signature (15/ATTACHMENT); signing behaviour needs runtime comparison.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Signing semantics/validation unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 5,
+      "sourceEnabledFormCount": 5,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 5,
+      "candidateTargetControlTypes": [
+        15
+      ],
+      "candidateTargetProperty": "controlType=15;controlKey=Signature;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0037",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Contact",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External contact reference has no confirmed native equivalent; generic relation candidate only.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 9,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0038",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "DateRange",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No single CloudPivot control equivalent; consider two date fields only after requirement review.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Semantics/format unverified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 9,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "208",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0039",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "SimpleText",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=202;controlKey=Description;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map SimpleText to CloudPivot Description (202).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Rendering unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 9,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        202
+      ],
+      "candidateTargetProperty": "controlType=202;controlKey=Description;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "2",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0040",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Flow",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate only: generic relation 80/81 after target business model is identified.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified target workflow-relation control."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 7,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0041",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Task",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External task relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 3,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 4,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0042",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "City",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No confirmed CloudPivot city control equivalent; manual review required.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Could be text or relation; cannot decide automatically."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 3,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 3,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "221",
+      "sourceBehavior": "org_or_system_reference"
+    },
+    {
+      "mappingId": "CM-0043",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Email",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "transformation": "Candidate: CloudPivot Text (1/SHORT_TEXT) with email validation rule.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "No dedicated Email target; validation mapping unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 3,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 3,
+      "candidateTargetControlTypes": [
+        1
+      ],
+      "candidateTargetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0044",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "SerialNumber",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: CloudPivot SequenceNo (100) but numbering/reset/format semantics differ and are unverified.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified numbering rule mapping."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 4,
+      "sourceEnabledFormCount": 4,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 2,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0045",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Document",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External document relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0046",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "AttendComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External attendance relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 3,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0047",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "IDCard",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "transformation": "Candidate: CloudPivot Text (1/SHORT_TEXT) with ID-card validation rule.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Validation rule equivalence unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [
+        1
+      ],
+      "candidateTargetProperty": "controlType=1;controlKey=Text;propertyType=0;mappedDataItemTypeName=ShortText",
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0048",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "QrAndBarCode",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No CloudPivot equivalent identified in 50 registered controls; do not fabricate.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified target capability."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "912383476361125895",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0049",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Sign",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=15;controlKey=Signature;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Candidate: eteams Sign to CloudPivot Signature (15/ATTACHMENT); signing behaviour needs runtime comparison.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Signing semantics/validation unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 4,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        15
+      ],
+      "candidateTargetProperty": "controlType=15;controlKey=Signature;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "199",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0050",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Time",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=28;controlKey=Time;propertyType=28;mappedDataItemTypeName=Time",
+      "transformation": "Map eteams Time to CloudPivot Time (28/TIME); format parity unverified.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Time format semantics unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 4,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        28
+      ],
+      "candidateTargetProperty": "controlType=28;controlKey=Time;propertyType=28;mappedDataItemTypeName=Time",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "208",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0051",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "TimeComponent",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No automatic target mapping; unsupported/unmapped source control. See unsupported-mapping.json.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified CloudPivot equivalent in captured research."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 4,
+      "sourceEnabledFormCount": 2,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0052",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ComboSelect",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Candidate unclear (possibly DropdownMulti 19 or cascading dropdown); manual review required.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Source only one field; no verified equivalent."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 2,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0053",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Container",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=499;controlKey=FormContainer;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map eteams Container to CloudPivot FormContainer (499).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Only empty container sample verified; non-empty nested children/layout not verified."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 3,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        499
+      ],
+      "candidateTargetProperty": "controlType=499;controlKey=FormContainer;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "6",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0054",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Image",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=10;controlKey=Image;propertyType=6;mappedDataItemTypeName=Attachment",
+      "transformation": "Map eteams Image upload to CloudPivot Image (10/ATTACHMENT).",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Image crop/compress not tested."
+      ],
+      "confidence": "high",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 3,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [
+        10
+      ],
+      "candidateTargetProperty": "controlType=10;controlKey=Image;propertyType=6;mappedDataItemTypeName=Attachment",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "206",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0055",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ProgressBar",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No CloudPivot progress-bar control in registered 50; do not fabricate.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified target capability."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "199",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0056",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "SerialNum",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: CloudPivot SequenceNo (100) but numbering/reset/format semantics differ and are unverified.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified numbering rule mapping; not a plain text field."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 3,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "199",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0057",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Activity",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External activity relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0058",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ActivityComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External activity relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0059",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Attend",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External attendance relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0060",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Chance",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External opportunity relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0061",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ChanceComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External opportunity relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0062",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Clue",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External lead relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0063",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "ClueComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External lead relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0064",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Competitor",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External competitor relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0065",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "CompetitorComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External competitor relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0066",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "EmployeeOrganization",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Do not auto-map to CloudPivot StaffDeptMixed (62); semantic review required.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified equivalence for mixed staff/organization multi-select."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "215",
+      "sourceBehavior": "org_or_system_reference"
+    },
+    {
+      "mappingId": "CM-0067",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "EmployeeScope",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Manual review only; no confirmed target equivalent (not generic staff multi-select).",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Scope/range restrictions cannot be equated to staff selection without evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "215",
+      "sourceBehavior": "org_or_system_reference"
+    },
+    {
+      "mappingId": "CM-0068",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Frame",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Frame is layout-only or embed; target could be FormContainer 499 or Iframe 498 depending on content; manual review.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Ambiguous source usage."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0069",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Quote",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External quote relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0070",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "QuoteComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External quote relation candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0071",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "RelateBrowser",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External related-browser candidate only; generic relation 80/81 requires target model.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "209",
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0072",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "RelateTag",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External tag reference candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 1,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": "209",
+      "sourceBehavior": "relation_reference_or_datasource"
+    },
+    {
+      "mappingId": "CM-0073",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "Report",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No automatic target mapping; unsupported/unmapped source control. See unsupported-mapping.json.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "No verified CloudPivot equivalent in captured research."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 2,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "209",
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0074",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "TabControl",
+      "targetType": "cloudpivotControl",
+      "targetProperty": "controlType=500;controlKey=Tabs;propertyType=0;mappedDataItemTypeName=null",
+      "transformation": "Map eteams TabControl to CloudPivot Tabs (500); tab titles/order require mapping.",
+      "prerequisites": [
+        "Confirm source control mode (single/multi) and property values before emission",
+        "Create target via documented CloudPivot 8.6.51 control creation path"
+      ],
+      "dependencies": [
+        "CloudPivot control schema/defaults 8.6.51"
+      ],
+      "limitations": [
+        "Only empty tab panels observed; non-empty tab child layout unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_control_mapping_target_controls_exist_in_cloudpivot_registry"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 1,
+      "candidateTargetControlTypes": [
+        500
+      ],
+      "candidateTargetProperty": "controlType=500;controlKey=Tabs;propertyType=0;mappedDataItemTypeName=null",
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "213",
+      "sourceBehavior": "layout_container_or_decorative"
+    },
+    {
+      "mappingId": "CM-0075",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "WorkreportComponent",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "External work-report reference candidate only; no same-name target control confirmed.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceEnabledFieldCount": 2,
+      "sourceEnabledFormCount": 1,
+      "sourceNewLayoutCount": 0,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": true,
+      "usedInDesignerOnlyNotInForms": false,
+      "sourceCategory": null,
+      "sourceBehavior": "data_input"
+    },
+    {
+      "mappingId": "CM-0076",
+      "sourceType": "eteamsControl",
+      "sourceProperty": "CustomPage",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Candidate target is Iframe (498) but embedded URL/code is not copied automatically; manual approval required.",
+      "prerequisites": [
+        "Manual semantic mapping or explicit unsupported decision"
+      ],
+      "dependencies": [
+        "target control capability: unknown/not_verified"
+      ],
+      "limitations": [
+        "Do not copy unapproved URL or script; component mapping only candidate."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-registry.json",
+        "migration-framework/legacy/v2.2.5/eteams-to-cloudpivot/schemas/control-mapping.json",
+        "cloudpivot-export/batch1-result/inputs/control_schemas.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json"
+      ],
+      "testCases": [
+        "test_unsupported_and_unmapped_are_not_claimed_verified"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_manual_review",
+      "sourceEnabledFieldCount": 0,
+      "sourceEnabledFormCount": 0,
+      "sourceNewLayoutCount": 1,
+      "sourceOldLayoutCount": 0,
+      "candidateTargetControlTypes": [],
+      "candidateTargetProperty": null,
+      "usedInEnabledForms": false,
+      "usedInDesignerOnlyNotInForms": true,
+      "sourceCategory": "912383476361125895",
+      "sourceBehavior": "layout_container_or_decorative"
+    }
+  ],
+  "targetControls": [
+    {
+      "controlType": 1,
+      "controlKey": "Text",
+      "controlName": "单行文本",
+      "propertyType": 0,
+      "mappedDataItemTypeName": "ShortText",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 2,
+      "controlKey": "Textarea",
+      "controlName": "长文本",
+      "propertyType": 1,
+      "mappedDataItemTypeName": "LongText",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 3,
+      "controlKey": "Date",
+      "controlName": "日期",
+      "propertyType": 3,
+      "mappedDataItemTypeName": "Date",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 4,
+      "controlKey": "Number",
+      "controlName": "数值",
+      "propertyType": 2,
+      "mappedDataItemTypeName": "Number",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 5,
+      "controlKey": "Radio",
+      "controlName": "单选框",
+      "propertyType": 12,
+      "mappedDataItemTypeName": "Radio",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 6,
+      "controlKey": "Checkbox",
+      "controlName": "复选框",
+      "propertyType": 13,
+      "mappedDataItemTypeName": "Checkbox",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 7,
+      "controlKey": "Dropdown",
+      "controlName": "下拉单选框",
+      "propertyType": 14,
+      "mappedDataItemTypeName": "Dropdown",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 8,
+      "controlKey": "Logic",
+      "controlName": "逻辑",
+      "propertyType": 4,
+      "mappedDataItemTypeName": "Logic",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 9,
+      "controlKey": "Attachment",
+      "controlName": "附件",
+      "propertyType": 6,
+      "mappedDataItemTypeName": "Attachment",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 10,
+      "controlKey": "Image",
+      "controlName": "图片",
+      "propertyType": 6,
+      "mappedDataItemTypeName": "Attachment",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 11,
+      "controlKey": "Location",
+      "controlName": "地址",
+      "propertyType": 10,
+      "mappedDataItemTypeName": "Address",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 14,
+      "controlKey": "Address",
+      "controlName": "地址",
+      "propertyType": 10,
+      "mappedDataItemTypeName": "Address",
+      "group": "(catalog omitted; registered)",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 15,
+      "controlKey": "Signature",
+      "controlName": "手写签名",
+      "propertyType": 6,
+      "mappedDataItemTypeName": "Attachment",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 17,
+      "controlKey": "Url",
+      "controlName": "超链接",
+      "propertyType": 17,
+      "mappedDataItemTypeName": "Url",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 19,
+      "controlKey": "DropdownMulti",
+      "controlName": "下拉多选框",
+      "propertyType": 15,
+      "mappedDataItemTypeName": "DropdownMulti",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 24,
+      "controlKey": "Phone",
+      "controlName": "电话",
+      "propertyType": 0,
+      "mappedDataItemTypeName": "ShortText",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 28,
+      "controlKey": "Time",
+      "controlName": "时间",
+      "propertyType": 28,
+      "mappedDataItemTypeName": "Time",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 50,
+      "controlKey": "StaffSelector",
+      "controlName": "人员单选",
+      "propertyType": 50,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 51,
+      "controlKey": "StaffMultiSelector",
+      "controlName": "人员多选",
+      "propertyType": 51,
+      "mappedDataItemTypeName": "StaffMulti",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 60,
+      "controlKey": "DepartmentSelector",
+      "controlName": "部门单选",
+      "propertyType": 60,
+      "mappedDataItemTypeName": "DeptSingle",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 61,
+      "controlKey": "DepartmentMultiSelector",
+      "controlName": "部门多选",
+      "propertyType": 61,
+      "mappedDataItemTypeName": "DeptMulti",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 62,
+      "controlKey": "StaffDeptMixed",
+      "controlName": "混合选人",
+      "propertyType": 5,
+      "mappedDataItemTypeName": "StaffDeptMix",
+      "group": "基础控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 80,
+      "controlKey": "RelevanceForm",
+      "controlName": "关联单选",
+      "propertyType": 9,
+      "mappedDataItemTypeName": "RelevanceForm",
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 81,
+      "controlKey": "RelevanceFormEx",
+      "controlName": "关联多选",
+      "propertyType": 11,
+      "mappedDataItemTypeName": "RelevanceFormEx",
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 82,
+      "controlKey": "RelevanceData",
+      "controlName": "关联引用",
+      "propertyType": 16,
+      "mappedDataItemTypeName": "RelevanceData",
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 89,
+      "controlKey": "Formula",
+      "controlName": "计算公式",
+      "propertyType": 100,
+      "mappedDataItemTypeName": "Formula",
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 90,
+      "controlKey": "ReverseRelevance",
+      "controlName": "关联查询",
+      "propertyType": 0,
+      "mappedDataItemTypeName": "RelevanceForm",
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 100,
+      "controlKey": "SequenceNo",
+      "controlName": "单据号",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 101,
+      "controlKey": "CreateBy",
+      "controlName": "创建人",
+      "propertyType": 50,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 102,
+      "controlKey": "CreateByParentId",
+      "controlName": "创建人部门",
+      "propertyType": 60,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 103,
+      "controlKey": "ModifyBy",
+      "controlName": "修改人",
+      "propertyType": 50,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 104,
+      "controlKey": "CreatedTime",
+      "controlName": "创建时间",
+      "propertyType": 3,
+      "mappedDataItemTypeName": "Date",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 105,
+      "controlKey": "ModifiedTime",
+      "controlName": "修改时间",
+      "propertyType": 3,
+      "mappedDataItemTypeName": "Date",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 106,
+      "controlKey": "OwnerId",
+      "controlName": "拥有者",
+      "propertyType": 50,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 109,
+      "controlKey": "OwnerParentId",
+      "controlName": "拥有者部门",
+      "propertyType": 60,
+      "mappedDataItemTypeName": "StaffSingle",
+      "group": "系统控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 200,
+      "controlKey": "Group",
+      "controlName": "分组标题",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 201,
+      "controlKey": "Sheet",
+      "controlName": "子表",
+      "propertyType": 8,
+      "mappedDataItemTypeName": "Sheet",
+      "group": "布局控件",
+      "requiresBizProperty": true,
+      "isPlugin": false,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 202,
+      "controlKey": "Description",
+      "controlName": "描述说明",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 203,
+      "controlKey": "Title",
+      "controlName": "表单标题",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "(catalog omitted; registered)",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 249,
+      "controlKey": "Button",
+      "controlName": "按钮",
+      "propertyType": 249,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 250,
+      "controlKey": "Ocr",
+      "controlName": "文字识别",
+      "propertyType": 250,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": true,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 251,
+      "controlKey": "ElectronicSign",
+      "controlName": "电子签章",
+      "propertyType": 251,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": true,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 252,
+      "controlKey": "AI",
+      "controlName": "AI控件",
+      "propertyType": 1,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": true,
+      "isPlugin": true,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 253,
+      "controlKey": "AIFill",
+      "controlName": "AI智能填充",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": true,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 254,
+      "controlKey": "ApprovalInfo",
+      "controlName": "审批信息",
+      "propertyType": 254,
+      "mappedDataItemTypeName": null,
+      "group": "高级控件",
+      "requiresBizProperty": false,
+      "isPlugin": true,
+      "validationStatus": "needs_dependency"
+    },
+    {
+      "controlType": 300,
+      "controlKey": "SheetStatistic",
+      "controlName": "子表汇总",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "(catalog omitted; registered)",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "save_verified"
+    },
+    {
+      "controlType": 497,
+      "controlKey": "DivisionLine",
+      "controlName": "分割线",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 498,
+      "controlKey": "Iframe",
+      "controlName": "网页嵌入",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 499,
+      "controlKey": "FormContainer",
+      "controlName": "容器",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    },
+    {
+      "controlType": 500,
+      "controlKey": "Tabs",
+      "controlName": "标签页",
+      "propertyType": 0,
+      "mappedDataItemTypeName": null,
+      "group": "布局控件",
+      "requiresBizProperty": false,
+      "isPlugin": false,
+      "validationStatus": "sample_verified"
+    }
+  ]
+}

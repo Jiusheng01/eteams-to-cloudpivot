@@ -1,0 +1,91 @@
+{
+ "note": "公式函数注册表样本（完整 200 个见 registries/formula-function-registry.json）",
+ "items": [
+  {
+   "name": "ABS",
+   "chineseName": "绝对值",
+   "group": "数学函数",
+   "description": "绝对值",
+   "example": "ABS(-9)",
+   "result": "9",
+   "formatString": "ABS({字段})",
+   "paramDescs": [
+    "*字段*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ACOS",
+   "chineseName": "返回指定数值的反余弦值",
+   "group": "数学函数",
+   "description": "ACOS(number):返回指定数值的反余弦值。反余弦值为一个角度，返回角度以弧度形式表示",
+   "example": "ACOS(0.1)",
+   "result": "1.4706289056333368",
+   "formatString": "ACOS({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AGGREGATION",
+   "chineseName": "聚合运算",
+   "group": "数学函数",
+   "description": "将一组数据进行统计计算，支持最大值（MAX）、最小值（MIN）、平均值（AVG）。",
+   "example": "AGGREGATION(1 , 2,3,'AVG')",
+   "result": "2",
+   "formatString": "AGGREGATION({数字}...,{聚合运算类型})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*聚合运算类型*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "avg",
+      "max",
+      "min"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

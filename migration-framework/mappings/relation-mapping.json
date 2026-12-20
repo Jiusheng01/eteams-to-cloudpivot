@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-relation",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams relation types and contract-ledger instances -> CloudPivot relation candidates. Source relation behavior decides target; not every SubTableControl is editable Sheet 201.",
+  "evidencePolicy": "Source relation types from eteams relation-type-registry (cross_sample_verified). Target controls 80/81/82/90/201 exist in CloudPivot registry (sample_verified) but pair equivalence is candidate/unverified except embedded storage structural 201.",
+  "summary": {
+    "entries": 10,
+    "byClassification": {
+      "needs_dependency": 8,
+      "transformed": 1,
+      "unsupported": 1
+    },
+    "targetRegisteredRelationControls": [
+      80,
+      81,
+      82,
+      90,
+      201
+    ]
+  },
+  "items": [
+    {
+      "mappingId": "REL-001",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "external_related_detail",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": "candidate controlType=80 (single) / 81 (multi) RelevanceForm/RelevanceFormEx",
+      "transformation": "Candidate generic relation single 80 or multi 81 after target model exists; translate filterParams/filterQueryParams/field mapping only with relation experiment.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "target model/schema code for referenced eteams form",
+        "verified relation filter/back-fill mapping"
+      ],
+      "dependencies": [
+        "target model/schema code for referenced eteams form",
+        "verified relation filter/back-fill mapping"
+      ],
+      "limitations": [
+        "Not a direct 1:1 guarantee; filter/field mapping/target binding unverified; contract-specific filter samples not universal."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency"
+    },
+    {
+      "mappingId": "REL-002",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "relation_subtable_display",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": "candidate controlType=90 ReverseRelevance (关联查询) or relation query/list; NOT 201 Sheet",
+      "transformation": "Do not map to editable Sheet 201. Cross-form submitted-record display: candidate related query 90 / reverse relevance after target dependencies exist.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "source target form converted and related records exist",
+        "target relation-query config experiment"
+      ],
+      "dependencies": [
+        "source target form converted and related records exist",
+        "target relation-query config experiment"
+      ],
+      "limitations": [
+        "Display columns, filter conditions, ordering, row click events not proven equivalent; only candidate."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency"
+    },
+    {
+      "mappingId": "REL-003",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "embedded_subtable",
+      "targetType": "cloudpivotControl:201",
+      "targetProperty": "controlType=201;controlKey=Sheet;propertyType=8",
+      "transformation": "Map embedded storage subtable (DataTable/DetailTable) to CloudPivot Sheet 201; child field definitions become sub-properties.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "child field definitions",
+        "verified Sheet save/export sample"
+      ],
+      "dependencies": [
+        "child field definitions",
+        "verified Sheet save/export sample"
+      ],
+      "limitations": [
+        "Child columns schema/storage serialization not verified; only draft save sample; do not confuse with SubTableControl display."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed"
+    },
+    {
+      "mappingId": "REL-004",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "other_relation",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No confirmed CloudPivot native equivalent for external CRM/协同 object references; generic relation 80/81 only a candidate after target business model is built. Do not auto-bind.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "target business object/model for each external relation type"
+      ],
+      "dependencies": [
+        "target business object/model for each external relation type"
+      ],
+      "limitations": [
+        "13 source control types all target external objects, not forms; no target object model."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported"
+    },
+    {
+      "mappingId": "REL-005",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "related_workflow",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Candidate linkage to target workflow/form via generic relation 80/81 or platform workflow relation; exact target control unverified.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "target workflow definitions migrated",
+        "verified workflow reference behaviour"
+      ],
+      "dependencies": [
+        "target workflow definitions migrated",
+        "verified workflow reference behaviour"
+      ],
+      "limitations": [
+        "Workflow references workflow definition/instance, not plain data record; no verified target control."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency"
+    },
+    {
+      "mappingId": "REL-006",
+      "sourceType": "eteamsRelationType",
+      "sourceProperty": "datasource_template",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Options sourced from eteams datasource templates require mapping to target option/datasource mechanism; no verified equivalent established.",
+      "prerequisites": [
+        "Classify source relation by behavior (reference data/filter/dynamic display/storage) before conversion",
+        "target datasource/option source API and template mapping"
+      ],
+      "dependencies": [
+        "target datasource/option source API and template mapping"
+      ],
+      "limitations": [
+        "Template structure/multi-level cascading/query APIs not mapped."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/relation-field-mapping.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json"
+      ],
+      "testCases": [
+        "test_relation_mapping_does_not_treat_subtable_display_as_201"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency"
+    },
+    {
+      "mappingId": "REL-INST-01",
+      "sourceType": "eteamsRelationInstance(contract-ledger-specific)",
+      "sourceProperty": "合同台账/收款记录/4742678700550452891",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Instance of SubTableControl external related detail; candidate related query 90 or relation 80/81; NOT editable Sheet 201.",
+      "prerequisites": [
+        "Build target relation from sourceFormName to target model",
+        "Verify filter condition and displayed columns"
+      ],
+      "dependencies": [
+        "source form target model: not yet migrated in this library",
+        "relation query/experiment evidence"
+      ],
+      "limitations": [
+        "Contract-ledger-specific instance; do not generalize as universal subtable mapping.",
+        "Filter fields: 1; displayColumns: 6; target equivalence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json"
+      ],
+      "testCases": [
+        "test_contract_specific_relation_is_not_universal"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "controlType=90 or 80/81 (candidate only)",
+      "sourceFormId": "1622678715168511432",
+      "sourceFormName": "收款登记单",
+      "fieldId": "4742678700550452891",
+      "title": "收款记录",
+      "sourceFormTarget": "收款登记单"
+    },
+    {
+      "mappingId": "REL-INST-02",
+      "sourceType": "eteamsRelationInstance(contract-ledger-specific)",
+      "sourceProperty": "合同台账/批量收款记录/7966191131029672420",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Instance of SubTableControl external related detail; candidate related query 90 or relation 80/81; NOT editable Sheet 201.",
+      "prerequisites": [
+        "Build target relation from sourceFormName to target model",
+        "Verify filter condition and displayed columns"
+      ],
+      "dependencies": [
+        "source form target model: not yet migrated in this library",
+        "relation query/experiment evidence"
+      ],
+      "limitations": [
+        "Contract-ledger-specific instance; do not generalize as universal subtable mapping.",
+        "Filter fields: 1; displayColumns: 6; target equivalence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json"
+      ],
+      "testCases": [
+        "test_contract_specific_relation_is_not_universal"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "controlType=90 or 80/81 (candidate only)",
+      "sourceFormId": "5215406004536154952",
+      "sourceFormName": "批量收款登记",
+      "fieldId": "7966191131029672420",
+      "title": "批量收款记录",
+      "sourceFormTarget": "批量收款登记"
+    },
+    {
+      "mappingId": "REL-INST-03",
+      "sourceType": "eteamsRelationInstance(contract-ledger-specific)",
+      "sourceProperty": "合同台账/开票记录/7962687125331993300",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Instance of SubTableControl external related detail; candidate related query 90 or relation 80/81; NOT editable Sheet 201.",
+      "prerequisites": [
+        "Build target relation from sourceFormName to target model",
+        "Verify filter condition and displayed columns"
+      ],
+      "dependencies": [
+        "source form target model: not yet migrated in this library",
+        "relation query/experiment evidence"
+      ],
+      "limitations": [
+        "Contract-ledger-specific instance; do not generalize as universal subtable mapping.",
+        "Filter fields: 1; displayColumns: 6; target equivalence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json"
+      ],
+      "testCases": [
+        "test_contract_specific_relation_is_not_universal"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "controlType=90 or 80/81 (candidate only)",
+      "sourceFormId": "7412562138404652952",
+      "sourceFormName": "发票申请",
+      "fieldId": "7962687125331993300",
+      "title": "开票记录",
+      "sourceFormTarget": "发票申请"
+    },
+    {
+      "mappingId": "REL-INST-04",
+      "sourceType": "eteamsRelationInstance(contract-ledger-specific)",
+      "sourceProperty": "合同台账/退款记录/874121541078818816",
+      "targetType": "cloudpivotControlCandidate",
+      "targetProperty": null,
+      "transformation": "Instance of SubTableControl external related detail; candidate related query 90 or relation 80/81; NOT editable Sheet 201.",
+      "prerequisites": [
+        "Build target relation from sourceFormName to target model",
+        "Verify filter condition and displayed columns"
+      ],
+      "dependencies": [
+        "source form target model: not yet migrated in this library",
+        "relation query/experiment evidence"
+      ],
+      "limitations": [
+        "Contract-ledger-specific instance; do not generalize as universal subtable mapping.",
+        "Filter fields: 1; displayColumns: 6; target equivalence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "cloudpivot-export/lab-automation/agents/02-relations/eteams-relation-mapping.json",
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "cloudpivot-export/lab-automation/agents/02-relations/subtable-config-library.json"
+      ],
+      "testCases": [
+        "test_contract_specific_relation_is_not_universal"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "controlType=90 or 80/81 (candidate only)",
+      "sourceFormId": "798762169432637464",
+      "sourceFormName": "退款与业务支出申请表",
+      "fieldId": "874121541078818816",
+      "title": "退款记录",
+      "sourceFormTarget": "退款与业务支出申请表"
+    }
+  ]
+}

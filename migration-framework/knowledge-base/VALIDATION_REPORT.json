@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-19T00:09:39+08:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "jsonFiles": 19,
+    "requiredFiles": 20,
+    "features": 115,
+    "evidencePathRefs": 695,
+    "byStatus": {
+      "sample_verified": 71,
+      "save_verified": 12,
+      "needs_dependency": 13,
+      "static_verified": 8,
+      "not_verified": 9,
+      "export_verified": 2
+    },
+    "byClass": {
+      "control": 50,
+      "capability": 65
+    },
+    "missingPathsAllJson": 0,
+    "recount": {
+      "schemas": 51,
+      "propInstances": 1163,
+      "distinctNames": 188,
+      "registry": 50,
+      "matrix": 1163
+    },
+    "indexSections": 17,
+    "eteamsCapabilityFeatures": 26,
+    "eteamsPlatformFeatureChecks": 20
+  }
+}

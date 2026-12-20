@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetPlatform": {
+    "name": "cloudpivot",
+    "versionEvidence": "8.6.51",
+    "origin": "https://cloudpivot.example.invalid"
+  },
+  "sourcePlatform": {
+    "name": "eteams",
+    "writeAllowed": false
+  },
+  "safety": {
+    "defaultDryRun": true,
+    "liveExecutionRequiresLabOnly": true,
+    "labApps": [
+      {
+        "appCode": "cplab_exp_01",
+        "appNameSpace": "lab0",
+        "displayName": "云枢全功能实验室"
+      }
+    ],
+    "allowGlobalConfig": false,
+    "allowExternalEffects": false,
+    "allowProductionWrites": false
+  },
+  "paths": {
+    "sourceIr": "artifacts/source-ir",
+    "reports": "reports",
+    "runs": "artifacts/runs",
+    "mappings": "mappings",
+    "knowledgeBase": "knowledge-base"
+  },
+  "cdp": {
+    "endpoint": "http://127.0.0.1:9222",
+    "helper": "tools/cdp_fetch.mjs"
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-business-rule",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams form logic/business rules -> CloudPivot 8.6.51 businessRule/rule candidate. Target only has 7 default system rules (no custom actions/field mappings); source has conditions/filter rules/events. No custom business rule equivalence verified.",
+  "evidencePolicy": "Target business-rules-full.json sample_verified as observation only. Custom rule/action structures unverified; condition/displayFormula experiments needed.",
+  "summary": {
+    "entries": 10,
+    "byClassification": {
+      "needs_dependency": 3,
+      "unknown": 4,
+      "transformed": 2,
+      "direct": 1
+    },
+    "targetDefaultRuleCodes": [
+      "Available",
+      "Cancel",
+      "Create",
+      "Delete",
+      "GetList",
+      "Load",
+      "Update"
+    ],
+    "targetCustomActionCount": 0
+  },
+  "items": [
+    {
+      "mappingId": "BR-001",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "field_condition_rule (old designer conditions.condition)",
+      "targetType": "cloudpivotBusinessRule/displayFormula candidate",
+      "targetProperty": "unknown",
+      "transformation": "Old eteams field conditions (ruleValue/operate and/or/fields in|notin) have no verified CloudPivot equivalent. Candidate business rule or field displayFormula only after experiment.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "business rule experiment",
+        "displayFormula experiment"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "No target non-empty custom business rule/displayFormula sample; 73 old-designer fields have conditions.",
+        "Do not treat source condition JSON as target formula text."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-002",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "field linkage new designer (displayFormula/condition)",
+      "targetType": "cloudpivotFieldDisplayRule candidate",
+      "targetProperty": null,
+      "transformation": "117 new layouts had no non-empty condition/displayFormula; whether another API stores rules is not verified.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "discover target/source rule storage APIs"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Source feature presence itself not verified for new designer."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-003",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "relation_filter_condition filterParams/filterQueryParams",
+      "targetType": "cloudpivotRelationQueryCondition candidate",
+      "targetProperty": "target relation query conditions (candidate)",
+      "transformation": "Relation filter terms eq/neq/like/notnull/null/in/notin should be converted with relation mapping only; not a business rule object.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "relation query experiment",
+        "term mapping table"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Term semantics and target relation query condition syntax unverified.",
+        "Not contract-specific only: 195 field occurrences across designers (new 160, old 35)."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "target relation query conditions (candidate)"
+    },
+    {
+      "mappingId": "BR-004",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "component eventGroup (e.g. CLICKDATA -> NewPage)",
+      "targetType": "cloudpivotBusinessRuleAction/event candidate",
+      "targetProperty": "unknown",
+      "transformation": "Component-level eteams events (11 configs on 4 forms) have no verified CloudPivot event/business-rule action mapping.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "target business rule/action experiment"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "No target non-empty custom action/event sample; target business rules only default 7 system rules."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-005",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "component comButton / form buttons",
+      "targetType": "cloudpivotBusinessRuleAction/button candidate",
+      "targetProperty": null,
+      "transformation": "Source comButton keys all empty arrays, normalized buttons 0, old jsCode 0; no real custom button sample to map.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "obtain non-empty source button sample"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Absence of evidence, not proof platform lacks capability."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-006",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "form-level events / business rules object",
+      "targetType": "cloudpivotBusinessRule",
+      "targetProperty": null,
+      "transformation": "No eteams form-level events/business rule object found in layouts/normalized output; source structure unknown.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "source API discovery"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Not verified to exist in captured sample."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-007",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "validation rules (required/length/regular/unique/range)",
+      "targetType": "cloudpivotDataRule/businessRule candidate",
+      "targetProperty": "see data-rule-mapping.json",
+      "transformation": "Form validation rules are covered in data-rule-mapping.json; do not duplicate as business rule automatically.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "data rule experiment"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Target data rules only CHECK_RULE/checkType=4/maxLength200 sample; other rule types unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "see data-rule-mapping.json"
+    },
+    {
+      "mappingId": "BR-008",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "eteams automation rules/timed tasks/triggers",
+      "targetType": "cloudpivotBusinessRuleScheduler/automation candidate",
+      "targetProperty": null,
+      "transformation": "e-teams platform feature F-AUTOMATION not found/not_verified; no source config to migrate.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "source and target automation discovery"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Source feature existence not verified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-009",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "eteams workflow conditional route (link.conditions)",
+      "targetType": "cloudpivotEdge.ruleConditionGroup/formula candidate",
+      "targetProperty": "unknown",
+      "transformation": "34 conditional links exist in source; target address_pool has 0 conditional branches and ruleConditionGroup empty. Cannot map conditionCn/sqlwhere to target formula/ruleConditionGroup.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment",
+        "workflow condition experiment"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "No non-empty target condition branch sample; condition syntax unknown.",
+        "Do not treat eteams conditionCn as target formula."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "BR-010",
+      "sourceType": "eteamsBusinessLogic",
+      "sourceProperty": "CloudPivot default business rules (7 system rules)",
+      "targetType": "cloudpivotBusinessRuleDefault",
+      "targetProperty": "businessRule[code=Available|Cancel|Create|Delete|GetList|Load|Update]",
+      "transformation": "Target address_pool has 7 default system rules: Available, Cancel, Create, Delete, GetList, Load, Update. They are target platform defaults, not migrated eteams rules.",
+      "prerequisites": [
+        "Verify target rule type and config structure via read-only sample or authorized experiment"
+      ],
+      "dependencies": [
+        "CloudPivot business rule sample: only 7 default system rules"
+      ],
+      "limitations": [
+        "Default rules only; customActionCount 0, conditionalRouteCount mostly system default, fieldMappingCount 0.",
+        "Not a mapping for user-authored eteams business rules."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/form-event-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-behavior-matrix.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/form-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/condition-mapping.json"
+      ],
+      "testCases": [
+        "test_business_rule_mapping_does_not_invent_custom_rules"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "businessRule[code=Available|Cancel|Create|Delete|GetList|Load|Update]"
+    }
+  ]
+}

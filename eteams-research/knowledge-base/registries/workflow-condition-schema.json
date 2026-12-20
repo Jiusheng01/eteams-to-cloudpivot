@@ -1,0 +1,523 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:44:53",
+ "summary": {
+  "conditionalLinks": 34,
+  "conditionItems": 34,
+  "workflowsWithConditions": 10,
+  "operatorsInExpressions": {
+   "等于": 20,
+   "属于": 10,
+   "包含": 4,
+   "小于": 1,
+   "小于等于": 1
+  },
+  "note": "条件通过连线出口条件配置：link.conditions[] 给出 conditionId/conditionCn（人类可读表达式）/sqlwhere；config.conditionList 返回条件列表（columns/data 表格结构，含 conditionId/conditionName/条件明细）；config.conditionSet 返回条件集元数据与浏览器信息，具体条件明细在 conditionList.data 与 link.conditions。"
+ },
+ "schema": {
+  "condition": {
+   "conditionId": "string",
+   "conditionName": "string",
+   "conditionCn": "string 中文条件表达式（如 “(印鉴需求 等于 '均不需要')” ）",
+   "sqlwhere": "string（可空）",
+   "source": "number 2",
+   "linkId": "string",
+   "workflowId": "string"
+  },
+  "conditionSetKeys": {
+   "sourceId": 34,
+   "addRight": 34,
+   "hasQuote": 34,
+   "templateTokenId": 34,
+   "source": 34,
+   "exitConditionMapBrowserInfo": 34,
+   "relation": 34,
+   "haveData": 34,
+   "mapBaseId": 34,
+   "conditionKey": 34,
+   "viewRight": 34,
+   "deleteRight": 34,
+   "editRight": 34,
+   "conditionMapBrowserBean": 34
+  },
+  "conditionListTable": "pageUid=condition, tableType=CHECKBOX, columns[]（mapId/conditionId/conditionName 等）, data[], operates[]"
+ },
+ "api": [
+  "POST /api/bs/workflow/pathdef/rule/condition/getConditionList",
+  "POST /api/bs/workflow/pathdef/rule/condition/getConditionSet",
+  "POST /api/bs/workflow/pathdef/link/getLinkSetForm",
+  "POST /api/bs/workflow/pathdef/link/getLinkMoreSetForm"
+ ],
+ "samples": [
+  {
+   "workflowName": "个体核名表",
+   "linkName": "通过",
+   "conditionCn": "(核名是否通过 等于 '是')"
+  },
+  {
+   "workflowName": "个体核名表",
+   "linkName": "未通过",
+   "conditionCn": "(核名是否通过 等于 '否')"
+  },
+  {
+   "workflowName": "个体核名表",
+   "linkName": "出口",
+   "conditionCn": "(设立申请 属于 (任一值) '已完成')"
+  },
+  {
+   "workflowName": "地址池修正表",
+   "linkName": "异常出口",
+   "conditionCn": "(新状态(任一行) 等于 '待处理')"
+  },
+  {
+   "workflowName": "地址池修正表",
+   "linkName": "异常报送出口",
+   "conditionCn": "(新状态(所有行) 等于 '待处理')"
+  },
+  {
+   "workflowName": "老地址新增与划转",
+   "linkName": "新增出口",
+   "conditionCn": "(申请类型 属于 (任一值) '老地址加入地址池')"
+  },
+  {
+   "workflowName": "合同审批单",
+   "linkName": "地址池新加编号",
+   "conditionCn": "(地址使用 等于 '我司原地址,我司新地址')"
+  },
+  {
+   "workflowName": "合同审批单",
+   "linkName": "场勘出口",
+   "conditionCn": "(合同类型 包含 (任一值) '场地勘验')"
+  },
+  {
+   "workflowName": "合同审批单",
+   "linkName": "出口取执照",
+   "conditionCn": "((合同类型 包含 (任一值) '公司转让') OR (合同类型 包含 (任一值) '场地勘验'))"
+  },
+  {
+   "workflowName": "刻章申请",
+   "linkName": "需邮寄",
+   "conditionCn": "(邮寄选项 等于 '待邮寄')"
+  },
+  {
+   "workflowName": "刻章申请",
+   "linkName": "不邮寄",
+   "conditionCn": "(邮寄选项 等于 '不邮寄')"
+  },
+  {
+   "workflowName": "合同流转",
+   "linkName": "普通快递",
+   "conditionCn": "(邮寄选项 等于 '普通')"
+  }
+ ],
+ "items": [
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312072",
+   "linkName": "通过",
+   "conditionId": "718714462991065088",
+   "conditionCn": "(核名是否通过 等于 '是')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312073",
+   "linkName": "未通过",
+   "conditionId": "718716825290186788",
+   "conditionCn": "(核名是否通过 等于 '否')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "718603768857665539",
+   "workflowName": "个体核名表",
+   "linkId": "718687477844312074",
+   "linkName": "出口",
+   "conditionId": "718715128775491597",
+   "conditionCn": "(设立申请 属于 (任一值) '已完成')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/718603768857665539.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "769530677744697345",
+   "workflowName": "地址池修正表",
+   "linkId": "816989331916382236",
+   "linkName": "异常出口",
+   "conditionId": "817005008602988550",
+   "conditionCn": "(新状态(任一行) 等于 '待处理')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/769530677744697345.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "769530677744697345",
+   "workflowName": "地址池修正表",
+   "linkId": "817003638526394399",
+   "linkName": "异常报送出口",
+   "conditionId": "817003896165711905",
+   "conditionCn": "(新状态(所有行) 等于 '待处理')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/769530677744697345.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "845897756261187596",
+   "workflowName": "老地址新增与划转",
+   "linkId": "845901716229423116",
+   "linkName": "新增出口",
+   "conditionId": "845901866463428609",
+   "conditionCn": "(申请类型 属于 (任一值) '老地址加入地址池')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/845897756261187596.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1622484353990212917",
+   "workflowName": "合同审批单",
+   "linkId": "1452521408651577510",
+   "linkName": "地址池新加编号",
+   "conditionId": "1326503664670171162",
+   "conditionCn": "(地址使用 等于 '我司原地址,我司新地址')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1622484353990212917.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1622484353990212917",
+   "workflowName": "合同审批单",
+   "linkId": "912794483160702978",
+   "linkName": "场勘出口",
+   "conditionId": "912794659120144398",
+   "conditionCn": "(合同类型 包含 (任一值) '场地勘验')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1622484353990212917.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1622484353990212917",
+   "workflowName": "合同审批单",
+   "linkId": "806989548729712643",
+   "linkName": "出口取执照",
+   "conditionId": "806989819201757191",
+   "conditionCn": "((合同类型 包含 (任一值) '公司转让') OR (合同类型 包含 (任一值) '场地勘验'))",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1622484353990212917.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "738765736962867200",
+   "workflowName": "刻章申请",
+   "linkId": "757596140468625416",
+   "linkName": "需邮寄",
+   "conditionId": "757596303744491525",
+   "conditionCn": "(邮寄选项 等于 '待邮寄')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/738765736962867200.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "738765736962867200",
+   "workflowName": "刻章申请",
+   "linkId": "757596140468625417",
+   "linkName": "不邮寄",
+   "conditionId": "757625488174456858",
+   "conditionCn": "(邮寄选项 等于 '不邮寄')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/738765736962867200.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "757325411668557832",
+   "linkName": "普通快递",
+   "conditionId": "757325759441076225",
+   "conditionCn": "(邮寄选项 等于 '普通')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "757325411668557835",
+   "linkName": "顺丰",
+   "conditionId": "758053451532959748",
+   "conditionCn": "(非标审批 等于 '同意顺丰')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "758055719091142658",
+   "linkName": "跑腿",
+   "conditionId": "758055847993688065",
+   "conditionCn": "(非标审批 等于 '同意跑腿')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "790655762265071631",
+   "linkName": "其他出口",
+   "conditionId": "790656067163357217",
+   "conditionCn": "(非标审批 属于 (任一值) '已知晓')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "1329097459794403415",
+   "linkName": "后补纸质版",
+   "conditionId": "1329097962255245347",
+   "conditionCn": "(非标审批 等于 '先电子版')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "757325411668557833",
+   "linkName": "加急/先电子版",
+   "conditionId": "757326386626797568",
+   "conditionCn": "(邮寄选项 属于 (任一值) '顺丰,跑腿,先发电子版,其他')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "783929461134311438",
+   "linkName": "线下取/仅电子版出口",
+   "conditionId": "783929628583804936",
+   "conditionCn": "(邮寄选项 属于 (任一值) '线下取,仅电子版不寄')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "787776295978270720",
+   "linkName": "作废出口",
+   "conditionId": "787778439100514307",
+   "conditionCn": "(申请作废 属于 (任一值) '是')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "749911202781421569",
+   "workflowName": "合同流转",
+   "linkId": "817312992279978007",
+   "linkName": "作废出口",
+   "conditionId": "817313365805170689",
+   "conditionCn": "(申请作废 等于 '是')",
+   "sqlwhere": null,
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/749911202781421569.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1257493985564024841",
+   "workflowName": "【华】报告审签表",
+   "linkId": "1341686601513959444",
+   "linkName": "质控复核 至 盖章、锁定",
+   "conditionId": "1341686726236430351",
+   "conditionCn": "(印鉴需求 等于 '均不需要')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1257493985564024841.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1263017721418719288",
+   "workflowName": "【华】出差报销单",
+   "linkId": "1263017721418719302",
+   "linkName": "发起节点 至 1级审批",
+   "conditionId": "1263039011666182184",
+   "conditionCn": "(合计报销金额 小于等于 '申请预算金额')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1263017721418719288.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1343495096464777248",
+   "workflowName": "报告审签表修改测试",
+   "linkId": "1343495096464777877",
+   "linkName": "质控复核 至 盖章、锁定",
+   "conditionId": "1343495109181906949",
+   "conditionCn": "(印鉴需求 等于 '均不需要')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1343495096464777248.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1324185408803045384",
+   "linkName": "出口取执照",
+   "conditionId": "1329006612633804809",
+   "conditionCn": "((合同类型 包含 (任一值) '公司转让') OR (合同类型 包含 (任一值) '场地勘验'))",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057813",
+   "linkName": "普通快递",
+   "conditionId": "1329088057941393437",
+   "conditionCn": "(邮寄选项 等于 '普通')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1328999061942657027",
+   "linkName": "地址池新加编号",
+   "conditionId": "1329005040619192335",
+   "conditionCn": "(地址使用 属于 (任一值) '我司原地址,我司新地址')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057814",
+   "linkName": "线下取",
+   "conditionId": "1329088745256124482",
+   "conditionCn": "(邮寄选项 属于 (任一值) '线下取')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057815",
+   "linkName": "作废出口",
+   "conditionId": "1329089118968610853",
+   "conditionCn": "(申请作废 等于 '是')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329000900415152158",
+   "linkName": "场勘出口",
+   "conditionId": "1329001527392526357",
+   "conditionCn": "(合同类型 包含 (任一值) '场地勘验')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329088410315784255",
+   "linkName": "加急",
+   "conditionId": "1329089922118410256",
+   "conditionCn": "(邮寄选项 属于 (任一值) '电子版,顺丰,跑腿')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057818",
+   "linkName": "11级审批 至 13级审批",
+   "conditionId": "1329098477533880340",
+   "conditionCn": "(非标审批 属于 (任一值) '已知晓')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057819",
+   "linkName": "11级审批 至 12级审批",
+   "conditionId": "1329096424747401673",
+   "conditionCn": "(非标审批 等于 '同意跑腿')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329082027889057821",
+   "linkName": "待回执 至 14级审批",
+   "conditionId": "1331310235385061405",
+   "conditionCn": "(申请作废 等于 '是')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "workflowId": "1324185404399026279",
+   "workflowName": "合同审批单（翻新）",
+   "linkId": "1329090888460886073",
+   "linkName": "管理审批 至 邮寄审批",
+   "conditionId": "1329096544838713406",
+   "conditionCn": "(非标审批 等于 '同意顺丰')",
+   "sqlwhere": "",
+   "source": 2,
+   "evidenceFile": "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflows/1324185404399026279.json",
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

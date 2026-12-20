@@ -1,0 +1,363 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:32:33",
+ "summary": {
+  "relationFieldCounts": {
+   "external_related_detail": {
+    "fieldCount": 235,
+    "formCount": 112,
+    "designers": [
+     "new",
+     "old"
+    ],
+    "withTarget": 225
+   },
+   "other_relation": {
+    "fieldCount": 174,
+    "formCount": 104,
+    "designers": [
+     "new",
+     "old"
+    ],
+    "withTarget": 0
+   },
+   "related_workflow": {
+    "fieldCount": 14,
+    "formCount": 11,
+    "designers": [
+     "new",
+     "old"
+    ],
+    "withTarget": 11
+   }
+  },
+  "relationSubtableDisplay": {
+   "new": 12,
+   "old": 7,
+   "forms": 8
+  },
+  "embeddedSubtable": {
+   "new": 17,
+   "old": 13,
+   "total": 30
+  },
+  "decisionRules": [
+   "控件为 FormComponent 且配置了 sformId/目标 formId 且有 filterParams/fieldIds → external_related_detail（引用+动态查询，非存储）",
+   "组件 type=SubTable 或 componentKey=SubTableControl → relation_subtable_display（动态查询展示，非存储；新版 normalized subtables 已收录，老版仅 raw preview）",
+   "组件 type=DetailTable 或 componentKey=DataTable → embedded_subtable（存储数据）",
+   "CustomerComponent/ContactComponent 等 CRM 对象控件 → other_relation（外部业务对象引用，不指向表单）",
+   "Workflow 控件 → related_workflow（引用流程定义）",
+   "DataSource 控件 / templateId → datasource_template（动态查询选项）"
+  ]
+ },
+ "items": [
+  {
+   "type": "external_related_detail",
+   "name": "关联表单/外部关联明细（FormComponent）",
+   "controlTypes": [
+    "FormComponent"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "reference_data+filter+field_mapping",
+   "storesOwnData": false,
+   "semantics": "选择被引用目标表单的一条记录，字段值保存为被引用记录 ID/展示标题（dataTitle）；可配置 filterParams/filterQueryParams 动态过滤目标数据，可配置 fieldIds/selectColumn/columnFields 映射带回；不复制目标记录数据（展示时动态查询）。合同台账等表单的 SubTableControl 才是“多条记录列表展示”控件，见 relation_subtable_display。",
+   "counts": {
+    "enabledFieldCount": 235,
+    "enabledFormCount": 112,
+    "withResolvedTarget": 225,
+    "distinctTargetForms": 16
+   },
+   "verificationLevel": "cross_sample_verified",
+   "sample": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210191",
+    "fieldName": "地址池",
+    "controlType": "FormComponent",
+    "designer": "new",
+    "relation": {
+     "kind": "external_related_detail",
+     "targetFormId": "3155597513032468371",
+     "targetFormName": "地址池",
+     "filterParams": "{\"filterFormDatas\":[{\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId\":\"1475597525638619624\",\"com_key\":\"Text\"}]}",
+     "filterQueryParams": "{\"formId\":\"1004390093957210176\",\"filterFormDatas\":[{\"freezeComponentKey\":\"Text@1475597525638619624\",\"term\":\"eq\",\"sourceType\":\"variable\",\"sourceFile\":\"1004390093957210189\",\"fieldId\":\"1475597525638619624\",\"com_key\":\"Text\"}]}",
+     "conditionOperate": "and",
+     "isAllFormData": false,
+     "fieldIds": [],
+     "selectColumn": [],
+     "columnFields": [],
+     "relateField": null,
+     "dataTitle": "name",
+     "isAddForRelation": true
+    }
+   }
+  },
+  {
+   "type": "relation_subtable_display",
+   "name": "关联子表（SubTableControl：引用其它流程表单提交记录列表展示）",
+   "controlTypes": [
+    "SubTableControl(new SubTable)",
+    "SubTableControl(old)"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "dynamic_query_display",
+   "storesOwnData": false,
+   "semantics": "不存储数据；按 dataset/sformId 指向其它 workflow 表单或流程，按 filterParams 条件动态查询并展示多条记录（displayColumns=fieldIds 字符串数组），可带行点击事件/自定义行按钮。与内嵌存储子表（DataTable/DetailTable）本质不同。新版 12 个（5 表单）已入 normalized subtables；老版 7 个（3 表单）仅在 preview.layoutDetail，normalized 未收录（AUD-02）。",
+   "counts": {
+    "totalControls": 19,
+    "new": 12,
+    "old": 7,
+    "forms": 8
+   },
+   "verificationLevel": "api_verified",
+   "sample": {
+    "designer": "old",
+    "formId": "7962678682880711187",
+    "formName": "合同台账",
+    "module": "biaoge",
+    "title": "收款记录",
+    "controlsKey": "SubTableControl",
+    "componentKey": "SubTableControl",
+    "targetFormId": "1622678715168511432",
+    "targetFormName": "收款登记单",
+    "targetModule": "workflow",
+    "workflowId": "",
+    "displayColumns": [
+     "FRCREATOR_提交人",
+     "FRCREATETIME_提交时间",
+     "FRSTATUS_审批状态",
+     "3505304581243880792_到款时间",
+     "7965408686935918259_到账金额",
+     "3506142340807252358_核收金额"
+    ],
+    "filterParams": {
+     "filterFormDatas": [
+      {
+       "sourceType": "variable",
+       "term": "eq",
+       "sourceFile": "thisData",
+       "com_key": "FormComponent",
+       "fieldId": "1475811899543238822"
+      }
+     ]
+    },
+    "filterQueryParams": {
+     "formId": "1622678715168511432",
+     "filterFormDatas": [
+      {
+       "sourceType": "variable",
+       "term": "eq",
+       "fieldTitle": "关联台账",
+       "sourceFile": "thisData",
+       "com_key": "FormComponent",
+       "fieldId": "1475811899543238822"
+      }
+     ]
+    },
+    "conditionOperate": "and",
+    "filterIsNull": "true",
+    "orderContent": "",
+    "showNumCount": "true",
+    "isShow": "true",
+    "isFilterSub": "false",
+    "rawKeys": [
+     "title",
+     "orderContent",
+     "showNumCount",
+     "filterIsNull",
+     "formName",
+     "componentKey",
+     "objectId",
+     "filterParams",
+     "order",
+     "fieldId",
+     "formId",
+     "filterQueryParams",
+     "smodule",
+     "conditionOperate",
+     "index",
+     "isFilterSub",
+     "isShow",
+     "titleLayout",
+     "formEntity",
+     "describe",
+     "position",
+     "tempId",
+     "sformId",
+     "workflowId",
+     "fieldIds"
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/7962678682880711187/preview.json",
+    "verificationLevel": "api_verified"
+   }
+  },
+  {
+   "type": "embedded_subtable",
+   "name": "内嵌存储子表（DataTable / DetailTable）",
+   "controlTypes": [
+    "DataTable(new DetailTable)",
+    "DataTable(old)"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "store_data",
+   "storesOwnData": true,
+   "semantics": "主表内嵌的多行明细数据，作为表单数据模型的一部分随主记录存储（子表字段为独立字段定义）；新版 type=DetailTable、componentKey=DataTable，老版 componentKey=DataTable。",
+   "counts": {
+    "totalControls": 30,
+    "new": 17,
+    "old": 13
+   },
+   "verificationLevel": "cross_sample_verified",
+   "sample": null
+  },
+  {
+   "type": "other_relation",
+   "name": "第三方业务对象关联（客户/联系人/任务/文档/线索/商机等）",
+   "controlTypes": [
+    "ActivityComponent",
+    "AttendComponent",
+    "ChanceComponent",
+    "ClueComponent",
+    "CompetitorComponent",
+    "ContactComponent",
+    "CustomerComponent",
+    "Document",
+    "QuoteComponent",
+    "RelateBrowser",
+    "RelateTag",
+    "Task",
+    "WorkreportComponent"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "reference_external_object",
+   "storesOwnData": false,
+   "semantics": "关联 CRM/协同等外部业务对象（CustomerComponent/ContactComponent/Task/Document/ClueComponent/ChanceComponent/ActivityComponent/QuoteComponent/CompetitorComponent/WorkreportComponent/RelateBrowser/RelateTag），relation 中 targetFormId 为空，relateField 指向外部对象组件（key/fieldId/title/isMultiple）；不指向表单配置。",
+   "counts": {
+    "enabledFieldCount": 174,
+    "enabledFormCount": 104,
+    "byControlType": {
+     "CustomerComponent": 138,
+     "ContactComponent": 14,
+     "Task": 3,
+     "AttendComponent": 3,
+     "Document": 2,
+     "ClueComponent": 2,
+     "ChanceComponent": 2,
+     "ActivityComponent": 2,
+     "QuoteComponent": 2,
+     "CompetitorComponent": 2,
+     "WorkreportComponent": 2,
+     "RelateBrowser": 1,
+     "RelateTag": 1
+    }
+   },
+   "verificationLevel": "cross_sample_verified",
+   "sample": {
+    "formId": "1004390093957210176",
+    "formName": "YQ01兴业大厦待续约名单核实5.30",
+    "fieldId": "1004390093957210197",
+    "fieldName": "关联中介",
+    "controlType": "CustomerComponent",
+    "designer": "new",
+    "relation": {
+     "kind": "other_relation",
+     "targetFormId": null,
+     "targetFormName": null,
+     "filterParams": "{}",
+     "filterQueryParams": "{}",
+     "conditionOperate": null,
+     "isAllFormData": false,
+     "fieldIds": null,
+     "selectColumn": [],
+     "columnFields": null,
+     "relateField": {
+      "component": {
+       "key": "CustomerComponent"
+      },
+      "isField": true,
+      "isMultiple": false,
+      "title": "关联中介",
+      "key": "7962678682884911200",
+      "fieldId": "1004390093957210194"
+     },
+     "dataTitle": null,
+     "isAddForRelation": true
+    }
+   }
+  },
+  {
+   "type": "related_workflow",
+   "name": "关联审批流程（Workflow 控件）",
+   "controlTypes": [
+    "Workflow"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "reference_workflow",
+   "storesOwnData": false,
+   "semantics": "字段值引用流程定义/流程实例（relation.kind=related_workflow），targetFormId 实际多为被关联流程的绑定表单 ID（如发票申请→合同流转 3505780230795930291）或为空（流程未选择/已删除）。",
+   "counts": {
+    "enabledFieldCount": 14,
+    "enabledFormCount": 11,
+    "withTarget": 11
+   },
+   "verificationLevel": "sample_verified",
+   "sample": {
+    "formId": "1257851786304274433",
+    "formName": "【华】业务台账",
+    "fieldId": "1261558115496787969",
+    "fieldName": "立项流程",
+    "controlType": "Workflow",
+    "designer": "new",
+    "relation": {
+     "kind": "related_workflow",
+     "targetFormId": "1257455489576574992",
+     "targetFormName": "立项申请单",
+     "filterParams": "{}",
+     "filterQueryParams": "{}",
+     "conditionOperate": "and",
+     "isAllFormData": false,
+     "fieldIds": null,
+     "selectColumn": [],
+     "columnFields": [],
+     "relateField": null,
+     "dataTitle": null,
+     "isAddForRelation": false
+    }
+   }
+  },
+  {
+   "type": "datasource_template",
+   "name": "数据源模板/选项数据源（DataSource 控件与 templateId 引用）",
+   "controlTypes": [
+    "DataSource"
+   ],
+   "designerVersions": [
+    "new",
+    "old"
+   ],
+   "behavior": "dynamic_query_options",
+   "storesOwnData": false,
+   "semantics": "下拉/选项数据来自平台数据源模板（dataTemplateId），模板由 /api/form/datasources/queryDataSourcesByTemplateId/{id} 与 queryDataTemplateById 读取，支持多级与关联选项。",
+   "counts": {
+    "dataSourceFields": 13
+   },
+   "verificationLevel": "sample_verified",
+   "sample": null
+  }
+ ]
+}

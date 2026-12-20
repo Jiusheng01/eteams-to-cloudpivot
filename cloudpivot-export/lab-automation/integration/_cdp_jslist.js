@@ -1,0 +1,1 @@
+return performance.getEntriesByType("resource").map(e=>e.name).filter(x=>x.includes(".js")).slice(0,30);

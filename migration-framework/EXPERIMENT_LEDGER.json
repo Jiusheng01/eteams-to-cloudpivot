@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-19T04:57:52.480376+08:00",
+  "runs": [
+    {
+      "runId": "RUN-20261219-0004-V2-REL",
+      "plan": "experiments/NEXT_EXECUTION_PLAN_v2.json",
+      "planSha256": "f405c1c81de7eeaf49138c872906bb4c53eb537961b68445ad1c9f43fae04c4b",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 53,
+      "total": 53,
+      "operations": [
+        {
+          "id": "OP-M01",
+          "kind": "write.model.create",
+          "title": "创建模型 lab_rel_contract（LAB_关联实验_合同台账）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-M01.json"
+        },
+        {
+          "id": "OP-M02",
+          "kind": "write.model.create",
+          "title": "创建模型 lab_rel_pay（LAB_关联实验_普通收款）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-M02.json"
+        },
+        {
+          "id": "OP-M03",
+          "kind": "write.model.create",
+          "title": "创建模型 lab_rel_bpay（LAB_关联实验_批量收款）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-M03.json"
+        },
+        {
+          "id": "OP-M04",
+          "kind": "write.model.create",
+          "title": "创建模型 lab_rel_invoice（LAB_关联实验_开票申请）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-M04.json"
+        },
+        {
+          "id": "OP-M05",
+          "kind": "write.model.create",
+          "title": "创建模型 lab_rel_refund（LAB_关联实验_退款申请）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-M05.json"
+        },
+        {
+          "id": "OP-WF0-MODEL",
+          "kind": "write.model.create",
+          "title": "创建 WF0 独立模型 lab_wf0_model（不再挂在 Batch1 lab_b1_missing 上）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-WF0-MODEL.json"
+        },
+        {
+          "id": "OP-F001",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_c_no（LAB_合同编号）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F001.json"
+        },
+        {
+          "id": "OP-F002",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_c_amount（LAB_合同金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F002.json"
+        },
+        {
+          "id": "OP-F003",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_c_date（LAB_签约日期）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F003.json"
+        },
+        {
+          "id": "OP-F004",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_c_state（LAB_合同状态）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F004.json"
+        },
+        {
+          "id": "OP-F005",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_contract（LAB_关联合同_主表80）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F005.json"
+        },
+        {
+          "id": "OP-F006",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_contracts（LAB_关联合同_多选81）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F006.json"
+        },
+        {
+          "id": "OP-F007",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_ref（LAB_合同编号引用_82）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F007.json"
+        },
+        {
+          "id": "OP-F008",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_amount（LAB_到账金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F008.json"
+        },
+        {
+          "id": "OP-F009",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_received（LAB_核收金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F009.json"
+        },
+        {
+          "id": "OP-F010",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_date（LAB_到款时间）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F010.json"
+        },
+        {
+          "id": "OP-F011",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_p_state（LAB_收款状态）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F011.json"
+        },
+        {
+          "id": "OP-F012",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_contract（LAB_关联合同_主表80）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F012.json"
+        },
+        {
+          "id": "OP-F013",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_no（LAB_批次号）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F013.json"
+        },
+        {
+          "id": "OP-F014",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_amount（LAB_到账金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F014.json"
+        },
+        {
+          "id": "OP-F015",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_received（LAB_核收金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F015.json"
+        },
+        {
+          "id": "OP-F016",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_date（LAB_到款时间）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F016.json"
+        },
+        {
+          "id": "OP-F017",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_bp_state（LAB_批次状态）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F017.json"
+        },
+        {
+          "id": "OP-F018",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_contract（LAB_关联合同_80）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F018.json"
+        },
+        {
+          "id": "OP-F019",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_no（LAB_发票号码）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F019.json"
+        },
+        {
+          "id": "OP-F020",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_amount（LAB_开票金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F020.json"
+        },
+        {
+          "id": "OP-F021",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_date（LAB_开票日期）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F021.json"
+        },
+        {
+          "id": "OP-F022",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_type（LAB_发票类型）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F022.json"
+        },
+        {
+          "id": "OP-F023",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_r_contract（LAB_合同台账_80）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F023.json"
+        },
+        {
+          "id": "OP-F024",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_r_amount（LAB_退款支出金额）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F024.json"
+        },
+        {
+          "id": "OP-F025",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_r_date（LAB_申请日期）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F025.json"
+        },
+        {
+          "id": "OP-F026",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_r_reason（LAB_退款支出原因）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F026.json"
+        },
+        {
+          "id": "OP-F027",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_r_payee（LAB_实际收款人）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F027.json"
+        },
+        {
+          "id": "OP-F028",
+          "kind": "write.property.create",
+          "title": "创建子表数据项 lab_rel_bp_lines（含 6 子列，其中 1 个 80 关联列）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F028.json"
+        },
+        {
+          "id": "OP-F029",
+          "kind": "write.property.create",
+          "title": "创建字段 lab_rel_i_unit（LAB_开票单位）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-F029.json"
+        },
+        {
+          "id": "OP-S01",
+          "kind": "write.bizsheet.update",
+          "title": "首次草稿保存 lab_rel_contract 表单（16 个顶层控件，含 baseline+variants）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S01.json"
+        },
+        {
+          "id": "OP-S02",
+          "kind": "write.bizsheet.update",
+          "title": "首次草稿保存 lab_rel_pay 表单（23 个顶层控件，含 baseline+variants）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S02.json"
+        },
+        {
+          "id": "OP-S03",
+          "kind": "write.bizsheet.update",
+          "title": "首次草稿保存 lab_rel_bpay 表单（7 个顶层控件，含 baseline+variants）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S03.json"
+        },
+        {
+          "id": "OP-S04",
+          "kind": "write.bizsheet.update",
+          "title": "首次草稿保存 lab_rel_invoice 表单（6 个顶层控件，含 baseline）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S04.json"
+        },
+        {
+          "id": "OP-S05",
+          "kind": "write.bizsheet.update",
+          "title": "首次草稿保存 lab_rel_refund 表单（5 个顶层控件，含 baseline+variants）",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S05.json"
+        },
+        {
+          "id": "OP-S06",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 01：statisticMode \"sum\"→\"avg\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S06.json"
+        },
+        {
+          "id": "OP-S07",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 02：statisticMode \"avg\"→\"min\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S07.json"
+        },
+        {
+          "id": "OP-S08",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 03：statisticMode \"min\"→\"max\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S08.json"
+        },
+        {
+          "id": "OP-S09",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 04：statisticMode \"max\"→\"none\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S09.json"
+        },
+        {
+          "id": "OP-S10",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 05：statisticMode \"none\"→\"sum\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S10.json"
+        },
+        {
+          "id": "OP-S11",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 06：statFormat \"integer\"→\"tenths\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S11.json"
+        },
+        {
+          "id": "OP-S12",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 07：showTotal true→false",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S12.json"
+        },
+        {
+          "id": "OP-S13",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 08：rows 2→5",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S13.json"
+        },
+        {
+          "id": "OP-S14",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 09：editable true→false",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S14.json"
+        },
+        {
+          "id": "OP-S15",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 10：mobileDisplayMode \"page\"→\"table\"",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S15.json"
+        },
+        {
+          "id": "OP-S16",
+          "kind": "write.bizsheet.update",
+          "title": "REL-2 状态 11：mobileSheetHidden false→true",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/OP-S16.json"
+        },
+        {
+          "id": "WF0-CREATE",
+          "kind": "write.workflow.create",
+          "title": "创建最小流程模板头 LAB_WF0_MIN",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/WF0-CREATE.json"
+        },
+        {
+          "id": "WF0-UPDATE",
+          "kind": "write.workflow.update",
+          "title": "草稿保存最小 START→1 PARTICIPANT→END 流程",
+          "status": "completed",
+          "recordOk": true,
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/ops/WF0-UPDATE.json"
+        }
+      ],
+      "incidents": [
+        {
+          "id": "I1",
+          "operation": "OP-M01",
+          "type": "local_evidence_write_error",
+          "result": "POST200+readbacks200 confirmed by ledger; live readback confirmed model; no retry; marked complete with recovery evidence",
+          "evidence": "artifacts/runs/RUN-20261219-0004-V2-REL/recovery-after-m01.json"
+        },
+        {
+          "id": "I2",
+          "operation": "WF0-UPDATE",
+          "type": "errcode_300014_model_not_published",
+          "result": "published only lab_wf0_model via supplemental hash-bound op, then resumed WF0-UPDATE successfully",
+          "evidence": "experiments/WF0_PUBLISH_SUPPLEMENT.json"
+        },
+        {
+          "id": "I3",
+          "operation": "export",
+          "type": "binary_fetch_body_bug",
+          "result": "fixed cdp_fetch.mjs binary branch to send appCode; retried export; ZIP 43009 bytes",
+          "evidence": "reports/LIVE_EXPERIMENT_VERIFICATION.json"
+        }
+      ],
+      "supplement": {
+        "runId": "RUN-20261219-WF0-PUBLISH",
+        "operation": "OP-WF0-PUBLISH-MODEL",
+        "status": "completed",
+        "evidence": "experiments/WF0_PUBLISH_SUPPLEMENT.json"
+      }
+    },
+    {
+      "runId": "RUN-20261219-QUERY-COLUMN",
+      "plan": "experiments/QUERY_COLUMN_PLAN.json",
+      "planSha256": "026020b39f288cefa766753cfae9dfd901b646820ad2f8a8f0460f71b98035fa",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 1,
+      "total": 1,
+      "note": "single query column probe",
+      "evidence": "artifacts/runs/RUN-20261219-QUERY-COLUMN"
+    },
+    {
+      "runId": "RUN-20261219-QUERY-DISPLAY",
+      "plan": "experiments/QUERY_DISPLAY_PLAN.json",
+      "planSha256": "a6b8bdfbb17b0dbbb3b2328953e985e5a433b89069cba2ec904008ac6913fa89",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 4,
+      "total": 4,
+      "note": "exact six relation display columns per lab form",
+      "evidence": "artifacts/runs/RUN-20261219-QUERY-DISPLAY"
+    },
+    {
+      "runId": "RUN-20261219-APP-PUBLISH",
+      "plan": "experiments/APP_PUBLISH_PROBE_PLAN.json",
+      "planSha256": "801e4b953c92505d9dd57544ea7fc2a5ba9cc709bf096f83f1089707232d389f",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 1,
+      "total": 1,
+      "note": "app publish probe with partial side effect; see APP_PUBLISH_PROBE.json",
+      "evidence": "artifacts/runs/RUN-20261219-APP-PUBLISH"
+    },
+    {
+      "runId": "RUN-20261219-CLEANUP-PROBE",
+      "plan": "experiments/CLEANUP_PROBE_CONTROLS_PLAN.json",
+      "planSha256": "c2cde5cd71d6d6ad6f011d6d79cdb69f6cde606c2651f0db7f68146fd6fa82f6",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 1,
+      "total": 1,
+      "note": "removed 16 invalid probe controls flagged by publish validation",
+      "evidence": "artifacts/runs/RUN-20261219-CLEANUP-PROBE"
+    },
+    {
+      "runId": "RUN-20261219-PUBLISH-PAY-FIELDS",
+      "plan": "experiments/PUBLISH_PAY_FIELDS_PLAN.json",
+      "planSha256": "7351fdc4b3f579cce5f5c0524e2620bc45677fa7cf1af7e7518a78e9bdf72a29",
+      "appCode": "cplab_exp_01",
+      "status": "completed",
+      "completed": 1,
+      "total": 1,
+      "note": "published 20/20 lab_rel_pay fields to unblock app publish",
+      "evidence": "artifacts/runs/RUN-20261219-PUBLISH-PAY-FIELDS"
+    }
+  ],
+  "note": "Completed means the recorded write+readback path returned success; does not imply runtime/business equivalence."
+}

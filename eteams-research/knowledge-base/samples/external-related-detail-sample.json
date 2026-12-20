@@ -1,0 +1,23 @@
+{
+ "formId": "1343495096316158014",
+ "formName": "报告审签表修改测试",
+ "designer": "new",
+ "fieldId": "1343495096316158094",
+ "fieldName": "合同台账",
+ "controlType": "FormComponent",
+ "relation": {
+  "kind": "external_related_detail",
+  "targetFormId": "1343952501802696705",
+  "targetFormName": "【华】业务台账（测试）",
+  "filterParams": "{}",
+  "filterQueryParams": "{}",
+  "conditionOperate": "or",
+  "isAllFormData": false,
+  "fieldIds": [],
+  "selectColumn": [],
+  "columnFields": [],
+  "relateField": null,
+  "dataTitle": "name",
+  "isAddForRelation": false
+ }
+}

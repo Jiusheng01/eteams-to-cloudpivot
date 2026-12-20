@@ -1,0 +1,86 @@
+{
+ "formId": "7962678682880711187",
+ "formName": "合同台账",
+ "designer": "old",
+ "field": {
+  "fieldId": "7962678682884811192",
+  "name": "合同类型",
+  "controlType": "CheckBox",
+  "typeRaw": "CheckBox",
+  "required": false,
+  "readOnly": false,
+  "hidden": false,
+  "defaultValue": {
+   "isDefault": false,
+   "content": null,
+   "defaultExtend": null
+  },
+  "options": [
+   {
+    "name": "地址挂靠",
+    "valueKey": "7962678682891211224",
+    "order": "0",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "税务筹划",
+    "valueKey": "7962678682892411230",
+    "order": "1",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "资质办理",
+    "valueKey": "7962678682891411225",
+    "order": "2",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "代理记账",
+    "valueKey": "7962678682891611226",
+    "order": "3",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "场地勘验",
+    "valueKey": "7962678682891811227",
+    "order": "4",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "公司转让",
+    "valueKey": "7962678682891911228",
+    "order": "5",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "咨询服务",
+    "valueKey": "4746325017700376828",
+    "order": "6",
+    "defOption": false,
+    "other": false,
+    "children": []
+   },
+   {
+    "name": "房屋租赁",
+    "valueKey": "805916017250615298",
+    "order": "7",
+    "defOption": false,
+    "other": false,
+    "children": []
+   }
+  ],
+  "optionCount": 8
+ }
+}

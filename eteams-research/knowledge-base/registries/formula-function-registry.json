@@ -1,0 +1,5531 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:25:35",
+ "summary": {
+  "functionCount": 200,
+  "groups": [
+   {
+    "group": "字符函数",
+    "dataType": "char",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 44
+   },
+   {
+    "group": "聚合函数",
+    "dataType": "agg",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 20
+   },
+   {
+    "group": "日期函数",
+    "dataType": "date",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 40
+   },
+   {
+    "group": "逻辑函数",
+    "dataType": "logic",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 14
+   },
+   {
+    "group": "数学函数",
+    "dataType": "math",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 32
+   },
+   {
+    "group": "财务函数",
+    "dataType": "finance",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 1
+   },
+   {
+    "group": "自定义拓展函数",
+    "dataType": "extend",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 1
+   },
+   {
+    "group": "查找函数",
+    "dataType": "find",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 7
+   },
+   {
+    "group": "数据库函数",
+    "dataType": "database",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 37
+   },
+   {
+    "group": "特殊函数",
+    "dataType": "special",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 4
+   },
+   {
+    "group": "自定义JS脚本函数",
+    "dataType": "custom",
+    "action": "DataSource",
+    "type": "functions",
+    "count": 0
+   }
+  ],
+  "usedFunctionNames": 9,
+  "usedFunctionsNotInRegistry": [],
+  "source": "POST /api/excel/formula/funcList {} -> data[].children[]",
+  "evidence": "evidence/api-calls/a02-formula/probe1/formula-funclist-empty.json"
+ },
+ "usageRanking": [
+  {
+   "name": "DATEDIFF",
+   "count": 8,
+   "inRegistry": true
+  },
+  {
+   "name": "IF",
+   "count": 7,
+   "inRegistry": true
+  },
+  {
+   "name": "SUM",
+   "count": 5,
+   "inRegistry": true
+  },
+  {
+   "name": "CONCAT",
+   "count": 4,
+   "inRegistry": true
+  },
+  {
+   "name": "DATEFORMAT",
+   "count": 3,
+   "inRegistry": true
+  },
+  {
+   "name": "LEFT",
+   "count": 2,
+   "inRegistry": true
+  },
+  {
+   "name": "YEAR",
+   "count": 1,
+   "inRegistry": true
+  },
+  {
+   "name": "DATEADD",
+   "count": 1,
+   "inRegistry": true
+  },
+  {
+   "name": "DAYS",
+   "count": 1,
+   "inRegistry": true
+  }
+ ],
+ "items": [
+  {
+   "name": "ABS",
+   "chineseName": "绝对值",
+   "group": "数学函数",
+   "description": "绝对值",
+   "example": "ABS(-9)",
+   "result": "9",
+   "formatString": "ABS({字段})",
+   "paramDescs": [
+    "*字段*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ACOS",
+   "chineseName": "返回指定数值的反余弦值",
+   "group": "数学函数",
+   "description": "ACOS(number):返回指定数值的反余弦值。反余弦值为一个角度，返回角度以弧度形式表示",
+   "example": "ACOS(0.1)",
+   "result": "1.4706289056333368",
+   "formatString": "ACOS({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AGGREGATION",
+   "chineseName": "聚合运算",
+   "group": "数学函数",
+   "description": "将一组数据进行统计计算，支持最大值（MAX）、最小值（MIN）、平均值（AVG）。",
+   "example": "AGGREGATION(1 , 2,3,'AVG')",
+   "result": "2",
+   "formatString": "AGGREGATION({数字}...,{聚合运算类型})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*聚合运算类型*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "avg",
+      "max",
+      "min"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AND",
+   "chineseName": "且",
+   "group": "逻辑函数",
+   "description": "所有条件均为真，则返回真，否则返回假。逻辑操作AND的函数模式。",
+   "example": "AND(2 = 2, 2 < 2)",
+   "result": "false",
+   "formatString": "AND(条件1, 条件2, [条件3, …])",
+   "paramDescs": [
+    "*条件1*（必选）",
+    "*条件2*（可选，可输入多个参数）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ASC",
+   "chineseName": "返回半角（单字节）字符",
+   "group": "字符函数",
+   "description": "对于双字节字符集 (DBCS) 语言，将全角（双字节）英文字符更改为半角（单字节）字符。",
+   "example": "ASC('abcＡＢＣ') ",
+   "result": "'abcABC'",
+   "formatString": "ASC({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ASIN",
+   "chineseName": "返回指定数值的反正弦值",
+   "group": "数学函数",
+   "description": "ASIN(number):返回指定数值的反正弦值。反正弦值为一个角度，返回角度以弧度形式表示",
+   "example": "ASIN(0.1)",
+   "result": "0.1001674211615598",
+   "formatString": "ASIN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ATAN",
+   "chineseName": "计算指定数值的反正切值",
+   "group": "数学函数",
+   "description": "ATAN(number):计算指定数值的反正切值。指定数值是返回角度的正切值，返回角度以弧度形式表示。",
+   "example": "ATAN(0.1)",
+   "result": "0.09966865249116204",
+   "formatString": "ATAN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AVG",
+   "chineseName": "平均值",
+   "group": "聚合函数",
+   "description": "返回指定入参中满足条件的数据，其指定数字字段值的平均值。统计条件中不可嵌套使用统计函数。",
+   "example": "AVG(2,2,2)",
+   "result": "2",
+   "formatString": "AVG(变量,{变量...{变量N}})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AVGDATA",
+   "chineseName": "跨表求平均值",
+   "group": "聚合函数",
+   "description": "返回指定表格中满足条件的数据，其指定数字字段值的平均值。统计条件中不可嵌套使用统计函数。",
+   "example": "AVGDATA({表B.金额},{表B.年度}=={当前表格.年度})",
+   "result": "12000",
+   "formatString": "AVGDATA(数字,{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*条件*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AVGIF",
+   "chineseName": "平均数",
+   "group": "聚合函数",
+   "description": "将所有数据求平均值",
+   "example": "AVGIF(1,2,3)",
+   "result": "2",
+   "formatString": "AVGIF({数字}...)",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "AVGIFS",
+   "chineseName": "条件过滤求平均数",
+   "group": "聚合函数",
+   "description": "条件过滤求平均数，<br/>第三个字段填写CHECKDUPS函数可以对明细数据进行去重计算平均数。",
+   "example": "AVGIFS({表A.入账},{表A.月份},{表A.月份}=10)",
+   "result": "2",
+   "formatString": "AVGIFS({数字}.{变量},{条件})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "BAHTTEXT",
+   "chineseName": "数字金额转成泰铢文本表示",
+   "group": "字符函数",
+   "description": "数字金额转成泰铢文本表示",
+   "example": "BAHTTEXT('1000.23')",
+   "result": "หนึ่งพันบาทยี่สิบสามสตางค์",
+   "formatString": "BAHTTEXT({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CALDTROW",
+   "chineseName": "明细逐行计算函数",
+   "group": "数学函数",
+   "description": "明细逐行计算",
+   "example": "假设：明细有金额1、金额2、金额3等三个控件，明细行数为2，第一行值分别为：5、6、10，第二行的值分别为：1、1、9。CALDTROW({金额3}==10,{金额1}+{金额2})",
+   "result": "当金额3等于10的时候运算加法，只有第一行的金额3等于10，明细第一行的金额3赋值为11",
+   "formatString": "CALDTROW({字段},{公式或字段})",
+   "paramDescs": [
+    "*字段*（必选）",
+    "*公式或字段*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CEILING",
+   "chineseName": "将参数number沿绝对值增大的方向",
+   "group": "数学函数",
+   "description": "CEILING(number):将参数number沿绝对值增大的方向，舍入为最接近的整数。",
+   "example": "CEILING(0.5)",
+   "result": "1",
+   "formatString": "CEILING({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CHOOSE",
+   "chineseName": "返回索引范围内指定的值",
+   "group": "查找函数",
+   "description": "根据索引位置获取数据。",
+   "example": "假设：数字输入框1为0，数字输入框2为2，数字输入框3为3，数字输入框4为4。数字输入框1为检索位置的变量，后面3个为检索目标。 示例：CHOOSE({表A.数字输入框1}, {表A.数字输入框2}, {表A.数字输入框3}, {表A.数字输入框4})",
+   "result": "2，从数字输入框2开始进行检索，数字输入框2的检索位置为0，后续数据位置依次累加1可以得出。",
+   "formatString": "CHOOSE(索引位置，索引目标1...索引目标N)",
+   "paramDescs": [
+    "*索引位置*（必选）",
+    "*索引目标1*（必选）",
+    "......"
+   ],
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "Array",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CODE",
+   "chineseName": "计算文本串中第一个字符的数字代码",
+   "group": "字符函数",
+   "description": "计算文本串中第一个字符的数字代码",
+   "example": "CODE('abc')",
+   "result": "97",
+   "formatString": "CODE({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COMPAREDATE",
+   "chineseName": "返回两个日期指定时间的差值",
+   "group": "日期函数",
+   "description": "日期比较，返回两个日期指定时间域的差值。可比较的时间域包括'Y'-比较年;'M'-比较月;'D'-比较日;'H'-比较小时;'I'-比较分钟;'S'-比较秒。",
+   "example": "假设 日期1=2022-04-03、日期2=2022-04-04，COMPAREDATE({日期1},{日期2},'D')",
+   "result": "1",
+   "formatString": "COMPAREDATE(日期1，日期2，[比较类型])",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）",
+    "*比较类型*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COMPAREWORKDATE",
+   "chineseName": "返回所选时间段内包含的工作日天数",
+   "group": "日期函数",
+   "description": "返回所选时间段内包含的工作日天数",
+   "example": "想知道李四在2021-11-07和2021-11-12之间的工作日天数<br/>COMPAREWORKDATE('2021-11-07', '2021-11-12',{U:李四}, 'A','D')",
+   "result": "5",
+   "formatString": "COMPAREWORKDATE(日期1, 日期2, 成员, [类型], [单位])",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）",
+    "*人员*（必选）",
+    "*类型*（可选，考勤制度A、法定S，默认A）",
+    "*单位*（可选，日D、时H、分I，默认D）"
+   ],
+   "paramCount": 5,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "employee",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": false,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": false,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CONCAT",
+   "chineseName": "链接多个文本",
+   "group": "字符函数",
+   "description": "可用于连接多个任意类型的文本、日期、数字变量或常量。最后一个字符可使用'#分隔符#'标记为分隔符",
+   "example": "CONCAT({总价}/10000, '万元')",
+   "result": "100万元",
+   "formatString": "CONCAT(文本1, 文本2, [文本3, …],[#分隔符#])",
+   "paramDescs": [
+    "*文本1*（必选）",
+    "*文本2*（必选）",
+    "*文本3*（可选）",
+    "......"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 4,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CONCATENATE",
+   "chineseName": "函数用于将多个变量合并成一个单独的字符串",
+   "group": "字符函数",
+   "description": "CONCATENATE 函数用于将多个文本字符串合并成一个单独的字符串。",
+   "example": "CONCATENATE('AA','BB')",
+   "result": "'AABB'",
+   "formatString": "CONCATENATE({字符},{字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CONCATOPT",
+   "chineseName": "选项合并",
+   "group": "特殊函数",
+   "description": "选项合并",
+   "example": "公式1: CONCATOPT({表A.明细复选框},TRUE())<br/>公式2: CONCATOPT({表A.明细复选框},FALSE())",
+   "result": "假设，明细共3行，每一行的复选框都选择了选项1和选项2<br/>公式1合并结果为：选项1,选项2,选项1,选项2,选项1,选项2<br/>公式2合并结果为：选项1,选项2",
+   "formatString": "CONCATOPT({明细选项}...[是否去重])",
+   "paramDescs": [
+    "*字段*（必选，允许多个）",
+    "*条件*（可选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "option",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COS",
+   "chineseName": "返回一个角度的余弦值",
+   "group": "数学函数",
+   "description": "COS(number):返回一个角度的余弦值",
+   "example": "COS(60*PI()/180)",
+   "result": "0.4999999999970535",
+   "formatString": "COS({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COUNT",
+   "chineseName": "计数",
+   "group": "聚合函数",
+   "description": "返回指定入参中满足条件的数据条数。<br/>COUNT函数末尾增加参数'#EMP#'可以对人员组织多选控件进行深度统计，统计选中部门或群组中的所有人（支持去重）。",
+   "example": "COUNT(1,2,3,4,5)",
+   "result": "5",
+   "formatString": "COUNT(变量,{变量...{变量N}})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COUNTDATA",
+   "chineseName": "跨表计数",
+   "group": "聚合函数",
+   "description": "返回指定表格中满足条件的数据条数。",
+   "example": "COUNTDATA({表B},{表B.金额}=={当前表格.金额})",
+   "result": "5",
+   "formatString": "COUNTDATA(表,{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*条件*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COUNTIF",
+   "chineseName": "计数",
+   "group": "聚合函数",
+   "description": "统计数据条数",
+   "example": "COUNTIF(1,2,3)",
+   "result": "3",
+   "formatString": "COUNTIF({数字}...)",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "COUNTIFS",
+   "chineseName": "条件过滤求总数",
+   "group": "聚合函数",
+   "description": "条件过滤求总数",
+   "example": "COUNTIFS({表A.入账},{表A.月份},{表A.月份}=10)\nCOUNTIFS({表A.入账},{表A.月份},{表A.月份}=10,TRUE(),TRUE())",
+   "result": "公式1：30\n公式2：:40（假设选择了41条数据，有一条重复数据）",
+   "formatString": "COUNTIFS({数字},{变量},{条件},{是否合计选项条数},{是否去重})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*过滤字段*（可选）",
+    "*过滤条件*（可选）",
+    "*是否合计明细选项条数*（可选）",
+    "*是否过滤重复选项*（可选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRDATE",
+   "chineseName": "当前日期",
+   "group": "日期函数",
+   "description": "获取当前日期是本月第几天",
+   "example": "CURRDATE()",
+   "result": "20",
+   "formatString": "CURRDATE()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRDATETIME",
+   "chineseName": "获取当前日期时间",
+   "group": "日期函数",
+   "description": "获取当前日期时间 日期格式有如下几种： ''''yyyy-MM-dd HH:mm:ss''''（年月日 时分秒） ''''yyyy-MM-dd HH:mm''''（年月日 时分） ''''yyyy-MM-dd HH''''（年月日 时） ''''yyyy-MM-dd''''（年月日） ''''yyyy-MM''''（年月） ''''yyyy''''（完整年份） ''''yy''''（简写年份） ''''MM-dd''''（月份日期） ''''dd''''（当月第几天） ''''HH:mm''''（时分） ''''HH''''（小时） ''''mm''''（分钟） ''''ss''''（秒）",
+   "example": "CURRDATETIME('yyyy-MM-dd HH:mm:ss')",
+   "result": "2023-09-09 12:23:23",
+   "formatString": "CURRDATETIME({字符})",
+   "paramDescs": [
+    "*变量或常量*（可选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRDAY",
+   "chineseName": "返回当前第几日（当月）",
+   "group": "日期函数",
+   "description": "取当前日期的天。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRDAY()",
+   "result": "17",
+   "formatString": "CURRDAY()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRHOUR",
+   "chineseName": "返回当前小时",
+   "group": "日期函数",
+   "description": "取当前日期的小时。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRHOUR()",
+   "result": "11",
+   "formatString": "CURRHOUR()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRMINUTE",
+   "chineseName": "返回当前分",
+   "group": "日期函数",
+   "description": "取当前日期的分钟。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRMINUTE()",
+   "result": "20",
+   "formatString": "CURRMINUTE()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRMONTH",
+   "chineseName": "返回当前月份",
+   "group": "日期函数",
+   "description": "取当前日期的月份。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRMONTH()",
+   "result": "2",
+   "formatString": "CURRMONTH()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRSECOND",
+   "chineseName": "返回当前秒",
+   "group": "日期函数",
+   "description": "取当前日期的秒钟。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRSECOND()",
+   "result": "30",
+   "formatString": "CURRSECOND()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRWEEK",
+   "chineseName": "返回当前日期是本周第几天",
+   "group": "日期函数",
+   "description": "取当前日期是周几。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRWEEK()",
+   "result": "5",
+   "formatString": "CURRWEEK()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "CURRYEAR",
+   "chineseName": "返回当前年份",
+   "group": "日期函数",
+   "description": "取当前日期的年份。",
+   "example": "假设当前时间为：2022年2月17日 11:20:30 ，CURRYEAR()",
+   "result": "2022",
+   "formatString": "CURRYEAR()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DATE",
+   "chineseName": "拼接日期字符串",
+   "group": "日期函数",
+   "description": "拼接日期",
+   "example": "DATE('2022','12','16')",
+   "result": "'2022-12-16'",
+   "formatString": "DATE({年},{月},{日})",
+   "paramDescs": [
+    "*日期字符*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DATEADD",
+   "chineseName": "对日期加减年、月、日",
+   "group": "日期函数",
+   "description": "对日期加减按照单位加减。<br/>单位默认为日，可选单位：年Y、月M、日D、时H、分I、秒S。<br/>日期累加类型默认为空,可选参数:'W'(按工作日进行累加,仅适用于单位为'D'时，用于按工作日（自动跳过周末）进行正数累加或负数累减的日期计算)",
+   "example": "DATEADD('2016-12-21', 3) <br/> DATEADD('2016-12-24 20:00:00', 3, 'H')",
+   "result": "'2016-12-24' <br/> '2016-12-24 23:00:00'",
+   "formatString": "DATEADD(日期,数值 , [单位],[日期累加类型])",
+   "paramDescs": [
+    "*日期*（必选）",
+    "*数值*（必选）",
+    "*单位*（可选）",
+    "*累加类型*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "Y",
+      "M",
+      "D",
+      "H",
+      "I",
+      "S"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 1,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DATEDIFF",
+   "chineseName": "返回两个日期的差值",
+   "group": "日期函数",
+   "description": "根据指定的单位，返回日期2减去日期1的差值。当日期2小于日期1时，差值为负值。单位默认为日，可选单位：年Y、月M、日D、时H、分I、秒S。",
+   "example": "DATEDIFF('2016-12-21', '2016-12-24') <br/> DATEDIFF('2016-12-24 20:00:00', '2016-12-25 20:00:00', 'H')",
+   "result": "3 <br/> 24",
+   "formatString": "DATEDIFF(日期1, 日期2, [单位])",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）",
+    "*单位*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "Y",
+      "M",
+      "D",
+      "H",
+      "I",
+      "S"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 8,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DATEFORMAT",
+   "chineseName": "返回指定格式的日期",
+   "group": "日期函数",
+   "description": "将日期转为指定格式返回。 <br/> yyyy 将年份显示为1900-9999 <br/> yy 将年份显示为00-99 <br/> MM 将月份显示为 01–12 <br/> dd 将日期显示为 01–31",
+   "example": "DATEFORMAT('2016-12-24', 'yyyy-MM-dd')",
+   "result": "2016-12-24",
+   "formatString": "DATEFORMAT(日期, 可选格式)",
+   "paramDescs": [
+    "*日期*（必选）",
+    "*日期格式*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 3,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DATETOTIMESTAMP",
+   "chineseName": "返回日期转换后的时间戳",
+   "group": "日期函数",
+   "description": "将日期转换成时间戳。",
+   "example": "DATETOTIMESTAMP('2022-12-16 14:36:19')",
+   "result": "'1671172579'",
+   "formatString": "DATETOTIMESTAMP(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DAY",
+   "chineseName": "返回日期中的日",
+   "group": "日期函数",
+   "description": "返回指定日期中的日。",
+   "example": "DAY('2016-12-24')",
+   "result": "24",
+   "formatString": "DAY(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DAYS",
+   "chineseName": "计算两个日期之间的间隔天数",
+   "group": "日期函数",
+   "description": "计算两个日期的间隔天数",
+   "example": "DAYS('2022-12-16','2022-12-18')",
+   "result": "2",
+   "formatString": "DAYS({日期},{日期})",
+   "paramDescs": [
+    "*日期字符*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 1,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DAYS360",
+   "chineseName": "360天计算",
+   "group": "日期函数",
+   "description": "DAYS360 函数用于计算两个日期之间的天数，采用360天年的计算方式。",
+   "example": "DAYS360('2022-09-09','2023-10-09')",
+   "result": "390",
+   "formatString": "DAYS360({日期},{日期})",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DEF",
+   "chineseName": "满足过滤条件的明细数据按照【维度】对指标进行聚合运算",
+   "group": "数学函数",
+   "description": "满足过滤条件的明细数据按照【维度1】对指标进行聚合运算",
+   "example": "DEF({销售额},{省份},'SUM',{年份}=2013)",
+   "result": "[{'胡南':2345},{'上海':123456}]",
+   "formatString": "DEF(聚合字段, 分组字段,聚合类型[SUM、AVG、COUNT],过滤条件)",
+   "paramDescs": [
+    "*聚合函数*（必选）",
+    "*字段集合*（必选）",
+    "条件"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "default",
+   "chineseName": null,
+   "group": "自定义拓展函数",
+   "description": "",
+   "example": null,
+   "result": null,
+   "formatString": null,
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "text",
+   "type": "function",
+   "validForm": null,
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "name": "DEGREES",
+   "chineseName": "将弧度转化为度",
+   "group": "数学函数",
+   "description": "DEGREES(angle):将弧度转化为度",
+   "example": "DEGREES(1)",
+   "result": "57.29577951308232",
+   "formatString": "DEGREES({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DISTANCE",
+   "chineseName": "返回两个位置间的直线距离",
+   "group": "特殊函数",
+   "description": "返回两个位置间的直线距离，单位m(米)。",
+   "example": "DISTANCE({表A.地理位置1}, {表A.地理位置2})",
+   "result": "23000",
+   "formatString": "DISTANCE({地理位置1}, {地理位置2})",
+   "paramDescs": [
+    "*地理位置1*（必选）",
+    "*地理位置2*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "option",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "option",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DOLLAR",
+   "chineseName": "数字金额转换成美元文本表示",
+   "group": "字符函数",
+   "description": "数字金额转换成美元文本表示",
+   "example": "DOLLAR('1000.23')",
+   "result": "$1,000.23",
+   "formatString": "DOLLAR({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DOLLARDE",
+   "chineseName": "将数字转换为以小数部分表示的价格",
+   "group": "字符函数",
+   "description": "DOLLARDE函数将以整数部分和分数部分表示的价格（例如 1.02）转换为以小数部分表示的价格",
+   "example": "DOLLARDE(1.02,16)",
+   "result": "1.125",
+   "formatString": "DOLLARDE({数字},{数字})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "DOLLARFR",
+   "chineseName": "转换成分数表示的金额数字",
+   "group": "字符函数",
+   "description": "DOLLARFR函数可以将小数，转换成分数表示的金额数字",
+   "example": "DOLLARFR(1.125,16)",
+   "result": "1.02",
+   "formatString": "DOLLARFR({数字},{数字})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "EARLIER",
+   "chineseName": "满足过滤条件的明细数据按照【维度】对指标进行聚合运算",
+   "group": "数学函数",
+   "description": "排序聚合指定列并赋值给指定行",
+   "example": "EARLIER({月份},'UP',{金额},'SUM')",
+   "result": "[0,123,1234,12345]",
+   "formatString": "EARLIER(排序列,排序类型：[UP、DOWN],聚合目标,聚合类型[SUM、COUNT])",
+   "paramDescs": [
+    "*排序字段*（必选）",
+    "*排序类型*（必选）",
+    "*聚合字段*",
+    "*聚合类型*"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ENCODEURL",
+   "chineseName": "将文本字符串中的特殊字符编码为 URL 编码格式",
+   "group": "字符函数",
+   "description": "ENCODEURL 函数用于将文本字符串中的特殊字符编码为 URL 编码格式。",
+   "example": "ENCODEURL('A B C')",
+   "result": "'A%20B%20C'",
+   "formatString": "ENCODEURL({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ENDWITH",
+   "chineseName": "判断字符串str1是否以str2结束",
+   "group": "字符函数",
+   "description": "判断字符串str1是否以str2结束",
+   "example": "ENDWITH('abc','c')",
+   "result": "true",
+   "formatString": "ENDWITH({字符},{字符})",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*文本*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "EOMONTH",
+   "chineseName": "返回某月最后一天日期",
+   "group": "日期函数",
+   "description": "将某月最后一天日期返回。日期可以为指定日期也可以是日期参数，之前的月数用负数表示，之后的月数用正数表示。所输入月数需为整数。",
+   "example": "EOMONTH('2021-11-07', -2)",
+   "result": "2021-09-30",
+   "formatString": "EOMONTH(日期,指定日期之前或之后的月数)",
+   "paramDescs": [
+    "*日期*（必选）",
+    "*常量*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "EXACT",
+   "chineseName": "判断两个字符是否完全相等（区分大小写）",
+   "group": "字符函数",
+   "description": "比较两个字符是否相等，区分字母的大小写。",
+   "example": "EXACT('ABC','Abc')",
+   "result": "false",
+   "formatString": "EXACT({字符},{字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "EXP",
+   "chineseName": "返回e的n次幂",
+   "group": "数学函数",
+   "description": "EXP(number):返回e的n次幂。常数e为自然对数的底数，等于2.71828182845904",
+   "example": "EXP(1)",
+   "result": "2.718281828459045",
+   "formatString": "EXP({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FACT",
+   "chineseName": "返回数的阶乘",
+   "group": "数学函数",
+   "description": "FACT(number):返回数的阶乘，一个数的阶乘等于1*2*3*...*该数。如果输入的number不是整数，则截尾取整。（不支持直连数据）",
+   "example": "FACT(4.8)",
+   "result": "24",
+   "formatString": "FACT({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FALSE",
+   "chineseName": "返回假",
+   "group": "逻辑函数",
+   "description": "返回假。",
+   "example": "FALSE()",
+   "result": "false",
+   "formatString": "FALSE()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FIELDS",
+   "chineseName": "根据条件和排序获取指定表格中的全部数据（最多50条）或指定条数的数据的指定字段值的集合。",
+   "group": "特殊函数",
+   "description": "根据条件和排序获取指定表格中的全部数据（最多50条）或指定条数的数据的指定字段值的集合。",
+   "example": "FIELDS({表A.负责人}, {表A.销售状态} = {C:已签约}, {表A.创建时间-倒序}, 'desc', 50})",
+   "result": "返回销售状态为已签约的最新发布的50条数据中负责人的集合",
+   "formatString": "FIELDS({字段}, [条件], [排序字段], [排序类型], [返回条数])",
+   "paramDescs": [
+    "*字段*（必选）",
+    "*条件*（可选）",
+    "*排序字段*（可选）",
+    "*排序类型*（可选，asc为升序，desc为降序。默认值asc）",
+    "*返回条数*（可选）"
+   ],
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "Array",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FILTER",
+   "chineseName": "条件过滤",
+   "group": "查找函数",
+   "description": "过滤函数，通过一个或多个条件过滤参数中的数据，返回所有符合条件的一组数据。",
+   "example": "假设：文本控件1='A'，文本控件2='B'，文本控件3='B'，FILTER([{文本控件1},{文本控件2},{文本控件3}],'B')",
+   "result": "[{文本控件2},{文本控件3}]",
+   "formatString": "FILTER([{过滤目标1},{过滤目标2}...{过滤目标N}],{过滤字段}={过滤依据})",
+   "paramDescs": [
+    "*数组*（必选）",
+    "*过滤字段*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FIND",
+   "chineseName": "查找",
+   "group": "查找函数",
+   "description": "用指定参数去另一个参数列表中查找匹配项，指定参数时，填写1则去第一个参数列表中查找，2则是第二个参数列表里匹配查找第一个参数，成功则返回true，失败返回false。",
+   "example": "FIND([1,2,3],[1,2,3,4],1)",
+   "result": "true",
+   "formatString": "FIND([{查找值1},{查找值2}...{查找值N}],[{查找目标1},{查找目标2}...{查找目标N}])",
+   "paramDescs": [
+    "*查找值1*（必选）",
+    "......",
+    "*查找值N*（可选）",
+    "*查找目标1*（必选）",
+    "......",
+    "*查找目标N*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "FLOOR",
+   "chineseName": "将参数 Number 沿绝对值减小的方向向下舍入，使其等于最接近Significance的倍数",
+   "group": "数学函数",
+   "description": "将参数 Number 沿绝对值减小的方向向下舍入，使其等于最接近Significance的倍数",
+   "example": "FLOOR(23.445,1)",
+   "result": "23",
+   "formatString": "FLOOR({数字},{数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*数字*(必选)"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETALLPARTNER",
+   "chineseName": "获取同部门所有同事",
+   "group": "数据库函数",
+   "description": "获取同部门所有同事",
+   "example": "GETALLPARTNER({U:张三})",
+   "result": "张三,李四",
+   "formatString": "GETALLPARTNER({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETALLSUBEMPS",
+   "chineseName": "获取所有下级",
+   "group": "数据库函数",
+   "description": "获取所有下级",
+   "example": "GETALLPARTNER({U:张三})",
+   "result": "张三,李四",
+   "formatString": "GETALLSUBEMPS({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETALLSUPERDEPARTMENT",
+   "chineseName": "返回指定部门所有上级部门",
+   "group": "数据库函数",
+   "description": "获取指定部门所有上级部门。存在多个上级部门时，返回所有上级部门形成的数组。",
+   "example": "GETALLSUPERDEPARTMENT({表单.A部门})",
+   "result": "返回A部门的所有上级部门形成的数组",
+   "formatString": "GETALLSUPERDEPARTMENT({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETALLSUPERSUBCOMPANY",
+   "chineseName": "返回指定分部所有上级分部",
+   "group": "数据库函数",
+   "description": "获取指定分部所有上级分部。存在多个上级分部时，返回所有上级分部形成的数组。",
+   "example": "GETALLSUPERSUBCOMPANY({表单.A分部})",
+   "result": "A分部的所有上级分部形成的数组",
+   "formatString": "GETALLSUPERSUBCOMPANY({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETCRMCODE",
+   "chineseName": "获取指定客户编号",
+   "group": "数据库函数",
+   "description": "获取指定客户编号。",
+   "example": "假设关联客户=客户A，客户A编号为：2838383，GETCRMCODE({关联客户})",
+   "result": "'2838383'",
+   "formatString": "GETCRMCODE({关联客户})",
+   "paramDescs": [
+    "*关联客户*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETDATEVALUE",
+   "chineseName": "返回指定类型的日期",
+   "group": "日期函数",
+   "description": "返回指定类型的日期，可选类型如下： ''''Y''''（年）、''''M''''（月）、''''D''''（日）、''''H''''（时）、''''m''''（分）、''''S''''（秒）、''''W''''（周）",
+   "example": "GETDATEVALUE('2023-09-09 12:23:23','Y')",
+   "result": "2023",
+   "formatString": "GETDATEVALUE({日期},{字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETDEPARTMENTCODE",
+   "chineseName": "返回指定部门编号",
+   "group": "数据库函数",
+   "description": "获取指定部门编号。",
+   "example": "GETDEPARTMENTCODE({表单.A部门})",
+   "result": "'A001'",
+   "formatString": "GETDEPARTMENTCODE({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETDEPARTMENTNAME",
+   "chineseName": "返回指定部门名称",
+   "group": "数据库函数",
+   "description": "获取指定部门名称。",
+   "example": "GETDEPARTMENTNAME({表单.A部门})",
+   "result": "'A部门'",
+   "formatString": "GETDEPARTMENTNAME({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETDEPTIDBYNUMBER",
+   "chineseName": "部门编号获取部门",
+   "group": "数据库函数",
+   "description": "部门编号获取部门",
+   "example": "部门编号获取部门ID：GETDEPTIDBYNUMBER({部门编号},'id')",
+   "result": "'342143214234213'",
+   "formatString": "GETDEPTIDBYNUMBER({部门编号})",
+   "paramDescs": [
+    "*部门编号*(必选)",
+    "*数据类型*(必选，可选参数：'id'(部门ID)、'name'(部门名称))"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETDOCCODE",
+   "chineseName": "获取指定文档编号",
+   "group": "数据库函数",
+   "description": "获取指定文档编号。",
+   "example": "假设关联文档=文档A，文档A编号为：234567，GETDOCCODE({关联文档})",
+   "result": "'234567'",
+   "formatString": "GETDOCCODE({关联文档})",
+   "paramDescs": [
+    "*关联文档*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETEMPIDBYACCOUNTNAME",
+   "chineseName": "登录名获取人员ID",
+   "group": "数据库函数",
+   "description": "登录名获取人员ID",
+   "example": "登录名获取人员ID；GETEMPIDBYACCOUNTNAME({登录名})",
+   "result": "'342143214234213'",
+   "formatString": "GETEMPIDBYACCOUNTNAME({登录名})",
+   "paramDescs": [
+    "*登录名*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETEMPIDBYMOBILE",
+   "chineseName": "人员手机获取人员ID",
+   "group": "数据库函数",
+   "description": "人员手机获取人员ID",
+   "example": "人员手机号码获取人员ID；GETEMPIDBYMOBILE({手机号})",
+   "result": "'342143214234213'",
+   "formatString": "GETEMPIDBYMOBILE({手机号})",
+   "paramDescs": [
+    "*手机号*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETEMPIDBYNUMBER",
+   "chineseName": "人员编号获取人员ID",
+   "group": "数据库函数",
+   "description": "人员编号获取人员ID",
+   "example": "GETEMPIDBYNUMBER({人员编号})",
+   "result": "'342143214234213'",
+   "formatString": "GETEMPIDBYNUMBER({人员编号})",
+   "paramDescs": [
+    "*人员编号*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETEMPSTATUS",
+   "chineseName": "获取指定人员的状态",
+   "group": "数据库函数",
+   "description": "获取指定人员的状态，状态解释如下：normal（在职）、unavailable（离职）",
+   "example": "GETEMPSTATUS({U:张三})",
+   "result": "'normal'",
+   "formatString": "GETEMPSTATUS({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMALLMANAGER",
+   "chineseName": "返回指定人员所有上级",
+   "group": "数据库函数",
+   "description": "获取指定人员所有上级。存在多个上级时，返回所有上级形成的数组。",
+   "example": "GETHRMALLMANAGER({表单.张三})",
+   "result": "返回张三的所有上级形成的数组",
+   "formatString": "GETHRMALLMANAGER({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMDEPARTMENT",
+   "chineseName": "返回指定人员部门",
+   "group": "数据库函数",
+   "description": "获取指定人员部门。返回值为部门ID。",
+   "example": "GETHRMDEPARTMENT({表单.张三})",
+   "result": "'1560052731319352218'",
+   "formatString": "GETHRMDEPARTMENT({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMEMAIL",
+   "chineseName": "获取指定人员邮箱",
+   "group": "数据库函数",
+   "description": "获取指定人员邮箱。",
+   "example": "GETHRMEMAIL({表单.张三})",
+   "result": "'example@example.invalid'",
+   "formatString": "GETHRMEMAIL({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMGRADE",
+   "chineseName": "获取指定人员职级",
+   "group": "数据库函数",
+   "description": "获取指定人员职级",
+   "example": "GETHRMGRADE({U:张三})",
+   "result": "'经理'",
+   "formatString": "GTLSDEP({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMLOGINID",
+   "chineseName": "返回指定人员系统账号",
+   "group": "数据库函数",
+   "description": "获取指定人员系统账号。",
+   "example": "GETHRMLOGINID({表单.张三})",
+   "result": "'example@example.invalid'",
+   "formatString": "GETHRMLOGINID({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMMANAGER",
+   "chineseName": "返回指定人员直接上级",
+   "group": "数据库函数",
+   "description": "获取指定人员直接上级。返回值为对应人员直接上级的ID。",
+   "example": "GETHRMMANAGER({表单.张三})",
+   "result": "'1559563038252396708'",
+   "formatString": "GETHRMMANAGER({人员}})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMMOBILE",
+   "chineseName": "获取人员手机号码",
+   "group": "数据库函数",
+   "description": "获取指定人员的手机号码。",
+   "example": "GETHRMMOBILE({U:张三})",
+   "result": "10000000000",
+   "formatString": "GETHRMMOBILE({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMNAME",
+   "chineseName": "获取人员名称",
+   "group": "数据库函数",
+   "description": "获取指定人员的姓名。",
+   "example": "GETHRMNAME({U:张三})",
+   "result": "'张三'",
+   "formatString": "GETHRMNAME({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMPOSITION",
+   "chineseName": "获取指定人员岗位",
+   "group": "数据库函数",
+   "description": "获取指定人员岗位",
+   "example": "GETHRMPOSITION({U:张三})",
+   "result": "'总经理'",
+   "formatString": "GETHRMPOSITION({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMSECLEVEL",
+   "chineseName": "获取指定人员安全级别",
+   "group": "数据库函数",
+   "description": "获取指定人员安全级别。",
+   "example": "张三安全级别为1；GETHRMSECLEVEL({表单.张三})",
+   "result": "'1'",
+   "formatString": "GETHRMSECLEVEL({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMSUBCOMPANY",
+   "chineseName": "返回指定人员分部",
+   "group": "数据库函数",
+   "description": "取指定人员分部，返回值为分部ID。",
+   "example": "GETHRMSUBCOMPANY({表单.张三})",
+   "result": "'1560052731319352218'",
+   "formatString": "GETHRMSUBCOMPANY({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETHRMWORKCODE",
+   "chineseName": "返回指定人员编号",
+   "group": "数据库函数",
+   "description": "获取指定人员编号。",
+   "example": "GETHRMWORKCODE({表单.张三})",
+   "result": "'A001'",
+   "formatString": "GETHRMWORKCODE({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETJSONVALUE",
+   "chineseName": "JSON字符取值",
+   "group": "字符函数",
+   "description": "获取JSON值。第一个参数为json，可以是数组也可以是对象；第二个参数为json对象的键值，返回键值对应的值，json为数组时返回的多个值以逗号分隔",
+   "example": "假设文本控件={a:123}，GETJSONVALUE('{文本控件}','a')",
+   "result": "123",
+   "formatString": "GETJSONVALUE({变量1},变量2)",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETMONEY",
+   "chineseName": "获取所给定数字的金额大写",
+   "group": "财务函数",
+   "description": "将金额转换成金额大写。",
+   "example": "GETMONEY(1234)",
+   "result": "壹仟贰佰叁拾肆元整",
+   "formatString": "GETMONEY({数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*类型*(可选)，如下：7（RMB）、8（美元）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETREQUESTMARK",
+   "chineseName": "获取指定流程编号",
+   "group": "数据库函数",
+   "description": "获取指定流程编号",
+   "example": "假设关联流程=流程数据A，编号为：2332323，GETREQUESTMARK({关联流程})",
+   "result": "'2332323'",
+   "formatString": "GETREQUESTMARK({关联流程})",
+   "paramDescs": [
+    "*关联流程*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETREQUESTSTATUS",
+   "chineseName": "流程状态",
+   "group": "数据库函数",
+   "description": "获取流程状态。示例：假设关联流程所选中的数据正在审批中；GETREQUESTSTATUS({表单.关联流程})<br/> 结果：'审批中'",
+   "example": "假设关联流程所选中的数据正在审批中；GETREQUESTSTATUS({表单.关联流程})",
+   "result": "'审批中'",
+   "formatString": "GETREQUESTSTATUS({关联流程})",
+   "paramDescs": [
+    "*关联流程*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUBBRANCHSBYPID",
+   "chineseName": "获取所有下级分部",
+   "group": "数据库函数",
+   "description": "获取所有下级分部",
+   "example": "GETSUBBRANCHSBYPID({D:分部A})",
+   "result": "'分部B,分部C'",
+   "formatString": "GETSUBBRANCHSBYPID({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUBCOMPANYCODE",
+   "chineseName": "返回指定分部编号",
+   "group": "数据库函数",
+   "description": "获取指定分部编号。",
+   "example": "GETSUBCOMPANYCODE({表单.A分部})",
+   "result": "'B001'",
+   "formatString": "GETSUBCOMPANYCODE({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUBCOMPANYNAME",
+   "chineseName": "返回指定分部名称",
+   "group": "数据库函数",
+   "description": "获取指定分部名称。",
+   "example": "GETSUBCOMPANYNAME({表单.A分部})",
+   "result": "'A分部'",
+   "formatString": "GETSUBCOMPANYNAME({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUBDEPARTMENTS",
+   "chineseName": "获取所有下级部门",
+   "group": "数据库函数",
+   "description": "获取所有下级部门",
+   "example": "GETSUBDEPARTMENTS({D:部门A})",
+   "result": "'部门B,部门C'",
+   "formatString": "GETSUBDEPARTMENTS({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUPERDEPARTMENT",
+   "chineseName": "返回指定部门直接上级部门",
+   "group": "数据库函数",
+   "description": "获取指定部门直接上级部门。返回值为对应部门直接上级部门的ID。",
+   "example": "GETSUPERDEPARTMENT({表单.A部门})",
+   "result": "'1559563038252396709'",
+   "formatString": "GETSUPERDEPARTMENT({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETSUPERSUBCOMPANY",
+   "chineseName": "返回指定分部直接上级分部",
+   "group": "数据库函数",
+   "description": "获取指定分部直接上级分部。返回值为对应部门直接上级分部的ID。",
+   "example": "GETSUPERSUBCOMPANY({表单.A分部})",
+   "result": "'1559563038252396705'",
+   "formatString": "GETSUPERSUBCOMPANY({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GETUSER",
+   "chineseName": "返回用户的个人资料",
+   "group": "特殊函数",
+   "description": "返回用户的指定资料项：名称N、电话P、手机M、邮箱E、上级S、所有上级A、工号J、 职级G、角色R。",
+   "example": "GETUSER({表A.人员选择}, 'M')",
+   "result": "'10000000000'",
+   "formatString": "GETUSER({人员选择}, 文本)",
+   "paramDescs": [
+    "*人员选择*（必选）",
+    "*文本*（必选，资料项）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "option",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GTLDEP",
+   "chineseName": "获取一级部门",
+   "group": "数据库函数",
+   "description": "获取一级部门",
+   "example": "GTLDEP({D:部门B})",
+   "result": "'部门A'",
+   "formatString": "GTLDEP({部门})",
+   "paramDescs": [
+    "*部门*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "GTLSDEP",
+   "chineseName": "获取一级分部",
+   "group": "数据库函数",
+   "description": "获取一级分部",
+   "example": "GTLSDEP({分部C})",
+   "result": "'分部A'",
+   "formatString": "GTLSDEP({分部})",
+   "paramDescs": [
+    "*分部*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "HOUR",
+   "chineseName": "返回日期中的小时",
+   "group": "日期函数",
+   "description": "返回指定日期中的小时。",
+   "example": "HOUR('2016-12-24 20:30:56')",
+   "result": "20",
+   "formatString": "HOUR(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "IDCARD",
+   "chineseName": "身份证函数",
+   "group": "字符函数",
+   "description": "从身份证号码中获取相关信息，比如：生日（BD）、年龄（AGE）、籍贯（NA）、性别（GENDER）。",
+   "example": "IDCARD( ‘43070319980706334X’ , ‘BD’ )",
+   "result": "'1998-07-06'",
+   "formatString": "IDCARD({身份证号码}, {查找类型})",
+   "paramDescs": [
+    "*身份证号码*（必选）",
+    "*查找类型*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "BD",
+      "NA",
+      "AGE",
+      "GENDER"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "IF",
+   "chineseName": "如果条件为真，则...否则...",
+   "group": "逻辑函数",
+   "description": "如果条件为真，则执行表达式1，为假则执行表达式2。",
+   "example": "IF（{员工表.年龄} > 60, ＇退休＇, ＇在职＇) <Br/> IF（{员工表.年龄} > 60, IF（{员工表.性别} = {员工表.性别.女}, ＇退休＇, ＇在职＇), ＇在职＇)",
+   "result": "＇退休＇ <Br/> ＇在职＇",
+   "formatString": "IF(条件, 表达式1, 表达式2)",
+   "paramDescs": [
+    "*条件*（必选）",
+    "*表达式1*（必选）",
+    "*表达式2*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 7,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "IFERROR",
+   "chineseName": "异常处理",
+   "group": "逻辑函数",
+   "description": "异常处理函数",
+   "example": "IFERROR(10/0,'0')",
+   "result": "0",
+   "formatString": "IFERROR({变量},{变量})",
+   "paramDescs": [
+    "*公式内容*"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "IFS",
+   "chineseName": "多条件",
+   "group": "逻辑函数",
+   "description": "多个条件判断,位于单数位置的参数设置为条件，位于双数位置的参数设置为结果，最后一个参数为默认返回值，当所有条件都不满足的时候返回默认参数。",
+   "example": "IFS(1>1,1,1=1,2,0)",
+   "result": "2",
+   "formatString": "IFS({条件1},{结果1},{条件2},{结果2}...{默认结果})",
+   "paramDescs": [
+    "*条件1*（必选）",
+    "*变量或常量*（必选）",
+    "*条件2*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "IN",
+   "chineseName": "变量是否包含在一组结果中",
+   "group": "逻辑函数",
+   "description": "任意类型的变量或常量等于一组同类型变量或常量结果中的任意一个，则返回真。",
+   "example": "IN(2, [2, 3, 4])",
+   "result": "true",
+   "formatString": "IN(变量, [变量1, 变量2, …])",
+   "paramDescs": [
+    "*变量*（必选）",
+    "*变量数组*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "INDEX",
+   "chineseName": "数据索引",
+   "group": "查找函数",
+   "description": "数据索引函数，根据索引位置返回一组数据中对应位置的数据。注意：索引位置是从0开始的。",
+   "example": "假设：数字控件1=2，金额控件1=3，金额控件3=5，INDEX(1，[{数字控件1},{金额控件1},{金额控件2}]",
+   "result": "3（索引下标为1，返回数组中第二个参数）",
+   "formatString": "INDEX({查找值},[{查找目标1},{查找目标2}...{查找目标N}])",
+   "paramDescs": [
+    "*索引位置*（必选）",
+    "*数组*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "INT",
+   "chineseName": "向下舍入到最接近的整数",
+   "group": "数学函数",
+   "description": "向下舍入到最接近的整数",
+   "example": "INT(234.32)",
+   "result": "234",
+   "formatString": "INT({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISEMPTY",
+   "chineseName": "是否为空",
+   "group": "逻辑函数",
+   "description": "变量为空或未填写，则返回真。",
+   "example": "ISEMPTY({员工表.电话})",
+   "result": "true",
+   "formatString": "ISEMPTY(变量)",
+   "paramDescs": [
+    "*变量或常量*（可选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISFLOAT",
+   "chineseName": "字符内容是否是浮点型",
+   "group": "字符函数",
+   "description": "判断字符内容是否是浮点型",
+   "example": "ISFLOAT('2.123')",
+   "result": "true",
+   "formatString": "ISFLOAT({变量})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISINT",
+   "chineseName": "字符内容是否是整数",
+   "group": "字符函数",
+   "description": "判断字符内容是否是整数",
+   "example": "ISINT( 2.123  )",
+   "result": "false",
+   "formatString": "ISINT({字符})",
+   "paramDescs": [
+    "*字符*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISJSON",
+   "chineseName": "JSON字符格式化",
+   "group": "字符函数",
+   "description": "判断是不是JSON字符串，参数可以是数组，也可以是字符串，参数为数组时数组中必须只包含一个字符串。",
+   "example": "假设文本控件={a:123},ISJSON({文本控件})",
+   "result": "true",
+   "formatString": "ISJSON({变量})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISNUMBER",
+   "chineseName": "字符内容是否是数字",
+   "group": "字符函数",
+   "description": "判断字符内容是否是数字。",
+   "example": "ISNUMBER('2.123')",
+   "result": "true",
+   "formatString": "ISNUMBER({字符})",
+   "paramDescs": [
+    "*字符*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ISSTRING",
+   "chineseName": "是否是字符串",
+   "group": "字符函数",
+   "description": "判断是否是字符。",
+   "example": "ISSTRING('泛微123456')",
+   "result": "true",
+   "formatString": "ISSTRING({任意控件})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LANGUAGE",
+   "chineseName": "当前语言",
+   "group": "数据库函数",
+   "description": "获取当前语言。",
+   "example": "LANGUAGE({U:张三})",
+   "result": "简体中文",
+   "formatString": "LANGUAGE({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LANGUAGEID",
+   "chineseName": "当前语言ID",
+   "group": "数据库函数",
+   "description": "获取当前语言ID。",
+   "example": "LANGUAGEID（{U:张三})",
+   "result": "7",
+   "formatString": "LANGUAGEID({人员})",
+   "paramDescs": [
+    "*人员*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LEFT",
+   "chineseName": "返回文本左侧开始的文字",
+   "group": "字符函数",
+   "description": "从文本左侧开始，返回指定字符数的文字。",
+   "example": "LEFT('大家好', 2)",
+   "result": "'大家'",
+   "formatString": "LEFT(文本, 截取字符数)",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*截取字符数*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 2,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LEN",
+   "chineseName": "返回文本长度",
+   "group": "字符函数",
+   "description": "返回文本的长度，中文、英文都算1个字符。",
+   "example": "LEN('大家好dajiahao')",
+   "result": "11",
+   "formatString": "LEN(文本)",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LIKE",
+   "chineseName": "文本是否包含任意一个关键字",
+   "group": "逻辑函数",
+   "description": "文本类型的变量或常量包含一组文本类型变量或常量结果中的任意一个，则返回真。逻辑操作LIKE的函数模式。",
+   "example": "LIKE('大家好', ['大家', '好'])",
+   "result": "true",
+   "formatString": "LIKE(文本, [文本1, 文本2, …])",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*文本数组*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LN",
+   "chineseName": "返回一个数的自然对数",
+   "group": "数学函数",
+   "description": "LN(number):返回一个数的自然对数。自然对数以常数项e（2.71828182845904）为底。",
+   "example": "LN(0.5)",
+   "result": "-0.6931471805599453",
+   "formatString": "LN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LOWER",
+   "chineseName": "字符转小写",
+   "group": "字符函数",
+   "description": "将字符中的字母转为小写。",
+   "example": "LOWER('ABC')",
+   "result": "abc",
+   "formatString": "LOWER({字符})",
+   "paramDescs": [
+    "*字符*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "String",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LTRIM",
+   "chineseName": "清除左边空格",
+   "group": "字符函数",
+   "description": "清除左边空格",
+   "example": "LTRIM(' abc ')",
+   "result": "'abc '",
+   "formatString": "LTRIM({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "LUNAR",
+   "chineseName": "返回当前日期对应的农历时间",
+   "group": "日期函数",
+   "description": "返回当前日期对应的农历时间",
+   "example": "LUNAR('2023','09','08')",
+   "result": "癸卯年七月廿四",
+   "formatString": "LUNAR({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MATCH",
+   "chineseName": "返回指定数值在指定数组区域中的位置",
+   "group": "查找函数",
+   "description": "将指定数值在指定数组区域中的位置返回。若数组中无指定值，返回null。",
+   "example": "MATCH(15000,  [1000, 15000,  2000])",
+   "result": "1",
+   "formatString": "MATCH（值,[数组])",
+   "paramDescs": [
+    "*值*（必选）",
+    "*数组*（必选）"
+   ],
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MAX",
+   "chineseName": "最大值",
+   "group": "聚合函数",
+   "description": "返回指定入参中满足条件的数据，其指定数字字段值的最大值。统计条件中不可嵌套使用统计函数。",
+   "example": "MAX(1,2,3,4,5)",
+   "result": "5",
+   "formatString": "MAX(变量,{变量...{变量N}})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MAXDATA",
+   "chineseName": "跨表求最大值",
+   "group": "聚合函数",
+   "description": "返回指定表格中满足条件的数据，其指定数字字段值的最大值。统计条件中不可嵌套使用统计函数。",
+   "example": "MAXDATA({表B.金额},{表B.年度}=={当前表格.年度})",
+   "result": "12000",
+   "formatString": "MAXDATA(数字,{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*条件*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MAXDATE",
+   "chineseName": "返回一组日期中的最大值",
+   "group": "日期函数",
+   "description": "取一组日期中的最大值。",
+   "example": "MAXDATE('2016-12-24', '2022-12-24')",
+   "result": "2022-12-24",
+   "formatString": "MAXDATE(日期1,日期2,……)",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MAXIF",
+   "chineseName": "最大值",
+   "group": "聚合函数",
+   "description": "求一组数字中的最大值",
+   "example": "MAXIF(1,2,3)",
+   "result": "3",
+   "formatString": "MAXIF({数字}...)",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MAXIFS",
+   "chineseName": "条件过滤求最大值",
+   "group": "聚合函数",
+   "description": "条件过滤求最大值",
+   "example": "MAXIFS({表A.入账},{表A.月份},{表A.月份}=10)",
+   "result": "300",
+   "formatString": "MAXIFS({数字}.{变量},{条件})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MID",
+   "chineseName": "返回文本指定位置开始的文字",
+   "group": "字符函数",
+   "description": "从文本指定位置之后开始，返回指定字符数的文字。",
+   "example": "MID('大家好', 2, 1)",
+   "result": "'家'",
+   "formatString": "MID(文本, 指定位置, 截取字符数)",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*指定位置*（必选）",
+    "*截取字符数*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MIN",
+   "chineseName": "最小值",
+   "group": "聚合函数",
+   "description": "返回指定入参中满足条件的数据，其指定数字字段值的最小值。统计条件中不可嵌套使用统计函数。",
+   "example": "MIN(1,2,3,4,5)",
+   "result": "1",
+   "formatString": "MIN(变量,{变量...{变量N}})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MINDATA",
+   "chineseName": "跨表求最小值",
+   "group": "聚合函数",
+   "description": "返回指定表格中满足条件的数据，其指定数字字段值的最小值。统计条件中不可嵌套使用统计函数。",
+   "example": "MINDATA({表B.金额},{表B.年度}=={当前表格.年度})",
+   "result": "12000",
+   "formatString": "MINDATA(数字,{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*条件*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MINDATE",
+   "chineseName": "返回一组日期中的最小值",
+   "group": "日期函数",
+   "description": "取一组日期中的最小值。",
+   "example": "MINDATE('2016-12-24', '2022-12-24')",
+   "result": "2016-12-24",
+   "formatString": "MINDATE(日期1,日期2,……)",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MINIF",
+   "chineseName": "最小值",
+   "group": "聚合函数",
+   "description": "求一组数字中的最小值",
+   "example": "MINIF(1,2,3)",
+   "result": "1",
+   "formatString": "MINIF({数字}...)",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MINIFS",
+   "chineseName": "条件过滤求最小值",
+   "group": "聚合函数",
+   "description": "条件过滤求最小值",
+   "example": "MINIFS({表A.入账},{表A.月份},{表A.月份}=10)",
+   "result": "10",
+   "formatString": "MINIFS({数字}.{变量},{条件})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MINUTE",
+   "chineseName": "返回日期中的分钟",
+   "group": "日期函数",
+   "description": "返回指定日期中的分钟。",
+   "example": "MINUTE('2016-12-24 20:30:56')",
+   "result": "30",
+   "formatString": "MINUTE(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MOD",
+   "chineseName": "求余",
+   "group": "数学函数",
+   "description": "将两个参数进行除法运算然后得出余数返回。",
+   "example": "MOD( 7 , 3 )",
+   "result": "1",
+   "formatString": "MOD({数字},{数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*数字*(必选)"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "MONTH",
+   "chineseName": "返回日期中的月",
+   "group": "日期函数",
+   "description": "返回指定日期中的月。",
+   "example": "MONTH('2016-12-24')",
+   "result": "12",
+   "formatString": "MONTH(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NETWORKDAYSPI",
+   "chineseName": "返回所选时间段内包含的工作日天数",
+   "group": "日期函数",
+   "description": "查询类型为＇A＇时，即按考勤制度查询，将截止当前日期之前（支持选到当前日期，最大支持跨度为365天）的所选时间段内包含的工作日天数返回。<br/>注意:此函数只能选择过去的时间（可选到当前日期）才可使用，跨度不能超过365天。查询类型为＇S＇时，即按法定查询，没有限制。当日期2小于日期1时，差值为负值。单位默认为日。<br/>单位为＇ASS＇时，按考勤规则计算工作日天数，支持计算未来日期。",
+   "example": "想知道李四在2021-11-07和2021-11-12之间的工作日天数<br/>NETWORKDAYSPI（＇2021-11-07＇, ＇2021-11-12＇,{U:李四}, ＇A＇,＇D＇)<br/>NETWORKDAYSPI（＇2021-11-07＇, ＇2021-11-12＇,{U:李四}, ＇A＇,＇ASS＇)",
+   "result": "5<br/>5",
+   "formatString": "NETWORKDAYSPI(日期1, 日期2, 成员, [类型], [单位])",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）",
+    "*人员*（必选）",
+    "*类型*（可选，考勤制度A、法定S，默认A）",
+    "*单位*（可选，日D、时H、分I、考勤ASS，默认D）"
+   ],
+   "paramCount": 5,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "employee",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": false,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": false,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NOT",
+   "chineseName": "反转真假结果",
+   "group": "逻辑函数",
+   "description": "对逻辑结果取反。",
+   "example": "NOT(2 > 3)",
+   "result": "true",
+   "formatString": "NOT(逻辑结果)",
+   "paramDescs": [
+    "*逻辑结果*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NOTEMPTY",
+   "chineseName": "是否不为空",
+   "group": "逻辑函数",
+   "description": "变量不为空，则返回真，否则返回假。",
+   "example": "NOTEMPTY({员工表.电话})",
+   "result": "true",
+   "formatString": "NOTEMPTY(变量)",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NOW",
+   "chineseName": "当前日期时间",
+   "group": "日期函数",
+   "description": "返回当天日期+时间。",
+   "example": "NOW()",
+   "result": "'2016-12-24 12:05:38'",
+   "formatString": "NOW()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NUMBERSTRING",
+   "chineseName": "数字转汉字",
+   "group": "字符函数",
+   "description": "NUMBERSTRING 函数用于将数字转化为汉字表示的文本，支持不同的表示类型。表示类型可选参数如下： 1（汉字小写） 2（汉字大写） 3（汉字读写）",
+   "example": "NUMBERSTRING(123456,3)",
+   "result": "'一二三四五六'",
+   "formatString": "NUMBERSTRING({数字},{数字})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "NVL",
+   "chineseName": "在所有参数中返回第一个不是null的值",
+   "group": "字符函数",
+   "description": "在所有参数中返回第一个不是null的值",
+   "example": "NVL('abc','','')",
+   "result": "abc",
+   "formatString": "NVL({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "OR",
+   "chineseName": "或",
+   "group": "逻辑函数",
+   "description": "任意一个条件为真，则返回真，否则返回假。逻辑操作OR的函数模式。",
+   "example": "OR(2 = 2, 2 > 3)",
+   "result": "true",
+   "formatString": "OR(条件1, 条件2, [条件3, …])",
+   "paramDescs": [
+    "*条件1*（必选）",
+    "*条件2*（可选，可输入多个参数）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "PAD",
+   "chineseName": "将文本填充至指定长度",
+   "group": "字符函数",
+   "description": "将原文本填充到指定长度，如果文本长度大于设置的长度，则不做任何操作。填充位置可用参数：'LEFT'、'RIGHT'。",
+   "example": "PAD('你好', 4, '你', 'LEFT')",
+   "result": "'你你你好'",
+   "formatString": "PAD(原文本, 长度, 填充用的文本, [填充位置])",
+   "paramDescs": [
+    "*原文本*（必选）",
+    "*长度*（必选）",
+    "*填充用的文本*（必选）",
+    "*填充位置*（可选）"
+   ],
+   "paramCount": 4,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "constType": [
+      "RIGHT",
+      "LEFT"
+     ],
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "PI",
+   "chineseName": "是一个数学常量函数",
+   "group": "数学函数",
+   "description": "PI():是一个数学常量函数",
+   "example": "PI()",
+   "result": "3.1415926",
+   "formatString": "PI({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "POWER",
+   "chineseName": "N次方",
+   "group": "数学函数",
+   "description": "计算数值的N次方",
+   "example": "POWER(2, 2) <br/> POWER(4, 1/2) <br/> POWER(0.33, 2, 3)",
+   "result": "4 <br/> 2 <br/> 0.109",
+   "formatString": "POWER({数字}, {数字}, {数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*数字*（必选，N次方的N）",
+    "*数字*（可选，保留小数位，最大16位）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "PROMOTION",
+   "chineseName": "返回参数2在参数1上提升的比例",
+   "group": "数学函数",
+   "description": "PROMOTION(数字1,数字2):返回数字2在数字1上提升的比例。",
+   "example": "PROMOTION(12,14)",
+   "result": "0.16666666666666666",
+   "formatString": "PROMOTION({数字},{数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*数字*(必选)"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "PROPER",
+   "chineseName": "将首字母大写其余小写",
+   "group": "字符函数",
+   "description": "将首字母大写其余小写",
+   "example": "PROPER('abc')",
+   "result": "Abc",
+   "formatString": "PROPER({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "QUARTER",
+   "chineseName": "返回日期中的季度",
+   "group": "日期函数",
+   "description": "返回日期中的季度",
+   "example": "QUARTER('2023-02-08')",
+   "result": "1",
+   "formatString": "QUARTER({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RADIANS",
+   "chineseName": "将角度转换成弧度",
+   "group": "数学函数",
+   "description": "RADIANS(angle):将角度转换成弧度。",
+   "example": "RADIANS(30)",
+   "result": "0.5235987755982988",
+   "formatString": "RADIANS({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RAND",
+   "chineseName": "随机返回一个值",
+   "group": "数学函数",
+   "description": "随机返回一个值",
+   "example": "RAND(5,9,10,23,44)",
+   "result": "10",
+   "formatString": "RAND({变量},{变量}...)",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RANDBETWEEN",
+   "chineseName": "在两个数之间生成一个随机整数",
+   "group": "数学函数",
+   "description": "在两个数之间生成一个随机整数",
+   "example": "RANDBETWEEN(1,10)",
+   "result": "3",
+   "formatString": "RANDBETWEEN({数字},{数字})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*数字*(必选)"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RANDOM",
+   "chineseName": "随机数生成",
+   "group": "数学函数",
+   "description": "随机数生成",
+   "example": "RANDOM(5,'NUM')",
+   "result": "26489",
+   "formatString": "RANDOM({随机数长度},{随机类型})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*文本*（必选）[NUM（数字）、CHAR（字符）、FIX（字符与数字混合）]"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "REPLACE",
+   "chineseName": "替换文本中的字",
+   "group": "字符函数",
+   "description": "在原文本中，从替换位置开始，往后数指定的替换字符数，将这段文本替换为新文本。",
+   "example": "REPLACE('大家好大家好', 2, 3, 'dajia')",
+   "result": "'大dajia家好'",
+   "formatString": "REPLACE(原文本, 替换开始位置, 替换字符数, 新文本)",
+   "paramDescs": [
+    "*文本*（必选）"
+   ],
+   "paramCount": 4,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "REPLACEALL",
+   "chineseName": "依据关键字替换所有字符",
+   "group": "字符函数",
+   "description": "依据关键字替换所有字符",
+   "example": "REPLACEALL('ABCA','A','a')",
+   "result": "'aBCa'",
+   "formatString": "REPLACEALL({原字符},{目标字符},{替换字符},[指定替换位置])",
+   "paramDescs": [
+    "原字符：*变量或常量*（必选）",
+    "目标字符：*变量或常量*（必选）",
+    "替换字符：*变量或常量*（必选）",
+    "指定替换位置：*变量或常量*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "REPT",
+   "chineseName": "将文本重复指定次数",
+   "group": "字符函数",
+   "description": "将文本重复指定次数。",
+   "example": "REPT('大家', 2)",
+   "result": "'大家大家'",
+   "formatString": "REPT(文本, 重复次数)",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*重复次数*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RIGHT",
+   "chineseName": "返回文本右侧开始的文字",
+   "group": "字符函数",
+   "description": "从文本右侧开始，返回指定字符数的文字。",
+   "example": "RIGHT('大家好', 2)",
+   "result": "'家好'",
+   "formatString": "RIGHT(文本, 截取字符数)",
+   "paramDescs": [
+    "*文本*（必选）",
+    "*截取字符数*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RMB",
+   "chineseName": "数字转换成金额写法",
+   "group": "字符函数",
+   "description": "数字转换成金额写法",
+   "example": "RMB('1000.23')",
+   "result": "1,000.23",
+   "formatString": "RMB({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ROUND",
+   "chineseName": "四舍五入",
+   "group": "数学函数",
+   "description": "根据设置的小数位精确度，返回对数值四舍五入后的值。小数位精确度取值可为正整数，0，负整数。如果小数位精确度为正整数，针对小数点后的数据进行四舍五入；如果小数位精确度等于 0，返回最接近数值的整数；如果小数位精确度为负整数，针对小数点前的数据进行四舍五入，被舍掉的数据用0占位。小数位精确度不支持变量。小数位精确度默认为0，即只保留整数。",
+   "example": "ROUND(123.456,2),ROUND(123.456,0)",
+   "result": "结果依次为123.46，123",
+   "formatString": "ROUND(数字, [小数位精确度])",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*小数位精确度*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ROUNDDOWN",
+   "chineseName": "向下舍入",
+   "group": "数学函数",
+   "description": "根据设置的小数位精确度，返回对数值向下舍入后的值。小数位精确度取值可为正整数，0，负整数。如果小数位精确度为正整数，则向下舍入到指定的小数位。如果小数位精确度等于 0，则向下舍入到最接近的整数。如果小数位精确度为负整数，则在小数点左侧向下进行舍入。小数位精确度不支持变量。小数位精确度默认为0，即只保留整数。",
+   "example": "ROUNDDOWN(76.9,0)",
+   "result": "76",
+   "formatString": "ROUNDDOWN(数字, [小数位精确度])",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*小数位精确度*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "ROUNDUP",
+   "chineseName": "向上舍入",
+   "group": "数学函数",
+   "description": "根据设置的小数位精确度，返回对数值向上舍入后的值。小数位精确度取值可为正整数，0，负整数。如果小数位精确度为正整数，则向上舍入到指定的小数位。如果小数位精确度等于 0，则向上舍入到最接近的整数。如果小数位精确度为负整数，则在小数点左侧向上进行舍入。小数位精确度不支持变量。小数位精确度默认为0，即只保留整数。",
+   "example": "ROUNDUP(76.9,0)",
+   "result": "77",
+   "formatString": "ROUNDUP(数字, [小数位精确度])",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*小数位精确度*（可选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "RTRIM",
+   "chineseName": "清除右边空格",
+   "group": "字符函数",
+   "description": "清除右边空格",
+   "example": "RTRIM(' abc ')",
+   "result": "' abc'",
+   "formatString": "RTRIM({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SCORE",
+   "chineseName": "获取选项型控件分数",
+   "group": "字符函数",
+   "description": "获取选项型控件（单选框、复选框、下拉菜单）分数。",
+   "example": "SCORE({当前数据.单选框})",
+   "result": "选项分数（注：未设置选项分数时，结果为0）",
+   "formatString": "SCORE({选项})",
+   "paramDescs": [
+    "*选项*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "option",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SEARCH",
+   "chineseName": "在文本中查找关键字",
+   "group": "字符函数",
+   "description": "在指定文本中查找关键字，返回第一次出现关键字的字符位置，文本的第一个字记为1。未找到，返回0。搜索开始位置，表示从文本的第几个字符开始搜索，默认为1。",
+   "example": "SEARCH('大家', '大家好大家好', 3)",
+   "result": "4",
+   "formatString": "SEARCH(关键字, 文本, [搜索开始位置])",
+   "paramDescs": [
+    "*文本关键字*（必选）",
+    "*文本*（必选）",
+    "*搜索开始位置*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": false,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SECOND",
+   "chineseName": "返回日期中的秒",
+   "group": "日期函数",
+   "description": "返回指定日期中的秒钟。",
+   "example": "SECOND('2016-12-24 20:30:56')",
+   "result": "56",
+   "formatString": "SECOND(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SIGN",
+   "chineseName": "返回数值的正负性",
+   "group": "数学函数",
+   "description": "返回数值的正负性",
+   "example": "SIGN(10)",
+   "result": "1",
+   "formatString": "SIGN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SIN",
+   "chineseName": "计算给定角度的正弦值",
+   "group": "数学函数",
+   "description": "计算给定角度的正弦值",
+   "example": "SIN(10)",
+   "result": "-0.544021111",
+   "formatString": "SIN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SORT",
+   "chineseName": "条件排序",
+   "group": "逻辑函数",
+   "description": "根据排序条件进行字符和数字的排序,UP为升序，DOWN为降序。",
+   "example": "SORT(1,2,5,4,3,'UP')",
+   "result": "[1,2,3,4,5]",
+   "formatString": "SORT({变量1},{变量2},{变量3}...{排序方式})",
+   "paramDescs": [
+    "*字符或数字*（必选）",
+    "*字符或数字*（可选）",
+    "......",
+    "*排序方式*"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SPLIT",
+   "chineseName": "字符分割",
+   "group": "字符函数",
+   "description": "字符分割函数，将字符以指定字符为依据分割字符为一组字符",
+   "example": "假设文本控件=ABC#DEF，SPLIT('{文本控件}','#')",
+   "result": "[ABC,DEF]",
+   "formatString": "SPLIT({字符},{字符})",
+   "paramDescs": [
+    "*字符*（必选）",
+    "*分割符*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SQRT",
+   "chineseName": "根号",
+   "group": "数学函数",
+   "description": "将数值开根号",
+   "example": "SQRT(4)",
+   "result": "2",
+   "formatString": "SQRT({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SUBSTR",
+   "chineseName": "将指定字符串按指定位数进行截取",
+   "group": "字符函数",
+   "description": "将指定字符串按指定位数进行截取",
+   "example": "SUBSTR('abcdcf',1,3)",
+   "result": "'abc'",
+   "formatString": "SUBSTR({字符},{数字},{数字})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SUM",
+   "chineseName": "求和",
+   "group": "聚合函数",
+   "description": "对所有指定数字或数字字段直接求和，不包含筛选条件。",
+   "example": "SUM(1,2,3,4,5)\nSUM({变量1},{变量2},{变量3})",
+   "result": "15\n变量1+变量2+变量3",
+   "formatString": "SUM({数字1},{数字2}...{数字N})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 5,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SUMDATA",
+   "chineseName": "跨表求和",
+   "group": "聚合函数",
+   "description": "返回指定表格中满足条件的数据，其指定数字字段值的总和。统计条件中不可嵌套使用统计函数。",
+   "example": "SUMDATA({表B.金额},{表B.年度}=={当前表格.年度})",
+   "result": "120000",
+   "formatString": "SUMDATA(数字,{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*条件*（可选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": null,
+   "returnType": "Number",
+   "type": "function",
+   "validForm": "all",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SUMIF",
+   "chineseName": "按数值条件求和",
+   "group": "聚合函数",
+   "description": "对参与求和的数值本身按一个比较条件过滤后求和。条件直接作用于被求和数值，与Excel的SUMIF函数用法不同。无条件求和建议使用SUM；条件参数在试算、保存校验与正式执行中可能存在差异，使用前请在目标环境验证。",
+   "example": "SUMIF(1,2,3)\nSUMIF(1,2,3,'>1')",
+   "result": "6\n5",
+   "formatString": "SUMIF({数字1},{数字2}...{数字N},[条件])",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*比较条件*（可选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SUMIFS",
+   "chineseName": "按明细行条件求和",
+   "group": "聚合函数",
+   "description": "根据明细行条件筛选对应行后，对目标数字字段求和。仅适用于可按明细行标识对齐的分组数据，不适用于主表多个普通字段的横向条件求和。<br/>第三个参数填写CHECKDUPS函数可以对明细数据进行去重合计。",
+   "example": "SUMIFS（{表A.入账},{表A.月份},{表A.月份}==10)",
+   "result": "6000",
+   "formatString": "SUMIFS({数字},{过滤字段},{条件})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*字段*（必选）",
+    "*条件*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": true
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "SWITCH",
+   "chineseName": "条件选择",
+   "group": "逻辑函数",
+   "description": "条件选择。",
+   "example": "SWITCH({字段1},1,'A',2,'B','C')",
+   "result": "假设字段1为2，结果：'B'",
+   "formatString": "SWITCH({变量},{条件1},{结果1},{条件2},{结果2}...{默认结果})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（可选）",
+    "*变量或常量*（可选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TAN",
+   "chineseName": "返回指定角度的正切值",
+   "group": "数学函数",
+   "description": "返回指定角度的正切值",
+   "example": "TAN(0.785)",
+   "result": "0.99920399",
+   "formatString": "TAN({数字})",
+   "paramDescs": [
+    "*数字*(必选)"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TEXT",
+   "chineseName": "将变量转为文本",
+   "group": "字符函数",
+   "description": "将变量转为文本。",
+   "example": "TEXT({当前数据.性别})",
+   "result": "'男'",
+   "formatString": "TEXT(变量)",
+   "paramDescs": [
+    "*变量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TEXTAFTER",
+   "chineseName": "截取N个分隔符之后的字符",
+   "group": "字符函数",
+   "description": "截取N个分隔符之后的字符",
+   "example": "TEXTAFTER('abc-12','-',1)",
+   "result": "12",
+   "formatString": "TEXTAFTER({目标文本},{分隔符},{索引下标})",
+   "paramDescs": [
+    "*字符*（必选）",
+    "*字符*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "String",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TEXTBEFORE",
+   "chineseName": "截取N个分割符之前的字符",
+   "group": "字符函数",
+   "description": "截取N个分割符之前的字符",
+   "example": "TEXTBEFORE('abc-12','-',1)",
+   "result": "abc",
+   "formatString": "TEXTBEFORE({目标文本},{分隔符},{索引下标})",
+   "paramDescs": [
+    "*字符*（必选）",
+    "*字符*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 3,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "String",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TEXTJOIN",
+   "chineseName": "分隔符文本化，支持排除空值",
+   "group": "字符函数",
+   "description": "分隔符文本化，支持排除空值",
+   "example": "TEXTJOIN('-',TRUE(),'abc','cde')",
+   "result": "abc-cde",
+   "formatString": "TEXTJOIN({字符},{真假值},{字符})",
+   "paramDescs": [
+    "*分隔符*（必选）",
+    "*是否过滤空格*（非必选,TRUE()为忽略空格，FALSE()为去除空格）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "boolean",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TIME",
+   "chineseName": "返回12小时制的时间",
+   "group": "日期函数",
+   "description": "返回12小时制的时间",
+   "example": "TIME(16,23,50)",
+   "result": "'4:23 PM'",
+   "formatString": "TIME({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）",
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TIMESTAMPTODATE",
+   "chineseName": "返回时间戳转换后的日期",
+   "group": "日期函数",
+   "description": "将时间戳按指定格式转换成日期。",
+   "example": "TIMESTAMPTODATE('1671172579', 'yyyy-MM-dd HH:mm:ss')",
+   "result": "2022-12-16 14:36:19",
+   "formatString": "TIMESTAMPTODATE(时间戳,日期格式)",
+   "paramDescs": [
+    "*时间戳*（必选）",
+    "*日期格式*（可选，默认yyyy-MM-dd HH:mm:ss）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "string",
+     "must": false,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TIMEVALUE",
+   "chineseName": "时间值",
+   "group": "日期函数",
+   "description": "TIMEVALUE 函数将时间文本字符串转换为时间序列值。",
+   "example": "TIMEVALUE('08:00')",
+   "result": "0.333333333",
+   "formatString": "TIMEVALUE({时间})",
+   "paramDescs": [
+    "*时间*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TODAY",
+   "chineseName": "当前日期",
+   "group": "日期函数",
+   "description": "返回当天日期。",
+   "example": "TODAY()",
+   "result": "'2020-01-01'",
+   "formatString": "TODAY()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TRIM",
+   "chineseName": "清除前后空格",
+   "group": "字符函数",
+   "description": "删除文本首尾的空格。",
+   "example": "TRIM(' 大家好 ')",
+   "result": "'大家好'",
+   "formatString": "TRIM(文本)",
+   "paramDescs": [
+    "*文本*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "string",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TRUE",
+   "chineseName": "返回真",
+   "group": "逻辑函数",
+   "description": "返回真。",
+   "example": "TRUE()",
+   "result": "true",
+   "formatString": "TRUE()",
+   "paramDescs": null,
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "boolean",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "TRUNC",
+   "chineseName": "数字格式化",
+   "group": "数学函数",
+   "description": "将小数点格式化成指定位数。",
+   "example": "TRUNC( 2.123 , 2 )",
+   "result": "2.12",
+   "formatString": "TRUNC({数字},{精度})",
+   "paramDescs": [
+    "*数字*(必选)",
+    "*精度*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "UNIQUE",
+   "chineseName": "唯一值过滤",
+   "group": "查找函数",
+   "description": "唯一值过滤函数，得到一组数据，然后去掉重复的值，返回所有去重后的一组数据。",
+   "example": "假设：文本控件1='A'，文本控件2='B'，文本控件3='B'，UNIQUE({文本控件1},{文本控件2},{文本控件3})",
+   "result": "[{文本控件1},{文本控件2}]",
+   "formatString": "UNIQUE({过滤目标1},{过滤目标2}...{过滤目标N})",
+   "paramDescs": [
+    "*数组*（必选）"
+   ],
+   "paramCount": -1,
+   "paramStatuses": [
+    {
+     "dataType": "array",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "UPPER",
+   "chineseName": "字符转大写",
+   "group": "字符函数",
+   "description": "将字符中的字母转为大写。",
+   "example": "UPPER('abc')",
+   "result": "ABC",
+   "formatString": "UPPER({字符})",
+   "paramDescs": [
+    "*字符*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "string",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "String",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "VALUE",
+   "chineseName": "将文本转为数字",
+   "group": "字符函数",
+   "description": "将文本转为数字。",
+   "example": "VALUE('23')",
+   "result": "23",
+   "formatString": "VALUE([文本、数字、选项])",
+   "paramDescs": [
+    "*文本、数字、选项*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "all",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "VLOOKUPS",
+   "chineseName": "按列查找，返回所需值",
+   "group": "查找函数",
+   "description": "按列查找，返回所需值。常用于薪酬模块。根据条件获取查询参数所在列的返回参数的值。返回参数可填写多个，用英文逗号隔开。若查询不到返回null。",
+   "example": "VLOOKUPS({税表}，{税表.收入}，AND（{税表.收入}>{税表.应纳税所得额下限}，{税表.收入}<{税表.应纳税所得额上限}），[{税表.税率},{税表.速算扣除数}])",
+   "result": "按列查找返回税表中收入所在的收入区间所对应的税率和速算扣除数的数值",
+   "formatString": "VLOOKUPS（表,[条件],[返回参数]）",
+   "paramDescs": [
+    "*表*（必选）",
+    "*条件*（必选）",
+    "*返回参数*（必选）"
+   ],
+   "paramCount": 0,
+   "paramStatuses": null,
+   "returnType": "Array",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "WEEKDAY",
+   "chineseName": "返回日期为星期几",
+   "group": "日期函数",
+   "description": "返回指定日期为星期几。返回值为0~6，代表周日~周六。",
+   "example": "WEEKDAY('2016-12-24')",
+   "result": "6",
+   "formatString": "WEEKDAY(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "WEEKNUM",
+   "chineseName": "返回日期为第几周",
+   "group": "日期函数",
+   "description": "返回指定日期为第几周，从每年第1天开始算第1周。（根据ISO8601标准，跨年周至少需要4天才算第一周，否则跨年周算上一年的周）<br/>默认为1（周日）为每周第一天，可选单位：1（周日）、2（周一）",
+   "example": "WEEKNUM('2016-12-25')<br/>WEEKNUM('2016-12-25',2)",
+   "result": "52<br/>51",
+   "formatString": "WEEKNUM(日期)",
+   "paramDescs": [
+    "*日期*（必选）",
+    "*常量*（可选）,如下：1（周日）、2（周一）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "number",
+     "must": false,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "YEAR",
+   "chineseName": "返回日期中的年",
+   "group": "日期函数",
+   "description": "返回指定日期中的年。",
+   "example": "YEAR('2016-12-24')",
+   "result": "2016",
+   "formatString": "YEAR(日期)",
+   "paramDescs": [
+    "*日期*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "number",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 1,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "YEARDELTA",
+   "chineseName": "返回指定日期后一年的日期",
+   "group": "日期函数",
+   "description": "返回指定日期后一年的日期",
+   "example": "YEARDELTA('2023-02-08')",
+   "result": "2024-02-08",
+   "formatString": "YEARDELTA({字符})",
+   "paramDescs": [
+    "*变量或常量*（必选）"
+   ],
+   "paramCount": 1,
+   "paramStatuses": [
+    {
+     "dataType": "number",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "all",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "name": "YEARFRAC",
+   "chineseName": "年份差",
+   "group": "日期函数",
+   "description": "YEARFRAC 函数用于计算两个日期之间的年份差，可以选择不同的计算基准。",
+   "example": "YEARFRAC('2022-09-09','2023-09-09')",
+   "result": "1",
+   "formatString": "YEARFRAC({日期},{日期})",
+   "paramDescs": [
+    "*日期1*（必选）",
+    "*日期2*（必选）"
+   ],
+   "paramCount": 2,
+   "paramStatuses": [
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    },
+    {
+     "dataType": "date",
+     "must": true,
+     "infinite": false
+    }
+   ],
+   "returnType": "date",
+   "type": "function",
+   "validForm": "current_data",
+   "usageCountInCollectedFormulas": 0,
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

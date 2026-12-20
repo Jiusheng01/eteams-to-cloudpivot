@@ -1,0 +1,6232 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:00:27",
+ "summary": {
+  "note": "默认值分三层：(1) normalized fields[] 的结构化字段默认（required/readOnly/hidden/defaultValue/options）；(2) rawConfig 标量属性的主导默认值（占比≥60% 且样本≥2，标 sample_verified，属于真实配置统计而非平台 schema 默认）；(3) 平台 schema 级默认值需前端 defaults 定义或新建控件实验，本文件未臆造，见 knownLimits。",
+  "controlTypes": 43
+ },
+ "knownLimits": [
+  "平台设计器“新建控件时的初始默认配置”未从 schema 获取（仅能从前端组件默认 props 推断，属 inferred/static_verified 范围，需平台实验验证）",
+  "old 设计器大量属性为字符串 \"true\"/\"false\"，主导默认值以字符串形式给出"
+ ],
+ "items": [
+  {
+   "controlType": "Text",
+   "enabledFieldCount": 566,
+   "fieldLevelDefaults": {
+    "requiredTrue": 110,
+    "readOnlyTrue": 100,
+    "hiddenTrue": 13,
+    "hasDefaultValue": 2,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Text'",
+     "count": 566,
+     "total": 566,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 559,
+     "total": 566,
+     "ratio": 0.988
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 555,
+     "total": 566,
+     "ratio": 0.981
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 550,
+     "total": 566,
+     "ratio": 0.972
+    },
+    {
+     "property": "scan",
+     "dominantValue": "False",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "isUnique",
+     "dominantValue": "False",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Text'",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "100",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 411,
+     "total": 566,
+     "ratio": 0.726
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 409,
+     "total": 566,
+     "ratio": 0.723
+    },
+    {
+     "property": "unique",
+     "dominantValue": "False",
+     "count": 409,
+     "total": 566,
+     "ratio": 0.723
+    },
+    {
+     "property": "maxLen",
+     "dominantValue": "100",
+     "count": 405,
+     "total": 566,
+     "ratio": 0.716
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 398,
+     "total": 566,
+     "ratio": 0.703
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 395,
+     "total": 566,
+     "ratio": 0.698
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 390,
+     "total": 566,
+     "ratio": 0.689
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 344,
+     "total": 566,
+     "ratio": 0.608
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Select",
+   "enabledFieldCount": 311,
+   "fieldLevelDefaults": {
+    "requiredTrue": 77,
+    "readOnlyTrue": 50,
+    "hiddenTrue": 4,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 239,
+    "avgOptionCount": 4.33
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 311,
+     "total": 311,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'Select'",
+     "count": 311,
+     "total": 311,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 311,
+     "total": 311,
+     "ratio": 1.0
+    },
+    {
+     "property": "detailDefaultId",
+     "dominantValue": "''",
+     "count": 311,
+     "total": 311,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "childName",
+     "dominantValue": "''",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "parentName",
+     "dominantValue": "''",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "hasChild",
+     "dominantValue": "False",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "hideScore",
+     "dominantValue": "True",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Select'",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "selectedNum",
+     "dominantValue": "''",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 246,
+     "total": 311,
+     "ratio": 0.791
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 244,
+     "total": 311,
+     "ratio": 0.785
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 242,
+     "total": 311,
+     "ratio": 0.778
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "20",
+     "count": 240,
+     "total": 311,
+     "ratio": 0.772
+    },
+    {
+     "property": "templateId",
+     "dominantValue": "''",
+     "count": 239,
+     "total": 311,
+     "ratio": 0.768
+    },
+    {
+     "property": "optionBackgroundStyle",
+     "dominantValue": "'default'",
+     "count": 230,
+     "total": 311,
+     "ratio": 0.74
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 227,
+     "total": 311,
+     "ratio": 0.73
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 213,
+     "total": 311,
+     "ratio": 0.685
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 211,
+     "total": 311,
+     "ratio": 0.678
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "DateComponent",
+   "enabledFieldCount": 265,
+   "fieldLevelDefaults": {
+    "requiredTrue": 58,
+    "readOnlyTrue": 57,
+    "hiddenTrue": 2,
+    "hasDefaultValue": 14,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 265,
+     "total": 265,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'DateComponent'",
+     "count": 265,
+     "total": 265,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 265,
+     "total": 265,
+     "ratio": 1.0
+    },
+    {
+     "property": "earlyType",
+     "dominantValue": "'currentDay'",
+     "count": 256,
+     "total": 265,
+     "ratio": 0.966
+    },
+    {
+     "property": "lateType",
+     "dominantValue": "'currentDay'",
+     "count": 256,
+     "total": 265,
+     "ratio": 0.966
+    },
+    {
+     "property": "format",
+     "dominantValue": "'yyyy-MM-dd'",
+     "count": 249,
+     "total": 265,
+     "ratio": 0.94
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Date'",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "25",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 207,
+     "total": 265,
+     "ratio": 0.781
+    },
+    {
+     "property": "earlyDate",
+     "dominantValue": "False",
+     "count": 206,
+     "total": 265,
+     "ratio": 0.777
+    },
+    {
+     "property": "lateDate",
+     "dominantValue": "False",
+     "count": 206,
+     "total": 265,
+     "ratio": 0.777
+    },
+    {
+     "property": "isSystemDate",
+     "dominantValue": "False",
+     "count": 205,
+     "total": 265,
+     "ratio": 0.774
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 205,
+     "total": 265,
+     "ratio": 0.774
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "'年-月-日'",
+     "count": 196,
+     "total": 265,
+     "ratio": 0.74
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 193,
+     "total": 265,
+     "ratio": 0.728
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 189,
+     "total": 265,
+     "ratio": 0.713
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 173,
+     "total": 265,
+     "ratio": 0.653
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 170,
+     "total": 265,
+     "ratio": 0.642
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 162,
+     "total": 265,
+     "ratio": 0.611
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 159,
+     "total": 265,
+     "ratio": 0.6
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "NumberComponent",
+   "enabledFieldCount": 259,
+   "fieldLevelDefaults": {
+    "requiredTrue": 67,
+    "readOnlyTrue": 33,
+    "hiddenTrue": 5,
+    "hasDefaultValue": 6,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'NumberComponent'",
+     "count": 259,
+     "total": 259,
+     "ratio": 1.0
+    },
+    {
+     "property": "numberType",
+     "dominantValue": "'number'",
+     "count": 254,
+     "total": 259,
+     "ratio": 0.981
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 237,
+     "total": 259,
+     "ratio": 0.915
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 232,
+     "total": 259,
+     "ratio": 0.896
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 227,
+     "total": 259,
+     "ratio": 0.876
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Number'",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "38",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "capitalPosition",
+     "dominantValue": "'outside'",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'DECIMAL'",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 223,
+     "total": 259,
+     "ratio": 0.861
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 222,
+     "total": 259,
+     "ratio": 0.857
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 218,
+     "total": 259,
+     "ratio": 0.842
+    },
+    {
+     "property": "isCapital",
+     "dominantValue": "False",
+     "count": 215,
+     "total": 259,
+     "ratio": 0.83
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 203,
+     "total": 259,
+     "ratio": 0.784
+    },
+    {
+     "property": "isExchangeRates",
+     "dominantValue": "False",
+     "count": 200,
+     "total": 259,
+     "ratio": 0.772
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 196,
+     "total": 259,
+     "ratio": 0.757
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 177,
+     "total": 259,
+     "ratio": 0.683
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 177,
+     "total": 259,
+     "ratio": 0.683
+    },
+    {
+     "property": "name",
+     "dominantValue": "'数字'",
+     "count": 172,
+     "total": 259,
+     "ratio": 0.664
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 170,
+     "total": 259,
+     "ratio": 0.656
+    },
+    {
+     "property": "capitalFormat",
+     "dominantValue": "'onlyUpperCase'",
+     "count": 170,
+     "total": 259,
+     "ratio": 0.656
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "FormComponent",
+   "enabledFieldCount": 235,
+   "fieldLevelDefaults": {
+    "requiredTrue": 58,
+    "readOnlyTrue": 19,
+    "hiddenTrue": 12,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'FormComponent'",
+     "count": 235,
+     "total": 235,
+     "ratio": 1.0
+    },
+    {
+     "property": "scanField",
+     "dominantValue": "''",
+     "count": 235,
+     "total": 235,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 234,
+     "total": 235,
+     "ratio": 0.996
+    },
+    {
+     "property": "conditionOperate",
+     "dominantValue": "'and'",
+     "count": 231,
+     "total": 235,
+     "ratio": 0.983
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 217,
+     "total": 235,
+     "ratio": 0.923
+    },
+    {
+     "property": "scan",
+     "dominantValue": "False",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "type",
+     "dominantValue": "'FormData'",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 184,
+     "total": 235,
+     "ratio": 0.783
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 183,
+     "total": 235,
+     "ratio": 0.779
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 182,
+     "total": 235,
+     "ratio": 0.774
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 180,
+     "total": 235,
+     "ratio": 0.766
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 172,
+     "total": 235,
+     "ratio": 0.732
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 169,
+     "total": 235,
+     "ratio": 0.719
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 167,
+     "total": 235,
+     "ratio": 0.711
+    },
+    {
+     "property": "dataTitle",
+     "dominantValue": "'name'",
+     "count": 157,
+     "total": 235,
+     "ratio": 0.668
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "''",
+     "count": 154,
+     "total": 235,
+     "ratio": 0.655
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 153,
+     "total": 235,
+     "ratio": 0.651
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "RadioBox",
+   "enabledFieldCount": 194,
+   "fieldLevelDefaults": {
+    "requiredTrue": 70,
+    "readOnlyTrue": 6,
+    "hiddenTrue": 3,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 194,
+    "avgOptionCount": 3.24
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 194,
+     "total": 194,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'RadioBox'",
+     "count": 194,
+     "total": 194,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 194,
+     "total": 194,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 184,
+     "total": 194,
+     "ratio": 0.948
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 149,
+     "total": 194,
+     "ratio": 0.768
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "childName",
+     "dominantValue": "''",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "parentName",
+     "dominantValue": "''",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "hasChild",
+     "dominantValue": "False",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "hideScore",
+     "dominantValue": "True",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "type",
+     "dominantValue": "'RadioBox'",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "selectedNum",
+     "dominantValue": "''",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 134,
+     "total": 194,
+     "ratio": 0.691
+    },
+    {
+     "property": "templateId",
+     "dominantValue": "''",
+     "count": 132,
+     "total": 194,
+     "ratio": 0.68
+    },
+    {
+     "property": "detailDefaultId",
+     "dominantValue": "''",
+     "count": 132,
+     "total": 194,
+     "ratio": 0.68
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "20",
+     "count": 131,
+     "total": 194,
+     "ratio": 0.675
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 131,
+     "total": 194,
+     "ratio": 0.675
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 194,
+     "ratio": 0.665
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 194,
+     "ratio": 0.665
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Employee",
+   "enabledFieldCount": 188,
+   "fieldLevelDefaults": {
+    "requiredTrue": 20,
+    "readOnlyTrue": 12,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Employee'",
+     "count": 188,
+     "total": 188,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 187,
+     "total": 188,
+     "ratio": 0.995
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 185,
+     "total": 188,
+     "ratio": 0.984
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 179,
+     "total": 188,
+     "ratio": 0.952
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Employee'",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'space'",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 119,
+     "total": 188,
+     "ratio": 0.633
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 117,
+     "total": 188,
+     "ratio": 0.622
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 117,
+     "total": 188,
+     "ratio": 0.622
+    },
+    {
+     "property": "displayOrder",
+     "dominantValue": "'order'",
+     "count": 116,
+     "total": 188,
+     "ratio": 0.617
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "TextArea",
+   "enabledFieldCount": 165,
+   "fieldLevelDefaults": {
+    "requiredTrue": 36,
+    "readOnlyTrue": 3,
+    "hiddenTrue": 3,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'TextArea'",
+     "count": 165,
+     "total": 165,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 163,
+     "total": 165,
+     "ratio": 0.988
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 156,
+     "total": 165,
+     "ratio": 0.945
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 148,
+     "total": 165,
+     "ratio": 0.897
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "type",
+     "dominantValue": "'TextArea'",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "16",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "cleanPaste",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "picZoomRatio",
+     "dominantValue": "0",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'MEDIUMTEXT'",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 129,
+     "total": 165,
+     "ratio": 0.782
+    },
+    {
+     "property": "richEditor",
+     "dominantValue": "False",
+     "count": 128,
+     "total": 165,
+     "ratio": 0.776
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 126,
+     "total": 165,
+     "ratio": 0.764
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 126,
+     "total": 165,
+     "ratio": 0.764
+    },
+    {
+     "property": "height",
+     "dominantValue": "3",
+     "count": 122,
+     "total": 165,
+     "ratio": 0.739
+    },
+    {
+     "property": "disableAutoHeight",
+     "dominantValue": "False",
+     "count": 122,
+     "total": 165,
+     "ratio": 0.739
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 120,
+     "total": 165,
+     "ratio": 0.727
+    },
+    {
+     "property": "supportHtml",
+     "dominantValue": "False",
+     "count": 117,
+     "total": 165,
+     "ratio": 0.709
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 109,
+     "total": 165,
+     "ratio": 0.661
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 108,
+     "total": 165,
+     "ratio": 0.655
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "CustomerComponent",
+   "enabledFieldCount": 138,
+   "fieldLevelDefaults": {
+    "requiredTrue": 26,
+    "readOnlyTrue": 16,
+    "hiddenTrue": 1,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 138,
+     "total": 138,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'CustomerComponent'",
+     "count": 138,
+     "total": 138,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 138,
+     "total": 138,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 130,
+     "total": 138,
+     "ratio": 0.942
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 114,
+     "total": 138,
+     "ratio": 0.826
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "isAllCustomerData",
+     "dominantValue": "False",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Customer'",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 111,
+     "total": 138,
+     "ratio": 0.804
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 110,
+     "total": 138,
+     "ratio": 0.797
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 107,
+     "total": 138,
+     "ratio": 0.775
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 107,
+     "total": 138,
+     "ratio": 0.775
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 106,
+     "total": 138,
+     "ratio": 0.768
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 103,
+     "total": 138,
+     "ratio": 0.746
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 97,
+     "total": 138,
+     "ratio": 0.703
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 91,
+     "total": 138,
+     "ratio": 0.659
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 89,
+     "total": 138,
+     "ratio": 0.645
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "FileComponent",
+   "enabledFieldCount": 72,
+   "fieldLevelDefaults": {
+    "requiredTrue": 13,
+    "readOnlyTrue": 2,
+    "hiddenTrue": 1,
+    "hasDefaultValue": 1,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'FileComponent'",
+     "count": 72,
+     "total": 72,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 72,
+     "total": 72,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 72,
+     "total": 72,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 53,
+     "total": 72,
+     "ratio": 0.736
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 46,
+     "total": 72,
+     "ratio": 0.639
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "picWidth",
+     "dominantValue": "'0'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "type",
+     "dominantValue": "'File'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "configType",
+     "dominantValue": "'1'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "picHeight",
+     "dominantValue": "'0'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "forbinBatchDownload",
+     "dominantValue": "False",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "folderSelectType",
+     "dominantValue": "'0'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 43,
+     "total": 72,
+     "ratio": 0.597
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Money",
+   "enabledFieldCount": 48,
+   "fieldLevelDefaults": {
+    "requiredTrue": 13,
+    "readOnlyTrue": 15,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 48,
+     "total": 48,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 48,
+     "total": 48,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'Money'",
+     "count": 48,
+     "total": 48,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 45,
+     "total": 48,
+     "ratio": 0.938
+    },
+    {
+     "property": "type",
+     "dominantValue": "'人民币'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "maxNum",
+     "dominantValue": "''",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "typeShort",
+     "dominantValue": "'RMB'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "submitSel",
+     "dominantValue": "'false'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "minNum",
+     "dominantValue": "''",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "position",
+     "dominantValue": "''",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "isMinus",
+     "dominantValue": "'true'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "'true'",
+     "count": 40,
+     "total": 48,
+     "ratio": 0.833
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 39,
+     "total": 48,
+     "ratio": 0.812
+    },
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 38,
+     "total": 48,
+     "ratio": 0.792
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 38,
+     "total": 48,
+     "ratio": 0.792
+    },
+    {
+     "property": "isCapital",
+     "dominantValue": "'false'",
+     "count": 33,
+     "total": 48,
+     "ratio": 0.688
+    },
+    {
+     "property": "order",
+     "dominantValue": "'0'",
+     "count": 31,
+     "total": 48,
+     "ratio": 0.646
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 30,
+     "total": 48,
+     "ratio": 0.625
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "''",
+     "count": 29,
+     "total": 48,
+     "ratio": 0.604
+    },
+    {
+     "property": "required",
+     "dominantValue": "'false'",
+     "count": 28,
+     "total": 48,
+     "ratio": 0.583
+    },
+    {
+     "property": "pointSize",
+     "dominantValue": "''",
+     "count": 28,
+     "total": 48,
+     "ratio": 0.583
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "CheckBox",
+   "enabledFieldCount": 41,
+   "fieldLevelDefaults": {
+    "requiredTrue": 15,
+    "readOnlyTrue": 7,
+    "hiddenTrue": 3,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 40,
+    "avgOptionCount": 5.22
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'CheckBox'",
+     "count": 41,
+     "total": 41,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 41,
+     "total": 41,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 41,
+     "total": 41,
+     "ratio": 1.0
+    },
+    {
+     "property": "selectedNum",
+     "dominantValue": "''",
+     "count": 40,
+     "total": 41,
+     "ratio": 0.976
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 30,
+     "total": 41,
+     "ratio": 0.732
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 27,
+     "total": 41,
+     "ratio": 0.659
+    },
+    {
+     "property": "childName",
+     "dominantValue": "''",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "hasChild",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "parentName",
+     "dominantValue": "''",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "hideScore",
+     "dominantValue": "True",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "type",
+     "dominantValue": "'CheckBox'",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "16",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'TEXT'",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 24,
+     "total": 41,
+     "ratio": 0.585
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Phone",
+   "enabledFieldCount": 25,
+   "fieldLevelDefaults": {
+    "requiredTrue": 3,
+    "readOnlyTrue": 14,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Phone'",
+     "count": 25,
+     "total": 25,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 25,
+     "total": 25,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 25,
+     "total": 25,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 23,
+     "total": 25,
+     "ratio": 0.92
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "isUnique",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Phone'",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "unique",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "100",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 20,
+     "total": 25,
+     "ratio": 0.8
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 19,
+     "total": 25,
+     "ratio": 0.76
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Department",
+   "enabledFieldCount": 20,
+   "fieldLevelDefaults": {
+    "requiredTrue": 7,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Department'",
+     "count": 20,
+     "total": 20,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 20,
+     "total": 20,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 20,
+     "total": 20,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 19,
+     "total": 20,
+     "ratio": 0.95
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 12,
+     "total": 20,
+     "ratio": 0.6
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Workflow",
+   "enabledFieldCount": 14,
+   "fieldLevelDefaults": {
+    "requiredTrue": 3,
+    "readOnlyTrue": 2,
+    "hiddenTrue": 2,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Workflow'",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "conditionOperate",
+     "dominantValue": "'and'",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 14,
+     "ratio": 0.929
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 10,
+     "total": 14,
+     "ratio": 0.714
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "filterIsNull",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "isReadOnly",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "widgetType",
+     "dominantValue": "'related'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "position",
+     "dominantValue": "''",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ContactComponent",
+   "enabledFieldCount": 14,
+   "fieldLevelDefaults": {
+    "requiredTrue": 7,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'ContactComponent'",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 14,
+     "total": 14,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 14,
+     "ratio": 0.929
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Contact'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "isLinkCustomerNoData",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 14,
+     "ratio": 0.643
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联联系人'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 8,
+     "total": 14,
+     "ratio": 0.571
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "DataSource",
+   "enabledFieldCount": 13,
+   "fieldLevelDefaults": {
+    "requiredTrue": 1,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "dataTemplateId",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isUnique",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isReadOnly",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'DataSource'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "'field-hoz'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "'true'",
+     "count": 13,
+     "total": 13,
+     "ratio": 1.0
+    },
+    {
+     "property": "required",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 13,
+     "ratio": 0.923
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 12,
+     "total": 13,
+     "ratio": 0.923
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "DateInterval",
+   "enabledFieldCount": 12,
+   "fieldLevelDefaults": {
+    "requiredTrue": 5,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'DateInterval'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "type",
+     "dominantValue": "'DateRange'",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "25",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 9,
+     "total": 12,
+     "ratio": 0.75
+    },
+    {
+     "property": "name",
+     "dominantValue": "'日期区间'",
+     "count": 8,
+     "total": 12,
+     "ratio": 0.667
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 8,
+     "total": 12,
+     "ratio": 0.667
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 8,
+     "total": 12,
+     "ratio": 0.667
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 8,
+     "total": 12,
+     "ratio": 0.667
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 7,
+     "total": 12,
+     "ratio": 0.583
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ODocReceiveComponent",
+   "enabledFieldCount": 12,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isUnique",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "required",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterIsNull",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isReadOnly",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'ODocReceiveComponent'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "widgetType",
+     "dominantValue": "'related'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "'field-hoz'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "'true'",
+     "count": 12,
+     "total": 12,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Mobile",
+   "enabledFieldCount": 7,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 2,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Mobile'",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "verifyCode",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Mobile'",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "unique",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "20",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 6,
+     "total": 7,
+     "ratio": 0.857
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 4,
+     "total": 7,
+     "ratio": 0.571
+    },
+    {
+     "property": "title",
+     "dominantValue": "'联系电话'",
+     "count": 4,
+     "total": 7,
+     "ratio": 0.571
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 7,
+     "ratio": 0.571
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "'field-hoz'",
+     "count": 4,
+     "total": 7,
+     "ratio": 0.571
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ImageComponent",
+   "enabledFieldCount": 7,
+   "fieldLevelDefaults": {
+    "requiredTrue": 5,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'ImageComponent'",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 7,
+     "total": 7,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "onlyPhoto",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "isSingle",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "required",
+     "dominantValue": "'true'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "isReadOnly",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "position",
+     "dominantValue": "''",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "'true'",
+     "count": 5,
+     "total": 7,
+     "ratio": 0.714
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "'field-hoz'",
+     "count": 4,
+     "total": 7,
+     "ratio": 0.571
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "SignatureComponent",
+   "enabledFieldCount": 5,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'SignatureComponent'",
+     "count": 5,
+     "total": 5,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 5,
+     "total": 5,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 5,
+     "total": 5,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 5,
+     "total": 5,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "name",
+     "dominantValue": "'签名/签批'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "signComType",
+     "dominantValue": "'Sign'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "title",
+     "dominantValue": "'签名'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Sign'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "showUploadInfo",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'BIGINT'",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "20",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 5,
+     "ratio": 0.8
+    },
+    {
+     "property": "dataKey",
+     "dominantValue": "'qm'",
+     "count": 3,
+     "total": 5,
+     "ratio": 0.6
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "TimeComponent",
+   "enabledFieldCount": 4,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 2,
+    "hiddenTrue": 2,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'TimeComponent'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'时间'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Time'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "showSeconds",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "'时:分:秒'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "earlyDate",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "12",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "secondStep",
+     "dominantValue": "1",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "format",
+     "dominantValue": "'HH:mm:ss'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "lateDate",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "showMeridian",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "minuteStep",
+     "dominantValue": "1",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "SerialNumber",
+   "enabledFieldCount": 4,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 3,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'SerialNumber'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "begin",
+     "dominantValue": "'1'",
+     "count": 4,
+     "total": 4,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "dateFieldId",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "link",
+     "dominantValue": "'_'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "type",
+     "dominantValue": "'SerialNum'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "cycle",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "dateType",
+     "dominantValue": "'systemdate'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "optionFieldId",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "200",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "format",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "length",
+     "dominantValue": "'4'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 4,
+     "ratio": 0.75
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Task",
+   "enabledFieldCount": 3,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Task'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "formEntity",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联任务'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联任务'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Task'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "formName",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "sformId",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "AttendComponent",
+   "enabledFieldCount": 3,
+   "fieldLevelDefaults": {
+    "requiredTrue": 1,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'AttendComponent'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联考勤'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "attendDateType",
+     "dominantValue": "'lastmonth'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联考勤'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Attend'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Email",
+   "enabledFieldCount": 3,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 1,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "customcheck",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "required",
+     "dominantValue": "'false'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "'false'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "componentKey",
+     "dominantValue": "'Email'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "relateMultiple",
+     "dominantValue": "'false'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "index",
+     "dominantValue": "'0'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "'false'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isMust",
+     "dominantValue": "'false'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "position",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "'true'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'邮箱'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "isReadOnly",
+     "dominantValue": "'false'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "order",
+     "dominantValue": "'0'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'3505780230795930291'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    },
+    {
+     "property": "titleLayout",
+     "dominantValue": "'field-hoz'",
+     "count": 2,
+     "total": 3,
+     "ratio": 0.667
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "City",
+   "enabledFieldCount": 3,
+   "fieldLevelDefaults": {
+    "requiredTrue": 3,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'City'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'城市'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "useLetterIndex",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'City'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "mode",
+     "dominantValue": "'rating'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "typeLen",
+     "dominantValue": "100",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "levelSetting",
+     "dominantValue": "'system'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnType",
+     "dominantValue": "'VARCHAR'",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "isSingle",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    },
+    {
+     "property": "required",
+     "dominantValue": "True",
+     "count": 3,
+     "total": 3,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "IDCard",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'IDCard'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'medium'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "QrAndBarCode",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "barContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "barContentForm",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "barHeightC",
+     "dominantValue": "100",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "barShowLabel",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "barWidthC",
+     "dominantValue": "'auto'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "codeType",
+     "dominantValue": "'qr'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1326513272365154304'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "logoSize",
+     "dominantValue": "'30'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'二维/条形码'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "qrBarSize",
+     "dominantValue": "140",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "qrContentType",
+     "dominantValue": "'customs'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "showTopOperatBtnConfig",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "titleEnabled",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'QrAndBarCode'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "Document",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'Document'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联文档'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联文档'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Document'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ClueComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'ClueComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isLinkCustomer",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联线索'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联线索'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Clue'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "relatedCustomer",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ChanceComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'ChanceComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联商机'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联商机'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Chance'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ActivityComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'ActivityComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联活动'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联活动'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Activity'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "QuoteComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'QuoteComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联报价'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联报价'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Quote'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "CompetitorComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'CompetitorComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "filterQueryParams",
+     "dominantValue": "'{}'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联对手'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "orderContent",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联对手'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Competitor'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "WorkreportComponent",
+   "enabledFieldCount": 2,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [
+    {
+     "property": "componentKey",
+     "dominantValue": "'WorkreportComponent'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "content",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "currentLevel",
+     "dominantValue": "'1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "hasDisplayFormat",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isHideTitle",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "name",
+     "dominantValue": "'关联报告'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "size",
+     "dominantValue": "'large'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAllFormData",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "viewDataDetail",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "groupId",
+     "dominantValue": "'-1'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "title",
+     "dominantValue": "'关联报告'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "type",
+     "dominantValue": "'Report'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "dataCount",
+     "dominantValue": "1",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "columnTypeSwitch",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "placeholder",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "formId",
+     "dominantValue": "'1349164083858038786'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "displayType",
+     "dominantValue": "'line'",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isDefault",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "describe",
+     "dominantValue": "''",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "isAddForRelation",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "disableEdit",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "display",
+     "dominantValue": "True",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "singleRow",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "readOnly",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    },
+    {
+     "property": "required",
+     "dominantValue": "False",
+     "count": 2,
+     "total": 2,
+     "ratio": 1.0
+    }
+   ],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "EmployeeScope",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "EmployeeOrganization",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "RelateBrowser",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "RelateTag",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ComboSelect",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 1,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 1,
+    "avgOptionCount": 4.0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  },
+  {
+   "controlType": "ProgressBar",
+   "enabledFieldCount": 1,
+   "fieldLevelDefaults": {
+    "requiredTrue": 0,
+    "readOnlyTrue": 0,
+    "hiddenTrue": 0,
+    "hasDefaultValue": 0,
+    "optionFieldCount": 0,
+    "avgOptionCount": 0
+   },
+   "dominantPropertyDefaults": [],
+   "verificationLevel": "sample_verified"
+  }
+ ]
+}

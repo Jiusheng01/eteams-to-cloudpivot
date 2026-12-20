@@ -1,0 +1,11 @@
+const out = {};
+out.scripts = Array.from(document.querySelectorAll('script[src]')).map(s => s.src).filter(u => u.includes('eteams') || u.includes('cdn'));
+out.links = Array.from(document.querySelectorAll('link[rel=stylesheet]')).map(l=>l.href).slice(0,10);
+const rows = document.querySelectorAll('table tbody tr');
+out.rowCount = rows.length;
+out.rowHtml = rows[0] ? rows[0].outerHTML.slice(0, 3000) : null;
+out.tableCls = document.querySelector('table') ? document.querySelector('table').className : null;
+out.pagerHtml = (document.querySelector('.ant-pagination, .el-pagination, [class*=pagination], [class*=pager]')||{}).outerHTML?.slice(0,2000);
+out.buttons = Array.from(document.querySelectorAll('button, a')).map(b=>(b.innerText||'').trim()).filter(t=>t && t.length<20).slice(0,80);
+out.vueEls = Array.from(document.querySelectorAll('*')).filter(e=>e.__vue__).slice(0,5).map(e=>e.tagName+'.'+e.className);
+return out;

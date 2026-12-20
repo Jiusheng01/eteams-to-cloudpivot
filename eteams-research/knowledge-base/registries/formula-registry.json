@@ -1,0 +1,3018 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:25:35",
+ "summary": {
+  "formulaFields": 50,
+  "byDesigner": {
+   "new": 44,
+   "old": 6
+  },
+  "deletedFormFormulaFields": 0,
+  "uniqueFormulaIds": 50,
+  "bodyFromApi": 50,
+  "inlineBodyOld": 4,
+  "discovery": "新版布局仅返回 ffExpress/express={name,id} 引用；公式正文通过只读接口 POST /api/excel/formula/detail {formulaId} 获取（响应 resultJson.data.expressSql / expressSqlOld / parameters / returnType）。老版 express 部分内联 formula 正文（4/6），其余同样由该接口补全。"
+ },
+ "api": {
+  "path": "/api/excel/formula/detail",
+  "method": "POST",
+  "request": {
+   "formulaId": "<id>"
+  },
+  "responsePaths": [
+   "resultJson.data.id",
+   "resultJson.data.name",
+   "resultJson.data.expressSql",
+   "resultJson.data.expressSqlOld",
+   "resultJson.data.parameters[]",
+   "resultJson.data.returnType",
+   "resultJson.data.module",
+   "resultJson.data.dataSources"
+  ],
+  "evidence": "evidence/api-calls/a02-formula/probe1/ + details/"
+ },
+ "items": [
+  {
+   "formulaId": "7087664975596424828",
+   "formulaName": "新增公式1776649698742",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1255609040196460545",
+   "formName": "【华】会所业务科目",
+   "fieldId": "1260356216169963523",
+   "fieldName": "报告字号（预）",
+   "fieldCode": "bgzhy",
+   "deleted": false,
+   "formulaBody": "LEFT({华菁会计师事务所业务科目.报告文号（预）},1)",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "LEFT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1260356216169963521",
+     "formId": "1255609040196460545",
+     "title": "报告文号（预）",
+     "properKey": "Select",
+     "module": "biaoge",
+     "name": "报告文号（预）",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "华菁会计师事务所业务科目",
+     "fieldName": "报告文号（预）"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087664975596424828.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1255609040196460545.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237702459883859412",
+   "formulaName": "新增公式1777024554008",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1257851786304274433",
+   "formName": "【华】业务台账",
+   "fieldId": "1261966725751250945",
+   "fieldName": "回款进度",
+   "fieldCode": "hkjd",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账.累计已收款}/{【华】业务台账.实际应收金额}*100",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1258251192484765743",
+     "formId": "1257851786304274433",
+     "title": "累计已收款",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已收款",
+     "parent": null
+    },
+    {
+     "fieldId": "1258251192484765716",
+     "formId": "1257851786304274433",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "累计已收款"
+    },
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "实际应收金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237702459883859412.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1257851786304274433.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237702487556859416",
+   "formulaName": "新增公式1777024862219",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1257851786304274433",
+   "formName": "【华】业务台账",
+   "fieldId": "1258251192484765745",
+   "fieldName": "剩余未收款",
+   "fieldCode": "wsk",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账.实际应收金额}-{【华】业务台账.累计已收款}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1258251192484765716",
+     "formId": "1257851786304274433",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    },
+    {
+     "fieldId": "1258251192484765743",
+     "formId": "1257851786304274433",
+     "title": "累计已收款",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已收款",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "实际应收金额"
+    },
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "累计已收款"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237702487556859416.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1257851786304274433.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7087717318114607399",
+   "formulaName": "新增公式1777173167157",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1257851786304274433",
+   "formName": "【华】业务台账",
+   "fieldId": "1258251192484765746",
+   "fieldName": "剩余未开票",
+   "fieldCode": "wkp",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账.实际应收金额}-{【华】业务台账.累计已开票}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1258251192484765716",
+     "formId": "1257851786304274433",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    },
+    {
+     "fieldId": "1258251192484765744",
+     "formId": "1257851786304274433",
+     "title": "累计已开票",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已开票",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "实际应收金额"
+    },
+    {
+     "formName": "【华】业务台账",
+     "fieldName": "累计已开票"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087717318114607399.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1257851786304274433.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6239559682175668490",
+   "formulaName": "新增公式1795596820245",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1341717199058509863",
+   "formName": "【华】文号管理",
+   "fieldId": "1341730234182656004",
+   "fieldName": "年份",
+   "fieldCode": "nftext",
+   "deleted": false,
+   "formulaBody": "CONCAT('[',YEAR({当前日期}),']')",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "CONCAT",
+    "YEAR"
+   ],
+   "parameters": [
+    {
+     "fieldId": null,
+     "formId": null,
+     "title": "当前日期",
+     "properKey": null,
+     "module": null,
+     "name": "当前日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6239559682175668490.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1341717199058509863.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7089559705262023272",
+   "formulaName": "新增公式1795596982030",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1341717199058509863",
+   "formName": "【华】文号管理",
+   "fieldId": "1341717418104455169",
+   "fieldName": "完整文号",
+   "fieldCode": "wzwh",
+   "deleted": false,
+   "formulaBody": "CONCAT('陕华菁',{主表.报告类型},{主表.年份},{主表.流水号（3位）},{主表.子编号删1},'号')",
+   "formulaBodyOld": "CONCAT('陕华菁',{主表.报告类型},{主表.年份},{主表.流水号（3位）},{主表.子编号},'号')",
+   "returnType": "String",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "CONCAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1341720145240973314",
+     "formId": "1341717199058509863",
+     "title": "报告类型",
+     "properKey": "Select",
+     "module": "biaoge",
+     "name": "报告类型",
+     "parent": null
+    },
+    {
+     "fieldId": "1341730234182656004",
+     "formId": "1341717199058509863",
+     "title": "年份",
+     "properKey": "Text",
+     "module": "biaoge",
+     "name": "年份",
+     "parent": null
+    },
+    {
+     "fieldId": "1341722898474393604",
+     "formId": "1341717199058509863",
+     "title": "流水号（3位）",
+     "properKey": "Text",
+     "module": "biaoge",
+     "name": "流水号（3位）",
+     "parent": null
+    },
+    {
+     "fieldId": "1344313858901237762",
+     "formId": "1341717199058509863",
+     "title": "子编号删1",
+     "properKey": "Text",
+     "module": "biaoge",
+     "name": "子编号删1",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "主表",
+     "fieldName": "报告类型"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "年份"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "流水号（3位）"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "子编号删1"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7089559705262023272.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1341717199058509863.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "1343952501669232640",
+   "formulaName": "新增公式1777024554008",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1343952501802696705",
+   "formName": "【华】业务台账（测试）",
+   "fieldId": "1343952501802696779",
+   "fieldName": "回款进度",
+   "fieldCode": "hkjd",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账（测试）.累计已收款}/{【华】业务台账（测试）.实际应收金额}*100",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1343952501802696739",
+     "formId": "1343952501802696705",
+     "title": "累计已收款",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已收款",
+     "parent": null
+    },
+    {
+     "fieldId": "1343952501802696776",
+     "formId": "1343952501802696705",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "累计已收款"
+    },
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "实际应收金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-1343952501669232640.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1343952501802696705.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "1343952501669232641",
+   "formulaName": "新增公式1777024862219",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1343952501802696705",
+   "formName": "【华】业务台账（测试）",
+   "fieldId": "1343952501802696780",
+   "fieldName": "剩余未收款",
+   "fieldCode": "wsk",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账（测试）.实际应收金额}-{【华】业务台账（测试）.累计已收款}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1343952501802696776",
+     "formId": "1343952501802696705",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    },
+    {
+     "fieldId": "1343952501802696739",
+     "formId": "1343952501802696705",
+     "title": "累计已收款",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已收款",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "实际应收金额"
+    },
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "累计已收款"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-1343952501669232641.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1343952501802696705.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "1343952501669232642",
+   "formulaName": "新增公式1777173167157",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "1343952501802696705",
+   "formName": "【华】业务台账（测试）",
+   "fieldId": "1343952501802696781",
+   "fieldName": "剩余未开票",
+   "fieldCode": "wkp",
+   "deleted": false,
+   "formulaBody": "{【华】业务台账（测试）.实际应收金额}-{【华】业务台账（测试）.累计已开票}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1343952501802696776",
+     "formId": "1343952501802696705",
+     "title": "实际应收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "实际应收金额",
+     "parent": null
+    },
+    {
+     "fieldId": "1343952501802696738",
+     "formId": "1343952501802696705",
+     "title": "累计已开票",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "累计已开票",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "实际应收金额"
+    },
+    {
+     "formName": "【华】业务台账（测试）",
+     "fieldName": "累计已开票"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-1343952501669232642.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/1343952501802696705.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7080428606397998850",
+   "formulaName": "新增公式1704286026894",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "926507209915850754",
+   "fieldName": "总核收金额",
+   "fieldCode": "zhsje111",
+   "deleted": false,
+   "formulaBody": "SUM({月提成上报审批表.核收金额})",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "SUM"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269011",
+     "formId": "925789563693268992",
+     "title": "核收金额",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "核收金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "核收金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7080428606397998850.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6238593321309259468",
+   "formulaName": "新增公式1785933182808",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "1300228910159650817",
+   "fieldName": "本月总提成（自动计算）",
+   "fieldCode": "bytczje",
+   "deleted": false,
+   "formulaBody": "SUM({当月台账.申请提成})+{主表.效能奖励}+{主表.团队奖励}+{主表.代理记账}-{主表.退费扣减}-{主表.效能扣减}-{主表.团队扣减}-{主表.其他扣减}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "SUM"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269026",
+     "formId": "925789563693268992",
+     "title": "申请提成",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "申请提成",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589186",
+     "formId": "925789563693268992",
+     "title": "效能奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589187",
+     "formId": "925789563693268992",
+     "title": "团队奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589188",
+     "formId": "925789563693268992",
+     "title": "代理记账",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "代理记账",
+     "parent": null
+    },
+    {
+     "fieldId": "1332082844181708801",
+     "formId": "925789563693268992",
+     "title": "退费扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "退费扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806658",
+     "formId": "925789563693268992",
+     "title": "效能扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806657",
+     "formId": "925789563693268992",
+     "title": "团队扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806659",
+     "formId": "925789563693268992",
+     "title": "其他扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "其他扣减",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当月台账",
+     "fieldName": "申请提成"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "效能奖励"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "团队奖励"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "代理记账"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "退费扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "效能扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "团队扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "其他扣减"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6238593321309259468.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7088943389314381895",
+   "formulaName": "新增公式1789433867115",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "932068256136224769",
+   "fieldName": "审核确认总提成金额",
+   "fieldCode": "qrtcje",
+   "deleted": false,
+   "formulaBody": "SUM({当月台账.审核确认提成})",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "SUM"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1315264014236524545",
+     "formId": "925789563693268992",
+     "title": "审核确认提成",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "审核确认提成",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当月台账",
+     "fieldName": "审核确认提成"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7088943389314381895.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6239335080359788886",
+   "formulaName": "新增公式1793350690299",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "1332082844181708804",
+   "fieldName": "审核确认合计金额",
+   "fieldCode": "shqrhjje",
+   "deleted": false,
+   "formulaBody": "SUM({当月台账.审核确认提成})+{主表.团队奖励}+{主表.代理记账}+{主表.效能奖励}-{主表.团队扣减}-{主表.退费扣减}-{主表.效能扣减}-{主表.其他扣减}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [
+    "SUM"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1315264014236524545",
+     "formId": "925789563693268992",
+     "title": "审核确认提成",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "审核确认提成",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589187",
+     "formId": "925789563693268992",
+     "title": "团队奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589188",
+     "formId": "925789563693268992",
+     "title": "代理记账",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "代理记账",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589186",
+     "formId": "925789563693268992",
+     "title": "效能奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806657",
+     "formId": "925789563693268992",
+     "title": "团队扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "1332082844181708801",
+     "formId": "925789563693268992",
+     "title": "退费扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "退费扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806658",
+     "formId": "925789563693268992",
+     "title": "效能扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806659",
+     "formId": "925789563693268992",
+     "title": "其他扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "其他扣减",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当月台账",
+     "fieldName": "审核确认提成"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "团队奖励"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "代理记账"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "效能奖励"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "团队扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "退费扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "效能扣减"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "其他扣减"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6239335080359788886.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079875218016976023",
+   "formulaName": "新增公式1697649514526",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "925789563693269020",
+   "fieldName": "逾期续费天数",
+   "fieldCode": "yqxfts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({月提成上报审批表.签约日期},{月提成上报审批表.合同提交日期})-30",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269005",
+     "formId": "925789563693268992",
+     "title": "签约日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "签约日期",
+     "parent": null
+    },
+    {
+     "fieldId": "925789563693269003",
+     "formId": "925789563693268992",
+     "title": "合同提交日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "合同提交日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "签约日期"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "合同提交日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079875218016976023.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079875218017576025",
+   "formulaName": "新增公式1697649934371",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "925789563693269021",
+   "fieldName": "逾期扣费",
+   "fieldCode": "yqkf",
+   "deleted": false,
+   "formulaBody": "IF({月提成上报审批表.逾期续费天数}<0,0,{月提成上报审批表.逾期续费天数}*{月提成上报审批表.应提成金额}/100)",
+   "formulaBodyOld": "IF({月提成上报审批表.逾期续费天数}<0,0,{月提成上报审批表.逾期续费天数}*{月提成上报审批表.提成金额}/100)",
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269020",
+     "formId": "925789563693268992",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "925789563693269020",
+     "formId": "925789563693268992",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "925789563693269019",
+     "formId": "925789563693268992",
+     "title": "应提成金额",
+     "properKey": "Monitor",
+     "module": "biaoge",
+     "name": "应提成金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "应提成金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079875218017576025.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079875218017676027",
+   "formulaName": "新增公式1697649978300",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "925789563693269022",
+   "fieldName": "认款逾期天数",
+   "fieldCode": "rkyqts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({月提成上报审批表.到款日期},{月提成上报审批表.认款日期})-5",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269007",
+     "formId": "925789563693268992",
+     "title": "到款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "到款日期",
+     "parent": null
+    },
+    {
+     "fieldId": "925789563693269008",
+     "formId": "925789563693268992",
+     "title": "认款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "认款日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "到款日期"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "认款日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079875218017676027.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079875218017776029",
+   "formulaName": "新增公式1697650181874",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "925789563693269023",
+   "fieldName": "认款扣费",
+   "fieldCode": "rkkf",
+   "deleted": false,
+   "formulaBody": "IF({月提成上报审批表.认款逾期天数}<0,0,{月提成上报审批表.认款逾期天数}*1)",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "925789563693269022",
+     "formId": "925789563693268992",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    },
+    {
+     "fieldId": "925789563693269022",
+     "formId": "925789563693268992",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "认款逾期天数"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "认款逾期天数"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079875218017776029.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7088593356999654878",
+   "formulaName": "新增公式1785933547208",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "925789563693269026",
+   "fieldName": "申请提成",
+   "fieldCode": "qrtc",
+   "deleted": false,
+   "formulaBody": "{月提成上报审批表.实际提成}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "925789563693269024",
+     "formId": "925789563693268992",
+     "title": "实际提成",
+     "properKey": "Monitor",
+     "module": "biaoge",
+     "name": "实际提成",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "实际提成"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7088593356999654878.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6238945842245957791",
+   "formulaName": "新增公式1789458409136",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "1315264014236524545",
+   "fieldName": "审核确认提成",
+   "fieldCode": "shqrtc",
+   "deleted": false,
+   "formulaBody": "{当月台账.申请提成}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "925789563693269026",
+     "formId": "925789563693268992",
+     "title": "申请提成",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "申请提成",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当月台账",
+     "fieldName": "申请提成"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6238945842245957791.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6238593675707059479",
+   "formulaName": "新增公式1785935682303",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "1300239647469355010",
+   "fieldName": "自动系数",
+   "fieldCode": "zdxs",
+   "deleted": false,
+   "formulaBody": "0.1\n",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "formdatareport",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [],
+   "fieldRefsInBody": [],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6238593675707059479.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7080417657265498553",
+   "formulaName": "新增公式1704176548131",
+   "designer": "new",
+   "module": "biaoge",
+   "formId": "925789563693268992",
+   "formName": "月提成上报审批表",
+   "fieldId": "949086892452741123",
+   "fieldName": "绩效得分（元）",
+   "fieldCode": "jxdf",
+   "deleted": false,
+   "formulaBody": "{月提成上报审批表.效能奖励}+{月提成上报审批表.团队奖励}+{月提成上报审批表.代理记账}-{月提成上报审批表.效能扣减}-{月提成上报审批表.团队扣减}-{月提成上报审批表.其他扣减}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "949084899386589186",
+     "formId": "925789563693268992",
+     "title": "效能奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589187",
+     "formId": "925789563693268992",
+     "title": "团队奖励",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队奖励",
+     "parent": null
+    },
+    {
+     "fieldId": "949084899386589188",
+     "formId": "925789563693268992",
+     "title": "代理记账",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "代理记账",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806658",
+     "formId": "925789563693268992",
+     "title": "效能扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "效能扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806657",
+     "formId": "925789563693268992",
+     "title": "团队扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "团队扣减",
+     "parent": null
+    },
+    {
+     "fieldId": "949085316004806659",
+     "formId": "925789563693268992",
+     "title": "其他扣减",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "其他扣减",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "效能奖励"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "团队奖励"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "代理记账"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "效能扣减"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "团队扣减"
+    },
+    {
+     "formName": "月提成上报审批表",
+     "fieldName": "其他扣减"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7080417657265498553.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/biaoge/925789563693268992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237374899572274994",
+   "formulaName": "新增公式1773748962659",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1240798099043319894",
+   "formName": "【华】费用申请单",
+   "fieldId": "1240833738699694080",
+   "fieldName": "支付客户名称",
+   "fieldCode": "zfdxmc",
+   "deleted": false,
+   "formulaBody": "CONCAT({【华】费用申请单.支付对象（人）},{【华】费用申请单.支付客户})",
+   "formulaBodyOld": "CONCAT({【华】费用申请单.支付对象（人）},{【华】费用申请单.支付公司})",
+   "returnType": "String",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "CONCAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1240832394198769666",
+     "formId": "1240798099043319894",
+     "title": "支付对象（人）",
+     "properKey": "Employee",
+     "module": "workflow",
+     "name": "支付对象（人）",
+     "parent": null
+    },
+    {
+     "fieldId": "1240832394198769665",
+     "formId": "1240798099043319894",
+     "title": "支付客户",
+     "properKey": "CustomerComponent",
+     "module": "workflow",
+     "name": "支付客户",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】费用申请单",
+     "fieldName": "支付对象（人）"
+    },
+    {
+     "formName": "【华】费用申请单",
+     "fieldName": "支付客户"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237374899572274994.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1240798099043319894.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237210562460933342",
+   "formulaName": "新增公式1772105613886",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1240837986363613186",
+   "formName": "华菁日常办公费用审批单",
+   "fieldId": "1240839919145910274",
+   "fieldName": "小计",
+   "fieldCode": "xj",
+   "deleted": false,
+   "formulaBody": "{华菁日常办公费用审批单.单价}*{华菁日常办公费用审批单.数量}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1240839206218227715",
+     "formId": "1240837986363613186",
+     "title": "单价",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "单价",
+     "parent": null
+    },
+    {
+     "fieldId": "1240839206218227716",
+     "formId": "1240837986363613186",
+     "title": "数量",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "数量",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "华菁日常办公费用审批单",
+     "fieldName": "单价"
+    },
+    {
+     "formName": "华菁日常办公费用审批单",
+     "fieldName": "数量"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237210562460933342.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1240837986363613186.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237211040338433344",
+   "formulaName": "新增公式1772110212265",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1240853293536944129",
+   "formName": "【华】工资审批表",
+   "fieldId": "1240853912110751747",
+   "fieldName": "支付年月",
+   "fieldCode": "zfny",
+   "deleted": false,
+   "formulaBody": "DATEADD({系统参数.当前日期},'-1','M')",
+   "formulaBodyOld": null,
+   "returnType": "Date",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEADD"
+   ],
+   "parameters": [
+    {
+     "fieldId": null,
+     "formId": "",
+     "title": "当前日期",
+     "properKey": null,
+     "module": null,
+     "name": "当前日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "系统参数",
+     "fieldName": "当前日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237211040338433344.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1240853293536944129.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7087555006436987089",
+   "formulaName": "新增公式1775550021535",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1255613670267789351",
+   "formName": "业务约定书",
+   "fieldId": "1255632890336886788",
+   "fieldName": "预计工作（天）",
+   "fieldCode": "yjgzzqt",
+   "deleted": false,
+   "formulaBody": "DAYS({业务约定书.预计我方完成日期},{业务约定书.预计甲方提交资料日期})",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DAYS"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1255632890336886787",
+     "formId": "1255613670267789351",
+     "title": "预计我方完成日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "预计我方完成日期",
+     "parent": null
+    },
+    {
+     "fieldId": "1255632890336886786",
+     "formId": "1255613670267789351",
+     "title": "预计甲方提交资料日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "预计甲方提交资料日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "业务约定书",
+     "fieldName": "预计我方完成日期"
+    },
+    {
+     "formName": "业务约定书",
+     "fieldName": "预计甲方提交资料日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087555006436987089.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1255613670267789351.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237555155237878693",
+   "formulaName": "新增公式1775551534383",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1255613670267789351",
+   "formName": "业务约定书",
+   "fieldId": "1255640019813392385",
+   "fieldName": "预付款占比",
+   "fieldCode": "skzb",
+   "deleted": false,
+   "formulaBody": "{业务约定书.预付款}/{业务约定书.合同金额（元）}*100",
+   "formulaBodyOld": "{业务约定书.首款}/{业务约定书.预计总金额（元）}*100",
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1255636085706752002",
+     "formId": "1255613670267789351",
+     "title": "预付款",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "预付款",
+     "parent": null
+    },
+    {
+     "fieldId": "1255634938900152322",
+     "formId": "1255613670267789351",
+     "title": "合同金额（元）",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "合同金额（元）",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "业务约定书",
+     "fieldName": "预付款"
+    },
+    {
+     "formName": "业务约定书",
+     "fieldName": "合同金额（元）"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237555155237878693.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1255613670267789351.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7087555163348887111",
+   "formulaName": "新增公式1775551617484",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1255613670267789351",
+   "formName": "业务约定书",
+   "fieldId": "1255640019813392387",
+   "fieldName": "尾款占比",
+   "fieldCode": "wkzb",
+   "deleted": false,
+   "formulaBody": "{业务约定书.尾款}/{业务约定书.合同金额（元）}*100",
+   "formulaBodyOld": "{业务约定书.尾款}/{业务约定书.预计总金额（元）}*100",
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1255640019813392386",
+     "formId": "1255613670267789351",
+     "title": "尾款",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "尾款",
+     "parent": null
+    },
+    {
+     "fieldId": "1255634938900152322",
+     "formId": "1255613670267789351",
+     "title": "合同金额（元）",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "合同金额（元）",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "业务约定书",
+     "fieldName": "尾款"
+    },
+    {
+     "formName": "业务约定书",
+     "fieldName": "合同金额（元）"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087555163348887111.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1255613670267789351.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7087717549149807403",
+   "formulaName": "新增公式1777175470922",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1257455489576574992",
+   "formName": "立项申请单",
+   "fieldId": "1262614617189949442",
+   "fieldName": "拼音缩写检索码",
+   "fieldCode": "pysxjsm",
+   "deleted": false,
+   "formulaBody": "LEFT({立项申请单.客户拼音首字母},6)",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "LEFT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1262614617189949441",
+     "formId": "1257455489576574992",
+     "title": "客户拼音首字母",
+     "properKey": "Text",
+     "module": "workflow",
+     "name": "客户拼音首字母",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "立项申请单",
+     "fieldName": "客户拼音首字母"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087717549149807403.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1257455489576574992.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237598249809456706",
+   "formulaName": "新增公式1775982443414",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1257465707492925442",
+   "formName": "【华】执业通知书",
+   "fieldId": "1257486778408116230",
+   "fieldName": "服务天数",
+   "fieldCode": "futs",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({【华】执业通知书.开始执行日期},{【华】执业通知书.执行结束日期},'D')",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1257486778408116228",
+     "formId": "1257465707492925442",
+     "title": "开始执行日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "开始执行日期",
+     "parent": null
+    },
+    {
+     "fieldId": "1257486778408116229",
+     "formId": "1257465707492925442",
+     "title": "执行结束日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "执行结束日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】执业通知书",
+     "fieldName": "开始执行日期"
+    },
+    {
+     "formName": "【华】执业通知书",
+     "fieldName": "执行结束日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237598249809456706.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1257465707492925442.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237726027280512809",
+   "formulaName": "新增公式1777260216585",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1262944582431776788",
+   "formName": "【华】出差审批单",
+   "fieldId": "1262973912795586564",
+   "fieldName": "天数",
+   "fieldCode": "ts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({出差审批单.计划出发日期},{出差审批单.计划返程日期},'D')+1",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1262973912795586560",
+     "formId": "1262944582431776788",
+     "title": "计划出发日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "计划出发日期",
+     "parent": null
+    },
+    {
+     "fieldId": "1262973912795586563",
+     "formId": "1262944582431776788",
+     "title": "计划返程日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "计划返程日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "出差审批单",
+     "fieldName": "计划出发日期"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "计划返程日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237726027280512809.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1262944582431776788.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7087726093881607547",
+   "formulaName": "新增公式1777260842272",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1262944582431776788",
+   "formName": "【华】出差审批单",
+   "fieldId": "1262981025320148996",
+   "fieldName": "小计",
+   "fieldCode": "xj",
+   "deleted": false,
+   "formulaBody": "{出差审批单.交通(往返)}+({出差审批单.住宿}*({出差审批单.天数}-1))+({出差审批单.餐食}+{出差审批单.日补贴})*{出差审批单.人数}*{出差审批单.天数}",
+   "formulaBodyOld": "{出差审批单.交通}+({出差审批单.住宿}*({出差审批单.天数}-1))+({出差审批单.餐食}+{出差审批单.日补贴})*{出差审批单.人数}*{出差审批单.天数}",
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1262979607880278020",
+     "formId": "1262944582431776788",
+     "title": "交通(往返)",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "交通(往返)",
+     "parent": null
+    },
+    {
+     "fieldId": "1262981025320148993",
+     "formId": "1262944582431776788",
+     "title": "住宿",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "住宿",
+     "parent": null
+    },
+    {
+     "fieldId": "1262973912795586564",
+     "formId": "1262944582431776788",
+     "title": "天数",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "天数",
+     "parent": null
+    },
+    {
+     "fieldId": "1262981025320148994",
+     "formId": "1262944582431776788",
+     "title": "餐食",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "餐食",
+     "parent": null
+    },
+    {
+     "fieldId": "1262981025320148995",
+     "formId": "1262944582431776788",
+     "title": "日补贴",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "日补贴",
+     "parent": null
+    },
+    {
+     "fieldId": "1262979607880278017",
+     "formId": "1262944582431776788",
+     "title": "人数",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "人数",
+     "parent": null
+    },
+    {
+     "fieldId": "1262973912795586564",
+     "formId": "1262944582431776788",
+     "title": "天数",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "天数",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "出差审批单",
+     "fieldName": "住宿"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "天数"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "餐食"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "日补贴"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "人数"
+    },
+    {
+     "formName": "出差审批单",
+     "fieldName": "天数"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7087726093881607547.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1262944582431776788.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237917637363900869",
+   "formulaName": "新增公式1779176336865",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1263017721421643794",
+   "formName": "【华】出差报销单",
+   "fieldId": "1263020508997394433",
+   "fieldName": "小计(元)",
+   "fieldCode": "xj",
+   "deleted": false,
+   "formulaBody": "{【华】出差报销单.交通(元)}+{【华】出差报销单.住宿(元)}+({【华】出差报销单.日补贴(元)}+{【华】出差报销单.餐食(元)})*{【华】出差报销单.天数}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1263020508983713793",
+     "formId": "1263017721421643794",
+     "title": "交通(元)",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "交通(元)",
+     "parent": null
+    },
+    {
+     "fieldId": "1263020508983713794",
+     "formId": "1263017721421643794",
+     "title": "住宿(元)",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "住宿(元)",
+     "parent": null
+    },
+    {
+     "fieldId": "1263020508983713796",
+     "formId": "1263017721421643794",
+     "title": "日补贴(元)",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "日补贴(元)",
+     "parent": null
+    },
+    {
+     "fieldId": "1263020508983713795",
+     "formId": "1263017721421643794",
+     "title": "餐食(元)",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "餐食(元)",
+     "parent": null
+    },
+    {
+     "fieldId": "1263020508983713792",
+     "formId": "1263017721421643794",
+     "title": "天数",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "天数",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】出差报销单",
+     "fieldName": "天数"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237917637363900869.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1263017721421643794.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6237727297065112836",
+   "formulaName": "新增公式1777272931380",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1263017721421643794",
+   "formName": "【华】出差报销单",
+   "fieldId": "1263029429619302404",
+   "fieldName": "合计报销金额",
+   "fieldCode": "hjbxje",
+   "deleted": false,
+   "formulaBody": "SUM({【华】出差报销单.报销金额})",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "SUM"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1263028772425293828",
+     "formId": "1263017721421643794",
+     "title": "报销金额",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "报销金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "【华】出差报销单",
+     "fieldName": "报销金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6237727297065112836.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1263017721421643794.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7089159756731351927",
+   "formulaName": "新增公式1791597507209",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1324185404537339952",
+   "formName": "合同审批单（翻新）",
+   "fieldId": "1324556888989499394",
+   "fieldName": "应收金额",
+   "fieldCode": "ysje",
+   "deleted": false,
+   "formulaBody": "{主表.定价金额}+{主表.中介价格}+{主表.终端客户定价}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1324555871124193283",
+     "formId": "1324185404537339952",
+     "title": "定价金额",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "定价金额",
+     "parent": null
+    },
+    {
+     "fieldId": "1324555871124193284",
+     "formId": "1324185404537339952",
+     "title": "中介价格",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "中介价格",
+     "parent": null
+    },
+    {
+     "fieldId": "1324555871124193285",
+     "formId": "1324185404537339952",
+     "title": "终端客户定价",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": "终端客户定价",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "主表",
+     "fieldName": "定价金额"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "中介价格"
+    },
+    {
+     "formName": "主表",
+     "fieldName": "终端客户定价"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7089159756731351927.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1324185404537339952.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7089274455133854453",
+   "formulaName": "新增公式1792744531805",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1324185404537339952",
+   "formName": "合同审批单（翻新）",
+   "fieldId": "1329483431357693952",
+   "fieldName": "合同截止日期",
+   "fieldCode": "htjzrq",
+   "deleted": false,
+   "formulaBody": "{主表.到期日期}",
+   "formulaBodyOld": null,
+   "returnType": "Date",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "1324254166950658052",
+     "formId": "1324185404537339952",
+     "title": "到期日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": "到期日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "主表",
+     "fieldName": "到期日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7089274455133854453.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1324185404537339952.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6239611803951569405",
+   "formulaName": "新增公式1796118013104",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "1343495096316158014",
+   "formName": "报告审签表修改测试",
+   "fieldId": "1343969565607026689",
+   "fieldName": "正式报告编号",
+   "fieldCode": "zsbgbh44",
+   "deleted": false,
+   "formulaBody": "IF({主表.取号方式} == {主表.取号方式.领取新文号}, {主表.正式报告编号(新)}, {主表.正式报告编号(旧)})",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1343496062711816193",
+     "formId": "1343495096316158014",
+     "title": "取号方式",
+     "properKey": "RadioBox",
+     "module": "workflow",
+     "name": "取号方式",
+     "parent": null
+    },
+    {
+     "fieldId": null,
+     "formId": null,
+     "title": "领取新文号",
+     "properKey": "RadioBox",
+     "module": "workflow",
+     "name": "领取新文号",
+     "parent": ""
+    },
+    {
+     "fieldId": "1343500911629172740",
+     "formId": "1343495096316158014",
+     "title": "正式报告编号(新)",
+     "properKey": "Text",
+     "module": "workflow",
+     "name": "正式报告编号(新)",
+     "parent": null
+    },
+    {
+     "fieldId": "1343957616993370112",
+     "formId": "1343495096316158014",
+     "title": "正式报告编号(旧)",
+     "properKey": "Text",
+     "module": "workflow",
+     "name": "正式报告编号(旧)",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "主表",
+     "fieldName": "取号方式"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6239611803951569405.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1343495096316158014.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6225812875040666856",
+   "formulaName": "地址合并",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "1622678715168511432",
+   "formName": "收款登记单",
+   "fieldId": "4745805645863111980",
+   "fieldName": "地址编号（合）",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "CONCAT({当前数据.地址编号（新）},{当前数据.地址编号（原）})",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [
+    "CONCAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "3505450163306181210",
+     "formId": "",
+     "title": "地址编号（新）",
+     "properKey": "Text",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    },
+    {
+     "fieldId": "3505450163306181211",
+     "formId": "",
+     "title": "地址编号（原）",
+     "properKey": "Text",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "地址编号（新）"
+    },
+    {
+     "formName": "当前数据",
+     "fieldName": "地址编号（原）"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6225812875040666856.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1622678715168511432.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6225847098210271314",
+   "formulaName": "1",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "1625846834398513438",
+   "formName": "合同审批单（测试）",
+   "fieldId": "1475847076446030705",
+   "fieldName": "文本输入框",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "{当前数据.地址编号（新）}",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "3505846840199770135",
+     "formId": "3155597513032468371",
+     "title": "地址编号（新）",
+     "properKey": "FormComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "地址编号（新）"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6225847098210271314.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/1625846834398513438.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7076547457757747408",
+   "formulaName": "日期显示",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "3505780230795930291",
+   "formName": "合同流转",
+   "fieldId": "3505821745600362204",
+   "fieldName": "合同起始日期",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "DATEFORMAT({当前数据.起始日期},'yyyy年MM月dd日')",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [
+    "DATEFORMAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "4745780348224994972",
+     "formId": "",
+     "title": "起始日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "起始日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": true,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7076547457757747408.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/3505780230795930291.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7076547477062347409",
+   "formulaName": "日期显示",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "3505780230795930291",
+   "formName": "合同流转",
+   "fieldId": "3505821745600362205",
+   "fieldName": "合同截止时间",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "DATEFORMAT({当前数据.截止日期},'yyyy年MM月dd日')",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [
+    "DATEFORMAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "4745780385346694973",
+     "formId": "",
+     "title": "截止日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "截止日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": true,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7076547477062347409.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/3505780230795930291.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6226553998569023070",
+   "formulaName": "日期显示",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "3505780230795930291",
+   "formName": "合同流转",
+   "fieldId": "3505821764311062225",
+   "fieldName": "合同签订日期",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "DATEFORMAT({当前数据.签订日期},'yyyy年MM月dd日')",
+   "formulaBodyOld": null,
+   "returnType": "String",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [
+    "DATEFORMAT"
+   ],
+   "parameters": [
+    {
+     "fieldId": "1475814519737843076",
+     "formId": "",
+     "title": "签订日期",
+     "properKey": "DateComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "签订日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": true,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6226553998569023070.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/3505780230795930291.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6231022346635210118",
+   "formulaName": "111",
+   "designer": "old",
+   "module": "workflow",
+   "formId": "798762169432637464",
+   "formName": "退款与业务支出申请表",
+   "fieldId": "975058048448045058",
+   "fieldName": "更新后已收款金额",
+   "fieldCode": null,
+   "deleted": false,
+   "formulaBody": "{当前数据.原已收金额}-{当前数据.退款/支出金额}",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": null,
+   "isDelete": 0,
+   "functions": [],
+   "parameters": [
+    {
+     "fieldId": "975058048448045057",
+     "formId": "",
+     "title": "原已收金额",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    },
+    {
+     "fieldId": "798825502885044227",
+     "formId": "",
+     "title": "退款/支出金额",
+     "properKey": "NumberComponent",
+     "module": "workflow",
+     "name": null,
+     "parent": "当前数据"
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "当前数据",
+     "fieldName": "原已收金额"
+    },
+    {
+     "formName": "当前数据",
+     "fieldName": "退款/支出金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": true,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6231022346635210118.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/798762169432637464.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079765128626568847",
+   "formulaName": "新增公式1697649514526",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061260080865281",
+   "formName": "提成上报",
+   "fieldId": "921061260080865310",
+   "fieldName": "逾期续费天数",
+   "fieldCode": "yqxfts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({9月提成表统计.合同提交日期},{9月提成表统计.签约},['D'])-30",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061260080865292",
+     "formId": "921061260080865281",
+     "title": "合同提交日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "合同提交日期",
+     "parent": null
+    },
+    {
+     "fieldId": "921061260080865294",
+     "formId": "921061260080865281",
+     "title": "签约",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "签约",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "合同提交日期"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "签约"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079765128626568847.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061260080865281.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079765128626968849",
+   "formulaName": "新增公式1697649934371",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061260080865281",
+   "formName": "提成上报",
+   "fieldId": "921061260080865311",
+   "fieldName": "逾期扣费",
+   "fieldCode": "yqkf",
+   "deleted": false,
+   "formulaBody": "IF({9月提成表统计.逾期续费天数}<0,0,{9月提成表统计.逾期续费天数}*{9月提成表统计.提成金额}/100)",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061260080865310",
+     "formId": "921061260080865281",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061260080865310",
+     "formId": "921061260080865281",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061260080865309",
+     "formId": "921061260080865281",
+     "title": "提成金额",
+     "properKey": "Monitor",
+     "module": "biaoge",
+     "name": "提成金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "提成金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079765128626968849.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061260080865281.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079765128627168851",
+   "formulaName": "新增公式1697649978300",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061260080865281",
+   "formName": "提成上报",
+   "fieldId": "921061260080865312",
+   "fieldName": "认款逾期天数",
+   "fieldCode": "rkyqts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({9月提成表统计.认款日期},{9月提成表统计.到款日期},['D'])-5",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061260080865297",
+     "formId": "921061260080865281",
+     "title": "认款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "认款日期",
+     "parent": null
+    },
+    {
+     "fieldId": "921061260080865296",
+     "formId": "921061260080865281",
+     "title": "到款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "到款日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款日期"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "到款日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079765128627168851.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061260080865281.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "7079765128627368853",
+   "formulaName": "新增公式1697650181874",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061260080865281",
+   "formName": "提成上报",
+   "fieldId": "921061260080865313",
+   "fieldName": "认款扣费",
+   "fieldCode": "rkkf",
+   "deleted": false,
+   "formulaBody": "IF({9月提成表统计.认款逾期天数}<0,0,{9月提成表统计.认款逾期天数}*1)",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061260080865312",
+     "formId": "921061260080865281",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061260080865312",
+     "formId": "921061260080865281",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款逾期天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款逾期天数"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-7079765128627368853.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061260080865281.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6229765134795845642",
+   "formulaName": "新增公式1697649514526",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061522117345280",
+   "formName": "提成上报审批表",
+   "fieldId": "921061522117345309",
+   "fieldName": "逾期续费天数",
+   "fieldCode": "yqxfts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({9月提成表统计.合同提交日期},{9月提成表统计.签约},['D'])-30",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061522117345291",
+     "formId": "921061522117345280",
+     "title": "合同提交日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "合同提交日期",
+     "parent": null
+    },
+    {
+     "fieldId": "921061522117345293",
+     "formId": "921061522117345280",
+     "title": "签约",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "签约",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "合同提交日期"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "签约"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6229765134795845642.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061522117345280.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6229765134796145644",
+   "formulaName": "新增公式1697649934371",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061522117345280",
+   "formName": "提成上报审批表",
+   "fieldId": "921061522117345310",
+   "fieldName": "逾期扣费",
+   "fieldCode": "yqkf",
+   "deleted": false,
+   "formulaBody": "IF({9月提成表统计.逾期续费天数}<0,0,{9月提成表统计.逾期续费天数}*{9月提成表统计.提成金额}/100)",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061522117345309",
+     "formId": "921061522117345280",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061522117345309",
+     "formId": "921061522117345280",
+     "title": "逾期续费天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "逾期续费天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061522117345308",
+     "formId": "921061522117345280",
+     "title": "提成金额",
+     "properKey": "Monitor",
+     "module": "biaoge",
+     "name": "提成金额",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "逾期续费天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "提成金额"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6229765134796145644.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061522117345280.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6229765134796245646",
+   "formulaName": "新增公式1697649978300",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061522117345280",
+   "formName": "提成上报审批表",
+   "fieldId": "921061522117345311",
+   "fieldName": "认款逾期天数",
+   "fieldCode": "rkyqts",
+   "deleted": false,
+   "formulaBody": "DATEDIFF({9月提成表统计.认款日期},{9月提成表统计.到款日期},['D'])-5",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "DATEDIFF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061522117345296",
+     "formId": "921061522117345280",
+     "title": "认款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "认款日期",
+     "parent": null
+    },
+    {
+     "fieldId": "921061522117345295",
+     "formId": "921061522117345280",
+     "title": "到款日期",
+     "properKey": "DateComponent",
+     "module": "biaoge",
+     "name": "到款日期",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款日期"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "到款日期"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6229765134796245646.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061522117345280.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  },
+  {
+   "formulaId": "6229765134796345648",
+   "formulaName": "新增公式1697650181874",
+   "designer": "new",
+   "module": "workflow",
+   "formId": "921061522117345280",
+   "formName": "提成上报审批表",
+   "fieldId": "921061522117345312",
+   "fieldName": "认款扣费",
+   "fieldCode": "rkkf",
+   "deleted": false,
+   "formulaBody": "IF({9月提成表统计.认款逾期天数}<0,0,{9月提成表统计.认款逾期天数}*1)",
+   "formulaBodyOld": null,
+   "returnType": "Number",
+   "formulaModule": "workflow",
+   "isDelete": 0,
+   "functions": [
+    "IF"
+   ],
+   "parameters": [
+    {
+     "fieldId": "921061522117345311",
+     "formId": "921061522117345280",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    },
+    {
+     "fieldId": "921061522117345311",
+     "formId": "921061522117345280",
+     "title": "认款逾期天数",
+     "properKey": "NumberComponent",
+     "module": "biaoge",
+     "name": "认款逾期天数",
+     "parent": null
+    }
+   ],
+   "fieldRefsInBody": [
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款逾期天数"
+    },
+    {
+     "formName": "9月提成表统计",
+     "fieldName": "认款逾期天数"
+    }
+   ],
+   "hasBodyFromApi": true,
+   "inlineFormulaTextAvailable": false,
+   "apiSource": "POST /api/excel/formula/detail {formulaId}",
+   "rawFile": "evidence/api-calls/a02-formula/details/fd-6229765134796345648.json",
+   "evidenceFile": "../eteams-form-export/normalized/forms/workflow/921061522117345280.json",
+   "verificationLevel": "api_verified",
+   "knownLimits": []
+  }
+ ]
+}

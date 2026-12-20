@@ -1,0 +1,92 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:47:50",
+ "summary": {
+  "principle": "仅研究配置引用结构，不采集组织/人员/权限明细（不写姓名、不写完整部门树、不写用户列表）",
+  "workflowFieldPermissionVerified": 241,
+  "operatorRuleTypesVerified": 11
+ },
+ "referenceStructures": {
+  "workflowNodeFieldPermission": {
+   "api": "POST /api/bs/workflow/pathdef/bridgeform/getFieldPermissionViewDataById",
+   "refs": [
+    "formId",
+    "permissionId",
+    "allFieldIds[]",
+    "writeFieldIds[]",
+    "readFieldIds[]",
+    "disabledWriteFieldIds[]",
+    "defaultPropFieldIds[]"
+   ],
+   "verification": "api_verified",
+   "note": "仅字段 ID 引用；不涉及人员明细"
+  },
+  "workflowParticipantRefs": {
+   "api": "getGroupList / getOperatorGroupList(paramGroupId)",
+   "refs": [
+    "groupType（指定人/指定部门(属于)/指定群组(属于)/指定岗位/指定职级/流程发起人/上级逐级审批/表单字段(人员)/所有人）",
+    "部门/群组/岗位/职级以 ID 引用",
+    "orSignType/orSignNum"
+   ],
+   "verification": "api_verified",
+   "note": "交付物已脱敏个人姓名/人员ID，仅保留类型与计数"
+  },
+  "workflowLaunchPermission": {
+   "evidence": "api-catalog.json getPathListFrameInfo/getUserPathPermission",
+   "verification": "static_verified",
+   "note": "流程列表权限接口路径见前端静态；未采集明细"
+  },
+  "formAuthStatic": {
+   "staticApis": [
+    "/api/formdatareport/biaoge/queryFormAllAuth",
+    "/api/form/menu/check-permission",
+    "/api/bs/workflow/pathdef/authResp",
+    "/api/cusapp/permissionForm/table/info"
+   ],
+   "verification": "static_verified",
+   "note": "仅前端静态接口线索，未调用；权限配置明细未采集"
+  },
+  "systemFields": {
+   "evidence": "raw/dictionaries/workflow/businessSystemFields.json",
+   "refs": [
+    "REQUEST_ID/申请人/部门等系统字段作为数据联动/查询引用"
+   ],
+   "verification": "api_verified"
+  }
+ },
+ "schema": {
+  "principalRef": {
+   "type": "string ID only",
+   "kinds": [
+    "user",
+    "department",
+    "group/role",
+    "position",
+    "level"
+   ]
+  },
+  "scopeRef": {
+   "type": "object",
+   "note": "应用使用范围/可见范围未验证（not_verified）"
+  },
+  "fieldPermissionRef": {
+   "formId": "string",
+   "fieldIds": "string[]",
+   "rights": [
+    "read",
+    "write",
+    "disabledWrite",
+    "defaultProp"
+   ]
+  }
+ },
+ "notCollected": [
+  "组织架构树明细",
+  "人员姓名/手机号/邮箱",
+  "角色成员清单",
+  "权限分配明细"
+ ],
+ "unverified": [
+  "表单级数据权限规则、应用使用范围配置接口未验证（static_only/not_verified）"
+ ]
+}

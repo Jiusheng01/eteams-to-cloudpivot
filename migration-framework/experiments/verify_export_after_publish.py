@@ -1,0 +1,9 @@
+import hashlib,json,zipfile,datetime
+from pathlib import Path
+p=Path("migration-framework/artifacts/runs/RUN-20261219-APP-PUBLISH/after-app-publish.zip")
+z=zipfile.ZipFile(p); names=z.namelist()
+dm=json.loads(z.read([n for n in names if n.endswith(".dm.json")][0])); fm=json.loads(z.read([n for n in names if n.endswith(".form.json")][0])); wfraw=z.read([n for n in names if n.endswith(".workflow.json")][0]); wf=json.loads(wfraw)
+mainforms=[s for s in fm.get("bizSheets",[]) if s.get("code")==s.get("schemaCode")]
+out={"schemaVersion":"1.0.0","generatedAt":datetime.datetime.now().astimezone().isoformat(),"zip":str(p),"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size,"entries":len(names),"crc":z.testzip(),"models":[{"code":m.get("code"),"published":m.get("published")} for m in dm.get("bizSchema",[])],"forms":[{"schemaCode":s.get("schemaCode"),"code":s.get("code"),"published":s.get("published"),"publishedAttributesLength":len(s.get("publishedAttributesJson") or ""),"publishedViewLength":len(s.get("publishedViewJson") or "")} for s in mainforms],"workflow":[{"processTemplateMetadas":len(wf.get("processTemplateMetadas") or []),"containsLabWf0Min":"lab_wf0_min" in wfraw.decode("utf-8","ignore")}],"assertions":{"allModelsPublished":all(m.get("published") for m in dm.get("bizSchema",[])),"allMainFormsPublished":all(s.get("published") for s in mainforms),"allMainFormsHavePublishedAttributes":all(len(s.get("publishedAttributesJson") or "")>0 for s in mainforms),"workflowContainsLabWf0Min":"lab_wf0_min" in wfraw.decode("utf-8","ignore")}}
+Path("migration-framework/reports/EXPORT_AFTER_PUBLISH.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
+print(out["sha256"],out["bytes"],out["assertions"])

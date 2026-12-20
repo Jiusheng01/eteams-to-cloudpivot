@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T21:56:49",
+  "project": "泛微 e-teams 源端配置研究与知识库建设",
+  "executionMode": "multi_agent_read_only",
+  "workspace": "D:/奥哲迁移/自动化/eteams-research",
+  "tasks": [
+    {
+      "id": "task-01",
+      "agent": "01-controls",
+      "title": "表单控件及属性深度研究",
+      "workdir": "agents/01-controls",
+      "status": "completed",
+      "expectedOutputs": [
+        "control-registry.json",
+        "control-property-registry.json",
+        "control-defaults.json",
+        "designer-version-diff.json",
+        "control-evidence-index.json",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/01-controls"
+    },
+    {
+      "id": "task-02",
+      "agent": "02-form-logic",
+      "title": "公式、联动及表单业务逻辑",
+      "workdir": "agents/02-form-logic",
+      "status": "completed",
+      "expectedOutputs": [
+        "formula-registry.json",
+        "formula-function-registry.json",
+        "formula-field-mapping.json",
+        "form-event-registry.json",
+        "field-linkage-registry.json",
+        "validation-rule-registry.json",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/02-form-logic"
+    },
+    {
+      "id": "task-03",
+      "agent": "03-relations",
+      "title": "关联字段、子表及跨表依赖",
+      "workdir": "agents/03-relations",
+      "status": "completed",
+      "expectedOutputs": [
+        "relation-type-registry.json",
+        "relation-property-registry.json",
+        "subtable-schema.json",
+        "external-detail-schema.json",
+        "datasource-template-registry.json",
+        "dependency-graph.json",
+        "unresolved-dependencies.json",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/03-relations"
+    },
+    {
+      "id": "task-04",
+      "agent": "04-workflows",
+      "title": "审批流程深度研究",
+      "workdir": "agents/04-workflows",
+      "status": "completed",
+      "expectedOutputs": [
+        "workflow-schema.json",
+        "workflow-node-registry.json",
+        "workflow-edge-schema.json",
+        "workflow-condition-schema.json",
+        "workflow-participant-registry.json",
+        "workflow-permission-schema.json",
+        "workflow-action-registry.json",
+        "workflow-form-mapping.json",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/04-workflows"
+    },
+    {
+      "id": "task-05",
+      "agent": "05-platform",
+      "title": "其他平台配置研究",
+      "workdir": "agents/05-platform",
+      "status": "completed",
+      "expectedOutputs": [
+        "platform-feature-catalog.json",
+        "application-schema.json",
+        "view-schema.json",
+        "automation-schema.json",
+        "print-template-schema.json",
+        "permission-reference-schema.json",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/05-platform"
+    },
+    {
+      "id": "task-06",
+      "agent": "06-automation",
+      "title": "自动化采集工具及统一配置模型",
+      "workdir": "agents/06-automation",
+      "status": "completed",
+      "expectedOutputs": [
+        "api-registry.json",
+        "source-ir-schema.json",
+        "source-ir-examples/",
+        "collector/",
+        "validators/",
+        "tests/",
+        "usage.md",
+        "report.md"
+      ],
+      "completedNote": "子智能体因429失败后由主智能体接管完成，产物见 agents/06-automation"
+    }
+  ],
+  "leaderTasks": [
+    {
+      "id": "lead-baseline",
+      "title": "恢复上下文、独立复核已有成果基线",
+      "status": "completed"
+    },
+    {
+      "id": "lead-dispatch",
+      "title": "建立共享简报、只读API网关并并行启动6个子智能体",
+      "status": "completed"
+    },
+    {
+      "id": "lead-review",
+      "title": "证据审核、子智能体成果验收与补充",
+      "status": "completed"
+    },
+    {
+      "id": "lead-knowledge-base",
+      "title": "汇总建设 knowledge-base 与 source-ir",
+      "status": "completed"
+    },
+    {
+      "id": "lead-final",
+      "title": "生成最终报告、能力矩阵、证据索引、验收矩阵与知识库压缩包",
+      "status": "completed"
+    }
+  ]
+}

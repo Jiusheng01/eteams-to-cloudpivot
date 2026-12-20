@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-data-rule",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams field validation rules -> CloudPivot control options / data rule candidates. Target data-rule sample covers only 8 CHECK_RULE items (checkType=4 maxLength=200) on address_pool; other target rule types unverified.",
+  "evidencePolicy": "Source validation rule types cross_sample_verified/sample_verified counts from eteams registry. Target data-rule sample is read-only observation, not runtime-verified validation.",
+  "summary": {
+    "entries": 8,
+    "byClassification": {
+      "transformed": 3,
+      "unknown": 3,
+      "unsupported": 1,
+      "direct": 1
+    },
+    "targetObservedDataRules": 8,
+    "targetRuleType": "CHECK_RULE",
+    "targetCheckType": 4
+  },
+  "items": [
+    {
+      "mappingId": "DR-001",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "required / isMust",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.required",
+      "transformation": "Normalize source required/isMust to CloudPivot control option required.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "Only static property mapping; dynamic/conditional required not covered."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.required"
+    },
+    {
+      "mappingId": "DR-002",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "typeLen / maxLen / maxlen",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.maxLength",
+      "transformation": "Map text length constraints to CloudPivot control options.maxLength; report conflicts among typeLen/maxLen/maxlen.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "Source maxLen vs typeLen precedence and target maxLength semantics need per-field diff."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.maxLength"
+    },
+    {
+      "mappingId": "DR-003",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "regular / regx",
+      "targetType": "cloudpivotDataRuleCandidate",
+      "targetProperty": "unknown (regex validation target)",
+      "transformation": "Source regex validation strings exist (old regx sample). CloudPivot data rules observed only CHECK_RULE checkType=4 maxLength=200; regex rule target unverified.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "checkType enum meaning not declared; no regex rule sample."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown (regex validation target)"
+    },
+    {
+      "mappingId": "DR-004",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "customcheck",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "Old eteams custom check script/rule string; no target equivalent or safe automatic translation found. Preserve source for manual rule authoring.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "Semantics of customcheck not parsed; scripts cannot be copied into target."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "DR-005",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "isUnique / unique",
+      "targetType": "cloudpivotControlOption",
+      "targetProperty": "options.noRepeat",
+      "transformation": "Candidate uniqueness flag -> options.noRepeat; runtime uniqueness and conflicting flags unverified.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "Source conflicting unique/isUnique flags observed; runtime not tested."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "options.noRepeat"
+    },
+    {
+      "mappingId": "DR-006",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "maxNum / minNum",
+      "targetType": "cloudpivotDataRuleCandidate",
+      "targetProperty": "unknown (number range rule)",
+      "transformation": "Source numeric min/max validation exists; target rule structure for range not observed.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "No target numeric range data rule sample."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown (number range rule)"
+    },
+    {
+      "mappingId": "DR-007",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "CloudPivot CHECK_RULE checkType=4 maxLength=200",
+      "targetType": "cloudpivotDataRule",
+      "targetProperty": "bizDataRuleModels[].parameters.maxLength=200; ruleType CHECK_RULE; checkType=4",
+      "transformation": "Target address_pool has 8 observed data rules, all CHECK_RULE/checkType=4/maxLength=200 with no formula/condition. Treat as target sample observation, not proof of general data rule engine.",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "checkType=4 meaning not declared; only maxLength=200, no name/errorMessage/child rules.",
+        "Do not equate all eteams validation types with this single target shape."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "bizDataRuleModels[].parameters.maxLength=200; ruleType CHECK_RULE; checkType=4"
+    },
+    {
+      "mappingId": "DR-008",
+      "sourceType": "eteamsValidationRule",
+      "sourceProperty": "CloudPivot calculation rules / aggregation",
+      "targetType": null,
+      "targetProperty": null,
+      "transformation": "No independent CloudPivot calculation rule sample found; formula control 89 is separate (see formula-mapping.json).",
+      "prerequisites": [
+        "Inspect active validation values per field and normalize legacy strings",
+        "Validate target rule/option via schema or experiment"
+      ],
+      "dependencies": [
+        "CloudPivot data rule sample (address_pool 8 CHECK_RULE items)",
+        "control options schema"
+      ],
+      "limitations": [
+        "No target evidence; do not conflate formula control with calculation rule module."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/data-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/validation-library.json",
+        "cloudpivot-export/lab-automation/agents/01-controls/control-property-matrix.json",
+        "cloudpivot-export/batch1-result/inputs/control_defaults.json",
+        "cloudpivot-export/lab-automation/agents/03-forms/formula-library.json"
+      ],
+      "testCases": [
+        "test_data_rule_mapping_marks_customcheck_unsupported"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "calculationRule unknown"
+    }
+  ]
+}

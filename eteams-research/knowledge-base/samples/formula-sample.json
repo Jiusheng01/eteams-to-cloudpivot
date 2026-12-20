@@ -1,0 +1,29 @@
+{
+ "formulaId": "7087664975596424828",
+ "formulaName": "新增公式1776649698742",
+ "designer": "new",
+ "module": "biaoge",
+ "formId": "1255609040196460545",
+ "formName": "【华】会所业务科目",
+ "fieldName": "报告字号（预）",
+ "formulaBody": "LEFT({华菁会计师事务所业务科目.报告文号（预）},1)",
+ "formulaBodyOld": null,
+ "returnType": "String",
+ "functions": [
+  "LEFT"
+ ],
+ "parameters": [
+  {
+   "fieldId": "1260356216169963521",
+   "formId": "1255609040196460545",
+   "title": "报告文号（预）",
+   "properKey": "Select",
+   "module": "biaoge",
+   "name": "报告文号（预）",
+   "parent": null
+  }
+ ],
+ "hasBodyFromApi": true,
+ "apiSource": "POST /api/excel/formula/detail {formulaId}",
+ "verificationLevel": "api_verified"
+}

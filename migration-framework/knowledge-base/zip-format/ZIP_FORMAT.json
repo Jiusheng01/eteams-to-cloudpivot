@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-zip-format",
+  "applicableVersion": "8.6.51",
+  "title": "原生应用包 ZIP 格式索引（8.6.51）",
+  "summary": {
+    "batch1ZipBytes": 14541,
+    "batch1ZipSha256": "7eb1cf0a1413967dc0b8addd80f43d77a6c7390174db8cbef1801da8b86fbdbe",
+    "batch1ZipEntries": 10,
+    "addressPoolZipBytes": 23753,
+    "addressPoolZipSha256": "564d5f4dd1d6ae3ecb4b6c029ba17cc4b6156de12989ce36f8186390d56247fe",
+    "versionMd": "8.6.51"
+  },
+  "batch1Entries": [
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/dependencies/platform/environment/environment.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/version.md",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/dm/cplab_exp_01.dm.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/report/cplab_exp_01.report.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/form/cplab_exp_01.form.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/form/PageRefFile/PageRefFile.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/view/cplab_exp_01.view.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/meta/workflow/cplab_exp_01.workflow.json",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/README.md",
+    "cplab_exp_01-fe77bada282d444099f7e2d848ea69f6/manifest.json"
+  ],
+  "topLevelDocs": [
+    "manifest.json",
+    "version.md",
+    "README.md",
+    "dependencies/platform/environment/environment.json",
+    "meta/dm/<appCode>.dm.json",
+    "meta/form/<appCode>.form.json",
+    "meta/form/PageRefFile/PageRefFile.json",
+    "meta/view/<appCode>.view.json",
+    "meta/workflow/<appCode>.workflow.json",
+    "meta/report/<appCode>.report.json"
+  ],
+  "zipApiComparison": {
+    "conclusion": "ZIP 与 API 配置语义一致：1 模型、1 表单、1 视图（PC+APP）、1 流程、7 业务规则、8 数据规则逐项可对应。差异集中在表示层：枚举字符串 vs 数字、ZIP 时间为 UTC（早 8 小时）、ZIP 包装结构（bizSheets/bizQuery/processTemplateMetadas）与个别字段名/空值表示；另发现 bindWorkflow 不一致（树 true vs manifest/folders false）。",
+    "sameConfiguration": true,
+    "representationOnly": true,
+    "unresolvedDiscrepancies": [
+      "apppackage/trees 中 BizModel bindWorkflow=true；ZIP manifest.bizModels[0].bindWorkflow=false；folders.getByCode.bindWorkflow=false。",
+      "apppackage/folders 应用根节点 visibleType=1/mobileVisibleType=4，apppackage/get 为 2/5。",
+      "get_draft 模板 id=e5c85c2fb78a4965acd2f28dccf189a0 vs workflow header/list/ZIP headerInfo id=b43b50ad633f42b7b6666f5201d29012。",
+      "model 持久节点 id=aa700ae1afc34ef08a7184acfff7f1a5（树/manifest）vs bizmodels/get_all id=0eabf3174cc44d678c4a1316df7ac4ef（动态快照）。"
+    ]
+  },
+  "zipApiDifferences": [
+    "enumeration strings in ZIP vs numbers in API",
+    "ZIP timestamps are UTC (8 hours earlier than API local time)",
+    "ZIP wrappers bizSheets/bizQuery/processTemplateMetadas; formType vs sheetType",
+    "bindWorkflow: trees true vs manifest/folders false",
+    "visibleType: apppackage/folders 1/4 vs apppackage/get 2/5",
+    "draft template id vs header/list id differ",
+    "model tree node id != get_all id"
+  ],
+  "draftVsPublished": {
+    "draftAttributesJson": "full draft payload present in ZIP",
+    "publishedAttributesJson": "null/empty",
+    "publishedViewJson": "null/empty",
+    "published": false
+  },
+  "importStatus": "not_verified（apppackage/import 未调用）",
+  "relatedFeatures": [
+    "CP-ZIP-01",
+    "CP-ZIP-02",
+    "CP-ZIP-03",
+    "CP-ZIP-04",
+    "CP-ZIP-05",
+    "CP-ZIP-06",
+    "CP-DM-04",
+    "CP-FORM-04"
+  ]
+}

@@ -1,0 +1,615 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:25:35",
+ "summary": {
+  "newFieldOrComponentEventConfigs": 11,
+  "newEventConfigForms": 4,
+  "newRowButtonConfigs": 0,
+  "newRowButtonForms": 0,
+  "comButtonKeyPresentComps": 11,
+  "comButtonNonEmptyComps": 0,
+  "eventGroupKeyPresentComps": 11,
+  "oldJsCodeNonEmptyForms": 0,
+  "normalizedFormLevelButtons": 0,
+  "formLevelEvents": "未在任何布局响应中发现表单级事件/规则对象（getFormLayout 的 data.formLayout 无 events/rules 键；老版 layoutDetail.jsCode 全部为空；normalized events/buttons 均为空）",
+  "finding": "事件配置仅存在于新版设计器的组件级 eventGroup（如点击子表行打开流程详情 NewPage）与子表行自定义按钮 comButton；未见表单级事件配置与后端独立业务规则接口。"
+ },
+ "frontendEvidence": [
+  "eteams-form-export/evidence/frontend/newdesigner/form_button_config.js",
+  "eteams-form-export/evidence/frontend/newdesigner/form_config.js",
+  "eteams-form-export/evidence/frontend/newdesigner/form_builder.js",
+  "eteams-form-export/evidence/frontend/newdesigner/lib_formbuilder.js"
+ ],
+ "unverified": [
+  "表单级业务规则/事件是否存在独立配置接口（仅确认布局响应未返回；前端 JS 中未见调用样式的真实响应，列为 needs_dependency / not_verified）",
+  "工作流节点事件/自动化配置见 Agent 04 流程规范"
+ ],
+ "items": {
+  "eventGroup": [
+   {
+    "formId": "1257851786304274433",
+    "formName": "【华】业务台账",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1262625934520098818",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "收款记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "a678df6317c84715a87d540a4b2c4263",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "b6e495cef94440c88c80d4879a28b468",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1257851786304274433/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1257851786304274433",
+    "formName": "【华】业务台账",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1262625934520098819",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "开票记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "da879ad6135246cdb41dcc8de5e794d5",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "d81cabc06a124306b7e85e52c90baabd",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1257851786304274433/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1257851786304274433",
+    "formName": "【华】业务台账",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1261958058452574208",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "项执业目分工"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "e0bcecf622c74deda88e03b368ad8e10",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "e742eec082554bf5a71d6f5d9ddcaf72",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1257851786304274433/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1326513272365154304",
+    "formName": "合同台账（翻新）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1328385736376631298",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "收款记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "e79653338cbc463aadbc67786d632b26",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "d97c6fe1acd4429ebfb997d383f7ca74",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1326513272365154304/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1326513272365154304",
+    "formName": "合同台账（翻新）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1328385736376631300",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "批量收款记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "fde245e5036f42b490d7fff97121e9c8",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "a75d3608408240ae8df50824db32639c",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1326513272365154304/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1326513272365154304",
+    "formName": "合同台账（翻新）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1328385736376631299",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "开票记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "c7361925dd684cd4bb7a0ea59964f497",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "e0341a35bbb4421eb243cc14df39d7f1",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1326513272365154304/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1326513272365154304",
+    "formName": "合同台账（翻新）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1328385736376631301",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "退款记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "c282d4fa2f90404090579ed2fd16f5f7",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "b6016eeef5f947a88be51eb33a661162",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1326513272365154304/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1343952501802696705",
+    "formName": "【华】业务台账（测试）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1262625934520098818",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "收款记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "a678df6317c84715a87d540a4b2c4263",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "b6e495cef94440c88c80d4879a28b468",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1343952501802696705/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1343952501802696705",
+    "formName": "【华】业务台账（测试）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1262625934520098819",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "开票记录"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "da879ad6135246cdb41dcc8de5e794d5",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "d81cabc06a124306b7e85e52c90baabd",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1343952501802696705/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1343952501802696705",
+    "formName": "【华】业务台账（测试）",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1261958058452574208",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "项执业目分工"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "e0bcecf622c74deda88e03b368ad8e10",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "e742eec082554bf5a71d6f5d9ddcaf72",
+         "linkInfo": {
+          "page": {
+           "pageId": "ApprovalDetail",
+           "pageName": "流程详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "流程详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/biaoge/1343952501802696705/layout.json",
+    "verificationLevel": "sample_verified"
+   },
+   {
+    "formId": "1320193790563590144",
+    "formName": "学生成绩单用印审批表",
+    "designer": "new",
+    "componentType": "SubTable",
+    "fieldId": "1320196359010951169",
+    "title": {
+     "value": "子表",
+     "type": 0,
+     "nameAlias": "成绩子表"
+    },
+    "eventCount": 1,
+    "eventGroup": [
+     [
+      {
+       "type": "CLICKDATA",
+       "name": "单击每一条数据",
+       "id": "e848bcac72eb431e8b15761fea4deb8c",
+       "disableDelete": false,
+       "events": [
+        {
+         "type": "NewPage",
+         "id": "f5ef3e0dafa9474b9756e18b9600d397",
+         "linkInfo": {
+          "page": {
+           "pageId": "DataDetail",
+           "pageName": "数据详情",
+           "pageType": "SYSTEMPAGE",
+           "openMode": "5"
+          },
+          "openMode": "5",
+          "params": [
+           {
+            "name": "id",
+            "type": "FORMFIELDS",
+            "value": {
+             "id": "id",
+             "content": "数据ID",
+             "type": "id"
+            }
+           }
+          ],
+          "name": "数据详情"
+         }
+        }
+       ],
+       "actionDesc": {}
+      }
+     ]
+    ],
+    "evidenceFile": "../eteams-form-export/raw/forms/workflow/1320193790563590144/layout.json",
+    "verificationLevel": "sample_verified"
+   }
+  ],
+  "comButton": []
+ }
+}

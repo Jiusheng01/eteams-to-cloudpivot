@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-views-index",
+  "applicableVersion": "8.6.51",
+  "title": "视图索引（PC/APP 视图）",
+  "summary": {
+    "totalViews": 2,
+    "PCColumns": 10,
+    "APPColumns": 1,
+    "queryActionsPerClient": {
+      "PC": 11,
+      "APP": 11
+    },
+    "conditions": {
+      "PC": 0,
+      "APP": 0
+    },
+    "sorts": {
+      "PC": null,
+      "APP": null
+    },
+    "queryLayers": 0,
+    "customButtons": 0,
+    "listPermissions": {
+      "status": "not_exposed",
+      "reason": "视图设计器与 query.get(PC/APP) 不返回列表权限；ZIP manifest.permissions=null 且无 ACL 文件；未发现可验证的只读接口，不编造。"
+    }
+  },
+  "views": [
+    {
+      "clientType": "PC",
+      "viewId": "ef307ea6febf401aa6fb2bfb1700daf5",
+      "name": "地址池",
+      "queryPresentationType": "LIST",
+      "publish": true,
+      "columnCount": 10,
+      "queryActionCount": 11
+    },
+    {
+      "clientType": "APP",
+      "viewId": "ef307ea6febf401aa6fb2bfb1700daf5",
+      "name": "地址池",
+      "queryPresentationType": "LIST",
+      "publish": true,
+      "columnCount": 1,
+      "queryActionCount": 11
+    }
+  ],
+  "sourceFiles": [
+    "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+    "cloudpivot-export/research/phase3/view-full.json"
+  ],
+  "unverified": [
+    "listPermissions not_exposed：无接口或ZIP字段",
+    "只有地址池1个样本；查询条件0/排序null/自定义按钮0；未覆盖过滤分组等非空配置",
+    "运行时筛选/排序/权限/移动端渲染未验证"
+  ],
+  "relatedFeatures": [
+    "CP-VIEW-01",
+    "CP-VIEW-02",
+    "CP-VIEW-03",
+    "CP-VIEW-04",
+    "CP-VIEW-05",
+    "CP-VIEW-06"
+  ]
+}

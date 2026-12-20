@@ -1,0 +1,306 @@
+{
+ "workflowId": "1240798098937847812",
+ "workflowName": "【华】业务费用申请单",
+ "link": {
+  "linkId": "1240798098937847820",
+  "linkName": "发起节点 至 1级审批",
+  "source": "1240798098937847816",
+  "target": "1240798098937847817",
+  "hasCondition": false,
+  "isDefault": false,
+  "isReject": false,
+  "orderId": "0.0",
+  "conditionKey": "",
+  "raw": {
+   "edge": "1",
+   "parent": "1",
+   "value": "发起节点 至 1级审批",
+   "linkNameInputValue": "发起节点 至 1级审批",
+   "linkId": "1240798098937847820",
+   "id": "link_1240798098937847820",
+   "source": "node_1240798098937847816",
+   "target": "node_1240798098937847817",
+   "isDefault": "0",
+   "defaultColor": "#5D9CEC",
+   "isReject": "0",
+   "orderId": "0.0",
+   "linkConditionInfo": "",
+   "hasCondition": "0",
+   "hasAddAction": "0",
+   "linkTipsInfo": "",
+   "hoverColor": "#28D9AD",
+   "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;resizable=0;jettySize=auto;orthogonalLoop=1;strokeWidth=1.5;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;strokeColor=#5D9CEC;",
+   "defaultPos": "exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;"
+  },
+  "config": {
+   "linkSet": {
+    "present": true,
+    "ok": true,
+    "response": {
+     "code": 200,
+     "msg": "接口返回成功",
+     "status": true,
+     "data": {
+      "groups": [
+       {
+        "id": "g1",
+        "title": "出口设置",
+        "visible": true,
+        "order": 0
+       }
+      ],
+      "layout": [
+       [
+        {
+         "id": "linkName",
+         "label": "出口名称",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "linkName"
+         ],
+         "otherParams": {}
+        }
+       ],
+       [
+        {
+         "id": "conditionKey",
+         "label": "出口条件",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "conditionKey"
+         ],
+         "otherParams": {}
+        }
+       ],
+       [
+        {
+         "id": "isDefault",
+         "label": "默认出口",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "isDefault"
+         ],
+         "otherParams": {}
+        }
+       ],
+       [
+        {
+         "id": "tipsInfo",
+         "label": "出口提示",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "tipsInfo"
+         ],
+         "otherParams": {}
+        }
+       ],
+       [
+        {
+         "id": "addAction",
+         "label": "附加规则",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "addAction"
+         ],
+         "otherParams": {}
+        }
+       ]
+      ],
+      "items": {
+       "addAction": {
+        "itemType": "CUSTOM",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {},
+        "pluginParams": {}
+       },
+       "isDefault": {
+        "itemType": "CUSTOM",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {},
+        "pluginParams": {}
+       },
+       "conditionKey": {
+        "itemType": "CUSTOM",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {},
+        "pluginParams": {}
+       },
+       "tipsInfo": {
+        "itemType": "CUSTOM",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {
+         "isSetLocale": false
+        },
+        "pluginParams": {}
+       },
+       "linkName": {
+        "itemType": "CUSTOM",
+        "visible": true,
+        "disable": false,
+        "required": true,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {
+         "isSetLocale": false
+        },
+        "pluginParams": {}
+       }
+      },
+      "data": {
+       "addAction": false,
+       "isDefault": false,
+       "tipsInfoMultiLang": {
+        "tablefield": "wfp_link.tipsinfo",
+        "targetId": "1240798098937847820",
+        "needRecodInputValue": false
+       },
+       "conditionKey": {
+        "conditionKey": "",
+        "source": 2,
+        "sourceName": "【华】业务费用申请单 发起节点 至 1级审批",
+        "hasCondition": false
+       },
+       "linkNameMultilang": "发起节点 至 1级审批",
+       "tipsInfo": "",
+       "linkName": "发起节点 至 1级审批",
+       "workflowId": "1240798098937847812",
+       "isReject": false
+      },
+      "customParameters": {
+       "permissionInfo": {
+        "path_edit_permission_code": true,
+        "path_delete_permission_code": true,
+        "authority_control_permission_code": true,
+        "path_manage_permission_code": true,
+        "path_add_permission_code": true
+       },
+       "hasVariable": false
+      }
+     },
+     "fail": false
+    }
+   },
+   "linkMore": {
+    "present": true,
+    "ok": true,
+    "response": {
+     "code": 200,
+     "msg": "接口返回成功",
+     "status": true,
+     "data": {
+      "groups": [
+       {
+        "id": "g1",
+        "title": "出口更多设置",
+        "visible": true,
+        "order": 0
+       }
+      ],
+      "layout": [
+       [
+        {
+         "id": "1",
+         "label": "生成编号",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "isBuildCode"
+         ],
+         "otherParams": {}
+        }
+       ],
+       [
+        {
+         "id": "2",
+         "label": "出口提示",
+         "labelSpan": 6,
+         "order": 0,
+         "groupId": "g1",
+         "hide": false,
+         "items": [
+          "tipsInfo"
+         ],
+         "otherParams": {}
+        }
+       ]
+      ],
+      "items": {
+       "isBuildCode": {
+        "itemType": "SWITCH",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {},
+        "pluginParams": {}
+       },
+       "tipsInfo": {
+        "itemType": "INPUT",
+        "visible": true,
+        "disable": false,
+        "required": false,
+        "readOnly": false,
+        "multiple": false,
+        "common": false,
+        "otherParams": {},
+        "pluginParams": {}
+       }
+      },
+      "data": {
+       "isBuildCode": "0",
+       "tipsInfo": ""
+      }
+     },
+     "fail": false
+    }
+   },
+   "conditionSet": {
+    "present": false
+   },
+   "conditionList": {
+    "present": false
+   }
+  },
+  "conditions": []
+ }
+}

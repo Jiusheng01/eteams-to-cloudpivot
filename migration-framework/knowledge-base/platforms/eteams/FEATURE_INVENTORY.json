@@ -1,0 +1,840 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:50:14+08:00",
+  "documentType": "eteams-feature-inventory",
+  "platform": "eteams",
+  "platformName": "泛微 e-teams（weapp.eteams.cn 租户 tuo9wo06tr）",
+  "applicableVersion": "not_confirmed：已有证据未记录 e-teams 版本号；本清单仅适用于采集时点的该租户源端配置（采集日期 2026-12-18）",
+  "scope": "只读源端配置研究（表单/控件/公式/关联/子表/流程/平台其他模块）；不包含云枢迁移能力；所有验证等级使用 eteams 源端研究词表，未映射到 cloudpivot 验证状态。",
+  "verificationVocabulary": {
+    "levels": [
+      "static_verified",
+      "api_verified",
+      "sample_verified",
+      "cross_sample_verified",
+      "inferred",
+      "needs_dependency",
+      "not_verified"
+    ],
+    "note": "api_verified / sample_verified / cross_sample_verified 等是 eteams 源端词表，不能与 cloudpivot 的 save_verified/runtime_verified 混用。"
+  },
+  "summary": {
+    "capabilityFeatures": 26,
+    "byVerificationLevel": {
+      "api_verified": 15,
+      "sample_verified": 6,
+      "cross_sample_verified": 4,
+      "static_verified": 1
+    },
+    "platformFeatureChecks": 20,
+    "platformFeatureCheckByVerification": {
+      "api_verified": 6,
+      "static_verified": 8,
+      "not_verified": 4,
+      "sample_verified": 2
+    },
+    "sourceSummary": {
+      "capabilities": 26,
+      "byLevel": {
+        "api_verified": 15,
+        "sample_verified": 6,
+        "cross_sample_verified": 4,
+        "static_verified": 1
+      },
+      "acceptanceBuckets": {
+        "已发现的功能（discovered）": 20,
+        "已采集的配置（collected）": "180 表单 / 66 流程 / 1215+ 原始响应 / 50 公式正文 / 200 函数",
+        "已验证的配置（verified, api/sample/cross）": 25,
+        "尚未验证的配置（not_verified）": 8,
+        "无法读取的配置（unreadable）": 1,
+        "需要平台实验的配置（needs_experiment）": 8
+      },
+      "honestyNote": "验证等级严格按证据：static_verified=仅前端代码；api_verified=真实只读接口响应；sample_verified=真实配置样本；cross_sample_verified=多独立样本交叉；未发现证据一律 not_verified，不推测平台能力。"
+    }
+  },
+  "features": [
+    {
+      "featureId": "ET-01-FORM-CATALOG",
+      "sourceCapabilityId": "CAP-FORM-CATALOG",
+      "featureName": "表单目录（启用/已删除、分页、分组）",
+      "category": "表单",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 180,
+      "total": 180,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-form-export/catalog/form-catalog.json",
+        "eteams-form-export/catalog/form-groups.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-02-FORM-NEW",
+      "sourceCapabilityId": "CAP-FORM-NEW",
+      "featureName": "新版设计器表单配置（完整字段/布局/属性/选项/关联）",
+      "category": "表单",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 115,
+      "total": 115,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-form-export/normalized/forms",
+        "eteams-form-export/raw/forms"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-03-FORM-OLD",
+      "sourceCapabilityId": "CAP-FORM-OLD",
+      "featureName": "老版设计器表单配置",
+      "category": "表单",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 42,
+      "total": 42,
+      "coverageRate": 100.0,
+      "gaps": "老版 SubTableControl 7 个已由 Agent03/06 补齐",
+      "evidence": [
+        "eteams-form-export/normalized/forms",
+        "eteams-form-export/raw/forms"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-04-FIELDS",
+      "sourceCapabilityId": "CAP-FIELDS",
+      "featureName": "启用表单字段",
+      "category": "表单",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 2655,
+      "total": 2655,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/reports/baseline-verification.json",
+        "eteams-research/agents/01-controls/control-property-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-05-CONTROL-TYPES",
+      "sourceCapabilityId": "CAP-CONTROL-TYPES",
+      "featureName": "启用表单控件类型（含已删除共 46 类；平台注册 414 组件）",
+      "category": "控件",
+      "verificationLevel": "cross_sample_verified",
+      "discovered": true,
+      "collected": 43,
+      "total": 43,
+      "coverageRate": 100.0,
+      "gaps": "启用口径 43 类；仅已删除表单出现 Switch/EinvoiceComponent/PositionComponent",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-06-CONTROL-PROPS",
+      "sourceCapabilityId": "CAP-CONTROL-PROPS",
+      "featureName": "控件属性定义（rawConfig 属性名统计 + 新版55/老版41组件属性）",
+      "category": "控件",
+      "verificationLevel": "cross_sample_verified",
+      "discovered": true,
+      "collected": 281,
+      "total": 281,
+      "coverageRate": 100.0,
+      "gaps": "属性语义/枚举值部分未验证；出厂默认未获取",
+      "evidence": [
+        "eteams-research/agents/01-controls/control-property-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-07-FORMULAS",
+      "sourceCapabilityId": "CAP-FORMULAS",
+      "featureName": "公式字段正文（/api/excel/formula/detail）",
+      "category": "公式",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 50,
+      "total": 50,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/formula-registry.json",
+        "eteams-research/evidence/api-calls/a02-formula/details/"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-08-FUNCTIONS",
+      "sourceCapabilityId": "CAP-FUNCTIONS",
+      "featureName": "公式函数注册表（/api/excel/formula/funcList）",
+      "category": "公式",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 200,
+      "total": 200,
+      "coverageRate": 100.0,
+      "gaps": "函数运行时行为未验证",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/formula-function-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-09-FLINKAGE",
+      "sourceCapabilityId": "CAP-FLINKAGE",
+      "featureName": "字段条件规则与关联筛选条件",
+      "category": "公式/联动",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 268,
+      "total": null,
+      "coverageRate": null,
+      "gaps": "新版字段级显隐/必填联动条件未在布局响应中发现（not_verified）",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-10-VALIDATION",
+      "sourceCapabilityId": "CAP-VALIDATION",
+      "featureName": "字段校验规则（required/typeLen/regular/unique/maxNum/minNum/customcheck）",
+      "category": "校验",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 11,
+      "total": null,
+      "coverageRate": null,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-11-EVENTS",
+      "sourceCapabilityId": "CAP-EVENTS",
+      "featureName": "组件级事件 eventGroup / comButton / 表单级事件",
+      "category": "事件/按钮",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 11,
+      "total": null,
+      "coverageRate": null,
+      "gaps": "未见表单级事件/业务规则对象；真实按钮样本 0",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/form-event-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-12-RELATIONS",
+      "sourceCapabilityId": "CAP-RELATIONS",
+      "featureName": "外部关联明细 FormComponent 字段（引用+过滤+映射）",
+      "category": "关联",
+      "verificationLevel": "cross_sample_verified",
+      "discovered": true,
+      "collected": 235,
+      "total": 235,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/03-relations/relation-type-registry.json",
+        "eteams-research/agents/03-relations/external-detail-schema.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-13-SUBTABLE",
+      "sourceCapabilityId": "CAP-SUBTABLE",
+      "featureName": "内嵌存储子表 DataTable/DetailTable",
+      "category": "子表",
+      "verificationLevel": "cross_sample_verified",
+      "discovered": true,
+      "collected": 30,
+      "total": 30,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/03-relations/subtable-schema.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-14-SUBTABLE-DISPLAY",
+      "sourceCapabilityId": "CAP-SUBTABLE-DISPLAY",
+      "featureName": "关联子表展示 SubTableControl（新12/老7）",
+      "category": "子表/关联",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 19,
+      "total": 19,
+      "coverageRate": 100.0,
+      "gaps": "老版 7 个为 AUD-02 修订补录",
+      "evidence": [
+        "eteams-research/agents/03-relations/external-detail-schema.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-15-TEMPLATES",
+      "sourceCapabilityId": "CAP-TEMPLATES",
+      "featureName": "数据源模板（8 模板/72 选项/72 引用）",
+      "category": "数据源",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 8,
+      "total": 8,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/03-relations/datasource-template-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-16-DEP-GRAPH",
+      "sourceCapabilityId": "CAP-DEP-GRAPH",
+      "featureName": "统一依赖图（含 SubTableControl 展示边与环检测）",
+      "category": "依赖",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 795,
+      "total": null,
+      "coverageRate": null,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/03-relations/dependency-graph.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-17-UNRESOLVED",
+      "sourceCapabilityId": "CAP-UNRESOLVED",
+      "featureName": "19 条未解决依赖逐条核查",
+      "category": "依赖",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 19,
+      "total": 19,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/03-relations/unresolved-dependencies.json",
+        "eteams-research/evidence/api-calls/a03-unresolved/"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-18-WORKFLOW-BASIC",
+      "sourceCapabilityId": "CAP-WORKFLOW-BASIC",
+      "featureName": "流程基础配置/版本/绑定",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 66,
+      "total": 66,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "C:/Users/imac/Desktop/泛微/eteams-workflow-export/workflow-list.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-19-WORKFLOW-NODES",
+      "sourceCapabilityId": "CAP-WORKFLOW-NODES",
+      "featureName": "流程节点（4 类节点）",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 339,
+      "total": 339,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-20-WORKFLOW-EDGES",
+      "sourceCapabilityId": "CAP-WORKFLOW-EDGES",
+      "featureName": "流程连线与条件明细（34 条件连线/34 条件明细）",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 301,
+      "total": 301,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-edge-schema.json",
+        "eteams-research/agents/04-workflows/workflow-condition-schema.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-21-WORKFLOW-PARTICIPANTS",
+      "sourceCapabilityId": "CAP-WORKFLOW-PARTICIPANTS",
+      "featureName": "操作组/操作者规则（11 类 groupType，已脱敏）",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 507,
+      "total": 507,
+      "coverageRate": 100.0,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-participant-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-22-WORKFLOW-PERMISSION",
+      "sourceCapabilityId": "CAP-WORKFLOW-PERMISSION",
+      "featureName": "节点字段权限",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 241,
+      "total": 339,
+      "coverageRate": 71.09,
+      "gaps": "98 节点无独立字段权限",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-permission-schema.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-23-WORKFLOW-ACTIONS",
+      "sourceCapabilityId": "CAP-WORKFLOW-ACTIONS",
+      "featureName": "节点操作菜单（25 项固定菜单/56 menutype，含 hidden）",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 16247,
+      "total": null,
+      "coverageRate": null,
+      "gaps": "",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-24-WORKFLOW-FORM-MAP",
+      "sourceCapabilityId": "CAP-WORKFLOW-FORM-MAP",
+      "featureName": "流程↔表单主绑定解析",
+      "category": "流程",
+      "verificationLevel": "api_verified",
+      "discovered": true,
+      "collected": 63,
+      "total": 66,
+      "coverageRate": 95.45,
+      "gaps": "3 个未解析表单已核实存在但停用",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-form-mapping.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-25-PLATFORM-FEATURES",
+      "sourceCapabilityId": "CAP-PLATFORM-FEATURES",
+      "featureName": "功能目录评估（20 项功能点）",
+      "category": "平台",
+      "verificationLevel": "static_verified",
+      "discovered": true,
+      "collected": 20,
+      "total": 20,
+      "coverageRate": 100.0,
+      "gaps": "打印模板/视图列表/自动化/通知模板未发现证据（not_verified）",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    },
+    {
+      "featureId": "ET-26-IR",
+      "sourceCapabilityId": "CAP-IR",
+      "featureName": "Source IR 模型 + 示例 + 工具链 + 离线测试",
+      "category": "工具/IR",
+      "verificationLevel": "sample_verified",
+      "discovered": true,
+      "collected": 4,
+      "total": 4,
+      "coverageRate": 100.0,
+      "gaps": "离线测试 12/12 通过；在线采集本轮未执行",
+      "evidence": [
+        "eteams-research/source-ir/source-ir-schema.json",
+        "eteams-research/source-ir/examples/",
+        "eteams-research/agents/06-automation/tests/RESULTS.json"
+      ],
+      "applicableVersion": "not_confirmed（e-teams 版本号未在已有证据中确认）"
+    }
+  ],
+  "platformFeatureChecks": [
+    {
+      "id": "F-APP-GROUP",
+      "module": "应用及分组",
+      "feature": "表单管理模块划分（workflow / biaoge）与表单分组",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/workflow/core/form/formmanage/getFormCategories",
+        "POST /api/formdatareport/form/formmanage/getFormCategories"
+      ],
+      "staticApis": null,
+      "struct": "groups: {workflow: 3 分组（另有未分组），biaoge: 4 分组（另有未分组）；groupId/name/sort/formCount",
+      "limits": "应用包/应用菜单级配置（如 cusapp）未读取，仅验证表单模块级分组",
+      "evidence": [
+        "eteams-form-export/catalog/form-groups.json",
+        "eteams-form-export/raw/catalog"
+      ]
+    },
+    {
+      "id": "F-FORM-CATALOG",
+      "module": "表单目录",
+      "feature": "启用/已删除表单全量目录与分页",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/{module}/form/formmanage/getFormPage"
+      ],
+      "staticApis": null,
+      "struct": "180 条（启用157+删除23）；pageNo/pageSize/formSearchEntity.module",
+      "limits": "分页参数 pageSize=200 可一次取全",
+      "evidence": [
+        "eteams-form-export/catalog/form-catalog.json"
+      ]
+    },
+    {
+      "id": "F-FORM-DESIGNER",
+      "module": "表单设计器",
+      "feature": "新旧版设计器配置（字段/布局/控件属性/公式引用/关联/子表）",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/{module}/form/core/checkNewForm",
+        "GET /api/{workflow|formdatareport}/form/builder/getFormLayout",
+        "POST /api/bs/workflow/pathdef/formdesigner/getBaseInfoForFormDesigner",
+        "POST /api/{module}/form/old/findPreviewFrom",
+        "POST /api/{module}/form/old/findFieldLayoutList"
+      ],
+      "staticApis": null,
+      "struct": "见 03-DESIGNER-SPEC / 04-CONTROL-SPEC",
+      "limits": "新版字段级显隐条件未在布局响应中发现",
+      "evidence": [
+        "eteams-form-export/normalized/forms/",
+        "eteams-form-export/raw/forms/"
+      ]
+    },
+    {
+      "id": "F-FORM-DICT",
+      "module": "表单设计器",
+      "feature": "组件/字段字典与系统字段",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/form/local/formComponent",
+        "POST /api/{module}/form/field/manage/list/all/fields",
+        "POST /api/{module}/business/listBusinessField",
+        "GET /api/ebuilder/coms/component/list?pageId=&module={WORKFLOW|FORMDATAREPORT}&returnCompTmpl=1"
+      ],
+      "staticApis": null,
+      "struct": "formComponent 设计器组件池；allFields 414 注册组件；businessSystemFields workflow 15 / biaoge 1",
+      "limits": "语义映射仅精确 type 匹配",
+      "evidence": [
+        "eteams-form-export/raw/dictionaries/"
+      ]
+    },
+    {
+      "id": "F-DATASOURCE-TEMPLATE",
+      "module": "数据源",
+      "feature": "数据源模板（选项模板）定义与引用",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/form/datasources/queryDataSourcesByTemplateId/{templateId}",
+        "POST /api/form/datasources/queryDataTemplateById",
+        "POST /api/formdatareport/biaoge/queryDateDetailsByDetails"
+      ],
+      "staticApis": null,
+      "struct": "8 模板 / 72 选项 / 72 引用边；dropDownLevel/hasRelate/multiLevel",
+      "limits": "模板保存/编辑/导入导出接口仅见前端静态（saveTemplate/editTemplate/importDataTemplate 等，写接口未调用）",
+      "evidence": [
+        "eteams-form-export/normalized/data-source-templates.json",
+        "eteams-form-export/raw/forms"
+      ]
+    },
+    {
+      "id": "F-WORKFLOW",
+      "module": "审批流程",
+      "feature": "流程定义、流程图、节点、连线/条件、参与者、字段权限、节点菜单",
+      "exists": true,
+      "verification": "api_verified",
+      "apis": [
+        "POST /api/bs/workflow/pathdef/baseSet/getBaseInfoListTree",
+        "POST /api/bs/workflow/pathdef/baseSet/getEditForm",
+        "... 共 27 个已验证只读接口，见 workflow api-catalog.json"
+      ],
+      "staticApis": null,
+      "struct": "66 流程 / 339 节点 / 301 连线 / 34 条件连线 / 347 操作组 / 507 规则",
+      "limits": "流程级事件自动化、通知模板未发现独立配置接口",
+      "evidence": [
+        "eteams-research/agents/04-workflows/",
+        "C:/Users/imac/Desktop/泛微/eteams-workflow-export/api-catalog.json"
+      ]
+    },
+    {
+      "id": "F-FIELD-TEMPLATE",
+      "module": "字段模板",
+      "feature": "字段模板库（设计器可复用字段模板）",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/form/field/template/get/field/template/page",
+        "/api/form/field/template/get/field/template",
+        "/api/form/field/template/getFormFieldTemplateBuilder",
+        "/api/form/field/template/save/field/template",
+        "/api/form/field/template/batch/delete/field/template",
+        "/api/form/field/template/set/field/template/enable"
+      ],
+      "struct": "未探测；仅在前端 JS 出现接口路径",
+      "limits": "未调用真实接口，参数/响应未验证（not_verified）；保存/删除为写接口",
+      "evidence": [
+        "eteams-form-export/evidence/frontend/newdesigner/"
+      ]
+    },
+    {
+      "id": "F-SUBFORM-CARD",
+      "module": "子表卡片模板",
+      "feature": "子表卡片展示模板",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/form/subform/card/template/listTemplatePage",
+        "/api/form/subform/card/template/getByTemplateId",
+        "/api/form/subform/card/template/saveTemplate",
+        "/api/form/subform/card/template/deleteTemplate"
+      ],
+      "struct": "未探测",
+      "limits": "仅静态接口路径；未调用",
+      "evidence": [
+        "eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+      ]
+    },
+    {
+      "id": "F-CUSAPP",
+      "module": "自定义应用（cusapp）",
+      "feature": "自定义应用页面/菜单/应用权限表单",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/cusapp/app/listClassification",
+        "/api/cusapp/permissionForm/table/info",
+        "/api/cusapp/permissionForm/table/add|update|sort|deletePermission",
+        "/api/bs/cusapp/multilangset/getdata"
+      ],
+      "struct": "未探测；前端显示应用页面、菜单、权限表单相关接口",
+      "limits": "未调用真实接口，响应结构未验证（not_verified）",
+      "evidence": [
+        "eteams-research/agents/05-platform/_work/js/"
+      ]
+    },
+    {
+      "id": "F-EBUILDER",
+      "module": "eBuilder 页面/模型",
+      "feature": "eBuilder 页面/视图与组件",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/ebuilder/app/view/info",
+        "/api/bs/ebuilder/page/list",
+        "/api/ebuilder/designer/page/tmpl/datasetUsage",
+        "/api/ebuilder/coms/component/list"
+      ],
+      "struct": "组件列表已验证（175 组件）；页面/视图配置接口仅静态",
+      "limits": "页面/视图配置未调用验证",
+      "evidence": [
+        "eteams-research/agents/05-platform/_work/js/",
+        "eteams-form-export/raw/dictionaries/"
+      ]
+    },
+    {
+      "id": "F-STAT",
+      "module": "统计/分组",
+      "feature": "报表/流程数据统计（数字字段统计、子表统计）",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/formdatareport/formreportdatastat/queryNumberFieldStats",
+        "/api/formdatareport/formreportdatastat/findRowListStatForSubTableControl",
+        "/api/workflow/flowdatastat/findRowListStatForSubTableControl",
+        "/api/workflow/report/appformstat/listWorkFlowStatData",
+        "/api/formdatareport/formreportdatastat/queryScanFormDatas"
+      ],
+      "struct": "未探测；表单布局中未见统计配置对象（SubTableControl 有 showNumCount 计数开关）",
+      "limits": "统计配置的持久化结构未验证（not_verified）",
+      "evidence": [
+        "eteams-research/agents/05-platform/_work/js/"
+      ]
+    },
+    {
+      "id": "F-AUTH-REF",
+      "module": "权限引用",
+      "feature": "表单权限/菜单权限/权限表单配置接口",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/formdatareport/biaoge/queryFormAllAuth",
+        "/api/form/menu/check-permission",
+        "/api/workflow/pathdef/frame/getUserPathPermission",
+        "/api/bs/workflow/pathdef/authResp",
+        "/api/cusapp/permissionForm/table/info"
+      ],
+      "struct": "仅静态接口路径；配置引用结构：formId/roleId/deptId/userId（未采集明细）",
+      "limits": "未调用权限接口；不采集组织/人员/权限明细（安全边界）",
+      "evidence": [
+        "eteams-form-export/evidence/frontend/form_manage.js",
+        "eteams-research/agents/05-platform/_work/js/"
+      ]
+    },
+    {
+      "id": "F-NOTIFY",
+      "module": "消息通知",
+      "feature": "节点消息接收设置/短信签名",
+      "exists": "partial_static",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/bs/sms/getDefaultSignForNotice"
+      ],
+      "struct": "节点菜单 MESSAGE_SET（消息接收设置）已验证存在于 nodeMenu；独立通知模板/规则配置接口未发现",
+      "limits": "通知模板配置未发现证据（not_verified）",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "eteams-research/agents/05-platform/_work/js/"
+      ]
+    },
+    {
+      "id": "F-PRINT",
+      "module": "打印模板",
+      "feature": "打印模板配置",
+      "exists": false,
+      "verification": "not_verified",
+      "apis": [],
+      "staticApis": [],
+      "struct": null,
+      "limits": "仅表示本轮证据中未发现，不推断平台无此功能（可能位于未采集模块）",
+      "evidence": []
+    },
+    {
+      "id": "F-VIEW-LIST",
+      "module": "视图/列表",
+      "feature": "业务台账/表单数据列表字段配置、筛选、排序、视图",
+      "exists": "partial_static",
+      "verification": "not_verified",
+      "apis": [],
+      "staticApis": [
+        "getFormPage 支持 formSearchEntity 搜索（表单目录级分页过滤，非业务数据列表视图）"
+      ],
+      "struct": "未发现独立“表单视图”配置对象/接口；SubTableControl 有 fieldIds 显示列 + orderContent 排序 + filterParams 筛选 + showNumCount 计数（组件级展示配置，已 api_verified）",
+      "limits": "业务列表视图/全局列表配置 not_verified",
+      "evidence": [
+        "eteams-form-export/normalized/forms"
+      ]
+    },
+    {
+      "id": "F-AUTOMATION",
+      "module": "自动化规则/定时任务",
+      "feature": "自动化规则、定时任务、触发器",
+      "exists": false,
+      "verification": "not_verified",
+      "apis": [],
+      "staticApis": [],
+      "struct": "仅有：新版组件级 eventGroup（11 处，sample_verified）与流程节点菜单；无独立自动化/定时任务配置",
+      "limits": "未发现证据，不推断不存在",
+      "evidence": []
+    },
+    {
+      "id": "F-EXTERNAL-API",
+      "module": "外部接口/数据源",
+      "feature": "外部 API 数据源/集成配置",
+      "exists": false,
+      "verification": "not_verified",
+      "apis": [],
+      "staticApis": [],
+      "struct": "平台内数据源模板（F-DATASOURCE-TEMPLATE）已验证；外部接口配置未发现",
+      "limits": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "F-DASHBOARD",
+      "module": "仪表盘/报表",
+      "feature": "仪表盘页面与报表设计",
+      "exists": "static_only",
+      "verification": "static_verified",
+      "apis": [],
+      "staticApis": [
+        "/api/workflow/report/appformstat/listWorkFlowStatData",
+        "/api/bs/ebuilder/page/list"
+      ],
+      "struct": "仅前端静态接口线索，未探测",
+      "limits": "仪表盘/报表配置结构 not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/_work/js/",
+        "eteams-form-export/evidence/frontend/"
+      ]
+    },
+    {
+      "id": "F-BUTTON",
+      "module": "自定义操作按钮",
+      "feature": "表单/列表自定义操作按钮",
+      "exists": "partial_static",
+      "verification": "sample_verified",
+      "apis": [],
+      "staticApis": [
+        "frontend/newdesigner/form_button_config.js（按钮配置 UI）"
+      ],
+      "struct": "业务表单中 normalized buttons 全为 0；新版布局 comButton 键存在 11 处但全为空数组；无实际自定义按钮样本",
+      "limits": "未发现真实按钮配置样本，配置结构未验证（not_verified）",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/form-event-registry.json"
+      ]
+    },
+    {
+      "id": "F-DATA-RULE",
+      "module": "数据规则/校验规则集",
+      "feature": "表单级数据校验规则集/业务规则",
+      "exists": "partial_static",
+      "verification": "sample_verified",
+      "apis": [],
+      "staticApis": [],
+      "struct": "字段级校验（required/typeLen/maxLen/regular/unique/maxNum/minNum）已验证；字段级条件规则仅老版 73 字段；表单级规则集未发现",
+      "limits": "表单级业务规则/规则集 not_verified",
+      "evidence": [
+        "eteams-research/agents/02-form-logic/field-linkage-registry.json",
+        "eteams-research/agents/02-form-logic/validation-rule-registry.json"
+      ]
+    }
+  ],
+  "caveats": [
+    "证据不足的功能在 platformFeatureChecks 中保留原样 verification=not_verified / exists=false 等表述，仅表示本轮证据中未发现，不推断平台无此功能。",
+    "e-teams 版本号与最终验收数字请以 eteams-research/VALIDATION_MATRIX.json、eteams-research/FINAL_REPORT.md 为准。",
+    "未做任何 eteams 写操作；未采集历史业务数据与人员明细。"
+  ]
+}

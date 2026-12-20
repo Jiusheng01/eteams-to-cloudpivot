@@ -1,0 +1,684 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:44:53",
+ "summary": {
+  "nodeMenuOccurrences": 16247,
+  "distinctMenuTypes": 56,
+  "menuTypes": [
+   "POSTIL_FORWARD",
+   "REPLY",
+   "CIRCULATE_REC",
+   "INTERVENE",
+   "INSTRUCTION",
+   "WATCH",
+   "FORWARD",
+   "FORWARD_BACK",
+   "CIRCULATE",
+   "CIRCULATE_BACK",
+   "REMARKADVICE",
+   "REMARKADVICE_BACK",
+   "REMARKADVICE_END",
+   "REMIND",
+   "MESSAGE_SET",
+   "SUPERVISE",
+   "MATTERS_FORWARD",
+   "MATTERS_GROUP",
+   "COPY_URL",
+   "SET_AS_TODO",
+   "OPEN",
+   "ARICHIVE",
+   "AGENT_BACK",
+   "RESTORE",
+   "CC",
+   "HELP",
+   "CC_BACK",
+   "FLOW_INFO",
+   "APPEND_REMARK",
+   "MODIFY_COMMENT",
+   "MARK_TAG",
+   "TAKE_BACK",
+   "IMPORT",
+   "PRINT",
+   "FORM_LOG",
+   "PRINT_LOG",
+   "DRAFT_OPINION_LOG",
+   "ADD_STEP",
+   "ADD_OPERATOR",
+   "SUBMIT_REJECTNODE",
+   "REMARKADVICE_TURNTODO",
+   "TURNTODO",
+   "WITHDRAW",
+   "AGENT",
+   "APPEAL",
+   "MINUS_OPERATOR",
+   "OVERTIME_SET",
+   "SAVE_DATA",
+   "AGREE",
+   "REJECT",
+   "EXPORT_DETAIL",
+   "IMPORT_DETAIL",
+   "SUBMIT",
+   "DELETE",
+   "REQUEST_IMPORT",
+   "VERIFY",
+   "SAVE_DATA",
+   "TAKE_BACK",
+   "MINUS_OPERATOR",
+   "APPEAL"
+  ],
+  "nodesWithAddAction": 35,
+  "linksWithAddAction": 0,
+  "finding": "节点操作/动作由 nodeMenu（topmenu 339×5 + moremenu 339×20 固定 25 项菜单模板）返回：topmenu 含 INSTRUCTION(批示/指令)/POSTIL_FORWARD/REPLY(征询回复)/CIRCULATE_REC(抄送批注)/INTERVENE(超时干预)；moremenu 含 WATCH/FORWARD(转发)/FORWARD_BACK/CIRCULATE(传阅)/CIRCULATE_BACK/REMARKADVICE 系列/AGENT_BACK(委托收回)/REMIND(催办)/SUPERVISE(督办)/MESSAGE_SET/MATTERS_FORWARD/MATTERS_GROUP/CC(抄送) 等。",
+  "withdrawRejectTransferAddSign": "撤回/驳回/转办/加签：驳回对应连线 isReject=true 出口（退回出口），转办/加签/委托/抄送/传阅/征询属于 nodeMenu 操作类型（FORWARD/AGENT_BACK/CC/CIRCULATE/REPLY 等）；该租户 nodeMenu 对每个节点返回同样 25 项菜单配置（useable 指示是否可用）。"
+ },
+ "nodeMenuGroups": {
+  "topmenu": 4161,
+  "moremenu": 12086,
+  "hidemenu": 0
+ },
+ "menuRegistry": [
+  {
+   "group": "topmenu",
+   "menutype": "POSTIL_FORWARD",
+   "defaultName": "转发批注",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "REPLY",
+   "defaultName": "征询回复",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "CIRCULATE_REC",
+   "defaultName": "批示",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "INTERVENE",
+   "defaultName": "超时干预",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "INSTRUCTION",
+   "defaultName": "抄送批注",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "WATCH",
+   "defaultName": "关注",
+   "occurrences": 339,
+   "useableTrue": 337,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "FORWARD",
+   "defaultName": "转发",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "FORWARD_BACK",
+   "defaultName": "转发收回",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "CIRCULATE",
+   "defaultName": "传阅",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "CIRCULATE_BACK",
+   "defaultName": "传阅收回",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REMARKADVICE",
+   "defaultName": "意见征询",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REMARKADVICE_BACK",
+   "defaultName": "征询收回",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REMARKADVICE_END",
+   "defaultName": "结束征询",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REMIND",
+   "defaultName": "催办",
+   "occurrences": 339,
+   "useableTrue": 338,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MESSAGE_SET",
+   "defaultName": "消息接收设置",
+   "occurrences": 339,
+   "useableTrue": 338,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "SUPERVISE",
+   "defaultName": "督办",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MATTERS_FORWARD",
+   "defaultName": "事项分享",
+   "occurrences": 339,
+   "useableTrue": 337,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MATTERS_GROUP",
+   "defaultName": "事项群聊",
+   "occurrences": 339,
+   "useableTrue": 337,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "COPY_URL",
+   "defaultName": "复制链接",
+   "occurrences": 339,
+   "useableTrue": 338,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "SET_AS_TODO",
+   "defaultName": "设为待办事项",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "OPEN",
+   "defaultName": "启用",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "ARICHIVE",
+   "defaultName": "强制结束",
+   "occurrences": 339,
+   "useableTrue": 162,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "AGENT_BACK",
+   "defaultName": "委托收回",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "RESTORE",
+   "defaultName": "恢复",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "CC",
+   "defaultName": "抄送",
+   "occurrences": 339,
+   "useableTrue": 272,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "HELP",
+   "defaultName": "帮助",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "CC_BACK",
+   "defaultName": "抄送收回",
+   "occurrences": 339,
+   "useableTrue": 133,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "FLOW_INFO",
+   "defaultName": "流程信息",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "APPEND_REMARK",
+   "defaultName": "追加意见",
+   "occurrences": 339,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MODIFY_COMMENT",
+   "defaultName": "修改意见",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MARK_TAG",
+   "defaultName": "标记标签",
+   "occurrences": 339,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "TAKE_BACK",
+   "defaultName": "强制收回",
+   "occurrences": 325,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "IMPORT",
+   "defaultName": "复制流程",
+   "occurrences": 309,
+   "useableTrue": 308,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "PRINT",
+   "defaultName": "打印",
+   "occurrences": 309,
+   "useableTrue": 308,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "FORM_LOG",
+   "defaultName": "表单日志",
+   "occurrences": 309,
+   "useableTrue": 309,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "PRINT_LOG",
+   "defaultName": "打印日志",
+   "occurrences": 309,
+   "useableTrue": 309,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "DRAFT_OPINION_LOG",
+   "defaultName": "拟签意见日志",
+   "occurrences": 309,
+   "useableTrue": 309,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "ADD_STEP",
+   "defaultName": "加签",
+   "occurrences": 273,
+   "useableTrue": 272,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "ADD_OPERATOR",
+   "defaultName": "加审",
+   "occurrences": 273,
+   "useableTrue": 270,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "SUBMIT_REJECTNODE",
+   "defaultName": "提交至退回节点",
+   "occurrences": 273,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REMARKADVICE_TURNTODO",
+   "defaultName": "征询转办",
+   "occurrences": 273,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "TURNTODO",
+   "defaultName": "转办",
+   "occurrences": 273,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "WITHDRAW",
+   "defaultName": "撤回",
+   "occurrences": 273,
+   "useableTrue": 273,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "AGENT",
+   "defaultName": "委托",
+   "occurrences": 273,
+   "useableTrue": 271,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "APPEAL",
+   "defaultName": "退回申请",
+   "occurrences": 272,
+   "useableTrue": 273,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "MINUS_OPERATOR",
+   "defaultName": "减审",
+   "occurrences": 271,
+   "useableTrue": 104,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "OVERTIME_SET",
+   "defaultName": "超时设置",
+   "occurrences": 267,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "SAVE_DATA",
+   "defaultName": "保存",
+   "occurrences": 249,
+   "useableTrue": 268,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "AGREE",
+   "defaultName": "批准",
+   "occurrences": 183,
+   "useableTrue": 183,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "REJECT",
+   "defaultName": "退回",
+   "occurrences": 183,
+   "useableTrue": 183,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "EXPORT_DETAIL",
+   "defaultName": "明细导出",
+   "occurrences": 154,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "IMPORT_DETAIL",
+   "defaultName": "明细导入",
+   "occurrences": 126,
+   "useableTrue": 0,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "SUBMIT",
+   "defaultName": "提交",
+   "occurrences": 65,
+   "useableTrue": 65,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "DELETE",
+   "defaultName": "删除",
+   "occurrences": 65,
+   "useableTrue": 64,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "REQUEST_IMPORT",
+   "defaultName": "导入流程",
+   "occurrences": 56,
+   "useableTrue": 56,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "VERIFY",
+   "defaultName": "确认",
+   "occurrences": 25,
+   "useableTrue": 25,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "SAVE_DATA",
+   "defaultName": "保存",
+   "occurrences": 24,
+   "useableTrue": 268,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "TAKE_BACK",
+   "defaultName": "强制收回",
+   "occurrences": 14,
+   "useableTrue": 339,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "moremenu",
+   "menutype": "MINUS_OPERATOR",
+   "defaultName": "减审",
+   "occurrences": 2,
+   "useableTrue": 104,
+   "verificationLevel": "api_verified"
+  },
+  {
+   "group": "topmenu",
+   "menutype": "APPEAL",
+   "defaultName": "退回申请",
+   "occurrences": 1,
+   "useableTrue": 273,
+   "verificationLevel": "api_verified"
+  }
+ ],
+ "menuItemKeys": {
+  "id": 16247,
+  "workflowId": 16247,
+  "nodeId": 16247,
+  "requestId": 16247,
+  "title": 16247,
+  "titleOtherParams": 16247,
+  "creator": 16247,
+  "deleteType": 16247,
+  "orderid": 16247,
+  "menutype": 16247,
+  "logtype": 16247,
+  "useable": 16247,
+  "istop": 16247,
+  "defaultSign": 16247,
+  "defaultSignOtherParams": 16247,
+  "feedbackControl": 16247,
+  "datasrc": 16247,
+  "menuKey": 16247,
+  "subwfsetid": 16247,
+  "addStepMode": 16247,
+  "defaultName": 16247,
+  "showSetting": 16247,
+  "showExplain": 16247,
+  "disable": 16247,
+  "showDefaultSign": 16247,
+  "showFeedBackControl": 16247,
+  "globalPCHide": 16247,
+  "globalMHide": 16247,
+  "explainTxt": 1017
+ },
+ "actionLikeNodeSetKeys": {},
+ "nodeSetCommonValues": {
+  "nodeName": 339,
+  "dataSecuritySet": 339,
+  "logSet": 339,
+  "selectNextFlowSet": 339,
+  "nodeType": 339,
+  "fieldCheckSet": 339,
+  "rnsOperatorName": 339,
+  "nodeNameMultilang": 339,
+  "operator": 339,
+  "overTimeSet": 339,
+  "emptyHandleSet": 339,
+  "nodeTitle": 339,
+  "afterAddSet": 339,
+  "aiCheckSet": 339,
+  "nodeAttr": 339,
+  "agreementSet": 339,
+  "nodeSignSet": 339,
+  "fieldPermission": 339,
+  "nodeSymbol": 339,
+  "subWfSet": 309,
+  "addAction": 309,
+  "voteSet": 208,
+  "createAllowAddNode": 65,
+  "createAllowAddOperator": 65
+ },
+ "samples": [
+  {
+   "workflowName": "地址逾期登记单",
+   "nodeName": "发起节点",
+   "nodeType": "0",
+   "group": "topmenu",
+   "menu": {
+    "menutype": "SUBMIT",
+    "defaultName": "提交",
+    "title": "",
+    "useable": 1,
+    "istop": 1,
+    "showSetting": false,
+    "showExplain": false,
+    "disable": false,
+    "menuKey": 0,
+    "logtype": 0,
+    "feedbackControl": 0,
+    "subwfsetid": "0",
+    "addStepMode": 0
+   }
+  },
+  {
+   "workflowName": "地址逾期登记单",
+   "nodeName": "发起节点",
+   "nodeType": "0",
+   "group": "topmenu",
+   "menu": {
+    "menutype": "SAVE_DATA",
+    "defaultName": "保存",
+    "title": "",
+    "useable": 1,
+    "istop": 1,
+    "showSetting": false,
+    "showExplain": false,
+    "disable": false,
+    "menuKey": 0,
+    "logtype": 0,
+    "feedbackControl": 0,
+    "subwfsetid": "0",
+    "addStepMode": 0
+   }
+  },
+  {
+   "workflowName": "地址逾期登记单",
+   "nodeName": "发起节点",
+   "nodeType": "0",
+   "group": "topmenu",
+   "menu": {
+    "menutype": "DELETE",
+    "defaultName": "删除",
+    "title": "",
+    "useable": 1,
+    "istop": 1,
+    "showSetting": true,
+    "showExplain": false,
+    "disable": false,
+    "menuKey": 0,
+    "logtype": 0,
+    "feedbackControl": 0,
+    "subwfsetid": "0",
+    "addStepMode": 0
+   }
+  }
+ ]
+}

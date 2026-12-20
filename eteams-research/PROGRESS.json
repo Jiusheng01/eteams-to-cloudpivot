@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T21:56:49",
+  "phase": "completed",
+  "overallStatus": "completed",
+  "summary": {
+    "agentsLaunched": 6,
+    "agentsRunning": 0,
+    "agentsCompleted": 6,
+    "concurrencyLimit": 6,
+    "agentsFailed": 6,
+    "agentsCompletedByLead": 6
+  },
+  "completedLeaderSteps": [
+    "读取已有 AGENTS/TASKS/PROGRESS/记忆与表单/流程采集报告",
+    "独立复核基线：157启用/23删除/115新版/42老版/2655字段/42子表/1215原始文件/66流程/339节点",
+    "建立 eteams-research 目录与共享 RESEARCH_BRIEF.md",
+    "建立只读API网关 tools/eteams_api.mjs 并验证 getFormPage 只读调用成功",
+    "并行启动6个子智能体（后台运行）：01-controls/02-form-logic/03-relations/04-workflows/05-platform/06-automation",
+    "主智能体接管并完成 01-06 全部模块产物",
+    "建立 Source IR（schema + 4 示例）与离线工具链（12/12 测试通过）",
+    "汇总 knowledge-base（17 文档 + 注册表 + 10 样本）",
+    "生成 FINAL_REPORT.md、SOURCE_CAPABILITY_MATRIX.json、EVIDENCE_INDEX.json、VALIDATION_MATRIX.json、UNRESOLVED_ITEMS.json、eteams-source-knowledge-base.zip",
+    "交付物审计通过：0 缺失、0 JSON 错误、0 敏感命中"
+  ],
+  "agents": [
+    {
+      "id": "task-01",
+      "agent": "01-controls",
+      "title": "表单控件及属性深度研究",
+      "status": "completed_by_lead",
+      "workdir": "agents/01-controls",
+      "outputsObserved": [
+        "control-registry.json",
+        "control-property-registry.json",
+        "control-defaults.json",
+        "designer-version-diff.json",
+        "control-evidence-index.json",
+        "report.md"
+      ]
+    },
+    {
+      "id": "task-02",
+      "agent": "02-form-logic",
+      "title": "公式、联动及表单业务逻辑",
+      "status": "completed_by_lead",
+      "workdir": "agents/02-form-logic",
+      "outputsObserved": [
+        "formula-registry.json",
+        "formula-function-registry.json",
+        "formula-field-mapping.json",
+        "form-event-registry.json",
+        "field-linkage-registry.json",
+        "validation-rule-registry.json",
+        "report.md"
+      ]
+    },
+    {
+      "id": "task-03",
+      "agent": "03-relations",
+      "title": "关联字段、子表及跨表依赖",
+      "status": "completed_by_lead",
+      "workdir": "agents/03-relations",
+      "outputsObserved": [
+        "relation-type-registry.json",
+        "relation-property-registry.json",
+        "subtable-schema.json",
+        "external-detail-schema.json",
+        "datasource-template-registry.json",
+        "dependency-graph.json",
+        "unresolved-dependencies.json",
+        "report.md"
+      ]
+    },
+    {
+      "id": "task-04",
+      "agent": "04-workflows",
+      "title": "审批流程深度研究",
+      "status": "completed_by_lead",
+      "workdir": "agents/04-workflows",
+      "outputsObserved": [
+        "workflow-schema.json",
+        "workflow-node-registry.json",
+        "workflow-edge-schema.json",
+        "workflow-condition-schema.json",
+        "workflow-participant-registry.json",
+        "workflow-permission-schema.json",
+        "workflow-action-registry.json",
+        "workflow-form-mapping.json",
+        "report.md"
+      ]
+    },
+    {
+      "id": "task-05",
+      "agent": "05-platform",
+      "title": "其他平台配置研究",
+      "status": "completed_by_lead",
+      "workdir": "agents/05-platform",
+      "outputsObserved": [
+        "platform-feature-catalog.json",
+        "application-schema.json",
+        "view-schema.json",
+        "automation-schema.json",
+        "print-template-schema.json",
+        "permission-reference-schema.json",
+        "report.md"
+      ]
+    },
+    {
+      "id": "task-06",
+      "agent": "06-automation",
+      "title": "自动化采集工具及统一配置模型",
+      "status": "completed_by_lead",
+      "workdir": "agents/06-automation",
+      "outputsObserved": [
+        "api-registry.json",
+        "source-ir-schema.json",
+        "source-ir-examples/",
+        "collector/",
+        "validators/",
+        "tests/",
+        "usage.md",
+        "report.md"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-BROWSER-CONCURRENCY",
+      "status": "mitigated",
+      "description": "所有真实只读API调用经 tools/eteams_api.mjs 文件锁串行化，避免多个子智能体同时操作同一页面"
+    }
+  ],
+  "lastCheckpoint": "2026-12-18T21:56:49",
+  "note": "六个后台子智能体在运行约19分钟后均因 429 频率限制失败；已保留各自目录中间产物（a02 公式接口探测与前端 chunk、a03 未解决依赖只读响应、a04 探索脚本、a05 前端 chunk、a06 部分 collector 代码）。主智能体接管全部模块建设，沿用其证据继续完成。"
+}

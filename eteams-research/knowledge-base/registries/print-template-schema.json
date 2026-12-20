@@ -1,0 +1,15 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:47:50",
+ "status": "not_found_in_current_evidence",
+ "summary": {
+  "printTemplateConfigFound": false,
+  "printApiHintsInFrontendJs": 0
+ },
+ "finding": "在 29 个前端 JS（表单管理/新版设计器/工作台二开页面 chunk）与 180 个表单 raw 响应、66 个流程 raw 响应中均未发现“打印模板/print template”配置对象或接口证据。既有表单配置中“打印状态/待回执/归档状态”等字段为业务字段，与打印模板配置无关。",
+ "limits": [
+  "未发现不等于平台不存在：可能位于业务台账数据列表/应用页面等未采集模块",
+  "列为 not_verified / needs_dependency；如需结论须在测试租户只读抓包或平台实验"
+ ],
+ "schema": null
+}

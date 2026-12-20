@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-rules-index",
+  "applicableVersion": "8.6.51",
+  "title": "业务规则 / 数据规则 / 计算规则索引",
+  "summary": {
+    "businessRules": 7,
+    "businessRuleCodes": [
+      "Available",
+      "Cancel",
+      "Create",
+      "Delete",
+      "GetList",
+      "Load",
+      "Update"
+    ],
+    "dataRules": 8,
+    "checkTypeDistribution": {
+      "4": 8
+    },
+    "allHaveMaxLength200": true,
+    "calculationRuleSamples": 0,
+    "automationTimedTask": "not_verified"
+  },
+  "businessRules": [
+    {
+      "code": "Available",
+      "name": "流程生效",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "bd2e0c86e6ac4a06b26ec54366e78eb0",
+      "runtimeId": "998ded18602344c7855f83a5042a956d",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "Cancel",
+      "name": "流程作废",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "0861d58b56ad4f80a3e29d1eb8956a37",
+      "runtimeId": "58770cc455964c8cbd16f94f185d07b0",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "Create",
+      "name": "数据新增",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "ae5eb73cbdbb471e81548b8e7bffcc20",
+      "runtimeId": "a30463c8830d445fbb00cf2140952349",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "Delete",
+      "name": "数据删除",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "90d048fb6c2049a191ce8509ea081685",
+      "runtimeId": "db786c8fbeb443c0acd8c1c2a312b924",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "GetList",
+      "name": "加载列表数据",
+      "bizRuleType": 1,
+      "bizRuleTypeDecoded": "GET_LIST",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "cfafa93835af46da80eba85ed6fec0fb",
+      "runtimeId": "42b0f0e1bd6f4f87b6d37c344d2cf58c",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "Load",
+      "name": "加载表单详情",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "01d610eea6a6443c9eac9b16d6f0fa63",
+      "runtimeId": "c7e54bfcd7de4e8095047992030db493",
+      "validationStatus": "sample_verified"
+    },
+    {
+      "code": "Update",
+      "name": "数据更新",
+      "bizRuleType": 0,
+      "bizRuleTypeDecoded": "DATA_OP",
+      "defaultRule": true,
+      "enabled": true,
+      "designId": "a7a29a95cd9d4e508164e21065290e5d",
+      "runtimeId": "558b0131638c4040a5ecb1fe7844f016",
+      "validationStatus": "sample_verified"
+    }
+  ],
+  "dataRuleSample": {
+    "id": "0d01510408ec496dba0010b41aa3435d",
+    "propertyName": "统一社会信用代码",
+    "propertyExists": true,
+    "ruleType": {
+      "dataRuleTypeApi": 1,
+      "dataRuleTypeNameFromZip": "CHECK_RULE",
+      "interpretation": "CHECK_RULE（校验规则，由 ZIP dataRuleType 字符串对照确认）"
+    },
+    "checkType": 4,
+    "checkTypeMeaning": "未声明（API 无枚举说明，ZIP 同值 4；不猜测具体校验子类型）",
+    "parameters": {
+      "maxLength": 200
+    },
+    "name": null,
+    "errorMessage": null,
+    "validationCondition": {
+      "condition": null,
+      "note": "API/ZIP 均未返回自定义表达式/条件；仅 maxLength 参数。"
+    },
+    "jsonPath": "meta/dm/wef_3155597513032468371.dm.json#/bizDataRuleModels[id=0d01510408ec496dba0010b41aa3435d]",
+    "validationStatus": "sample_verified"
+  },
+  "calculationRule": {
+    "validationStatus": "needs_dependency",
+    "summary": {
+      "independentCalculationRuleSample": 0,
+      "known": "地址池 data-rules 8条均为CHECK_RULE/无calculateRule；业务规则7条customActions=0；公式控件89在Agent03表单库另有all_001 ABS(8)单样本",
+      "calculationRuleExecution": "not_verified"
+    },
+    "unresolved": [
+      "未取得计算规则模块的API或原生ZIP存储位置",
+      "不把表单计算公式控件89等同于独立计算规则",
+      "需后续从已加载前端JS/其他应用样本定位"
+    ]
+  },
+  "notes": [
+    "地址池 7 业务规则全部系统默认、启用；customActions=0、条件路由=0、字段映射=0。",
+    "地址池 8 数据规则全部 CHECK_RULE / checkType=4 / maxLength=200；checkType=4 语义未声明，不猜测。",
+    "独立计算规则、动作流、定时任务无真实样本 → needs_dependency / not_verified。"
+  ],
+  "relatedFeatures": [
+    "CP-RULE-01",
+    "CP-RULE-02",
+    "CP-RULE-03",
+    "CP-RULE-04",
+    "CP-RULE-05",
+    "CP-RULE-06",
+    "CP-RULE-07",
+    "CP-RULE-08"
+  ]
+}

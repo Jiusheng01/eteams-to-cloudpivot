@@ -1,0 +1,329 @@
+{
+ "formId": "7962678682880711187",
+ "formName": "合同台账",
+ "note": "老版 SubTableControl（关联子表展示控件，不存储数据）；证据 raw/forms/biaoge/7962678682880711187/preview.json layoutDetail 与桌面 eteams-7962678682880711187/subtable-config.json",
+ "controls": [
+  {
+   "designer": "old",
+   "formId": "7962678682880711187",
+   "formName": "合同台账",
+   "module": "biaoge",
+   "title": "收款记录",
+   "controlsKey": "SubTableControl",
+   "componentKey": "SubTableControl",
+   "targetFormId": "1622678715168511432",
+   "targetFormName": "收款登记单",
+   "targetModule": "workflow",
+   "workflowId": "",
+   "displayColumns": [
+    "FRCREATOR_提交人",
+    "FRCREATETIME_提交时间",
+    "FRSTATUS_审批状态",
+    "3505304581243880792_到款时间",
+    "7965408686935918259_到账金额",
+    "3506142340807252358_核收金额"
+   ],
+   "filterParams": {
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "1475811899543238822"
+     }
+    ]
+   },
+   "filterQueryParams": {
+    "formId": "1622678715168511432",
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "fieldTitle": "关联台账",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "1475811899543238822"
+     }
+    ]
+   },
+   "conditionOperate": "and",
+   "filterIsNull": "true",
+   "orderContent": "",
+   "showNumCount": "true",
+   "isShow": "true",
+   "isFilterSub": "false",
+   "rawKeys": [
+    "title",
+    "orderContent",
+    "showNumCount",
+    "filterIsNull",
+    "formName",
+    "componentKey",
+    "objectId",
+    "filterParams",
+    "order",
+    "fieldId",
+    "formId",
+    "filterQueryParams",
+    "smodule",
+    "conditionOperate",
+    "index",
+    "isFilterSub",
+    "isShow",
+    "titleLayout",
+    "formEntity",
+    "describe",
+    "position",
+    "tempId",
+    "sformId",
+    "workflowId",
+    "fieldIds"
+   ],
+   "evidenceFile": "../eteams-form-export/raw/forms/biaoge/7962678682880711187/preview.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "designer": "old",
+   "formId": "7962678682880711187",
+   "formName": "合同台账",
+   "module": "biaoge",
+   "title": "批量收款记录",
+   "controlsKey": "SubTableControl",
+   "componentKey": "SubTableControl",
+   "targetFormId": "5215406004536154952",
+   "targetFormName": "批量收款登记",
+   "targetModule": "workflow",
+   "workflowId": "",
+   "displayColumns": [
+    "FRCREATOR_提交人",
+    "FRCREATETIME_提交时间",
+    "FRSTATUS_审批状态",
+    "3505406014813967890_到款时间",
+    "3505889960950381855_到账金额",
+    "7966142381191461234_核收金额"
+   ],
+   "filterParams": {
+    "filterFormDatas": [
+     {
+      "subFormId": "4745658813971594318",
+      "sourceType": "variable",
+      "term": "eq",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "3505889960950381854"
+     }
+    ]
+   },
+   "filterQueryParams": {
+    "formId": "5215406004536154952",
+    "filterFormDatas": [
+     {
+      "subFormId": "4745658813971594318",
+      "sourceType": "variable",
+      "term": "eq",
+      "fieldTitle": "合同台账",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "3505889960950381854"
+     }
+    ]
+   },
+   "conditionOperate": "and",
+   "filterIsNull": "true",
+   "orderContent": "",
+   "showNumCount": "true",
+   "isShow": "true",
+   "isFilterSub": "true",
+   "rawKeys": [
+    "title",
+    "orderContent",
+    "showNumCount",
+    "filterIsNull",
+    "formName",
+    "componentKey",
+    "objectId",
+    "filterParams",
+    "order",
+    "fieldId",
+    "formId",
+    "filterQueryParams",
+    "smodule",
+    "conditionOperate",
+    "index",
+    "isFilterSub",
+    "isShow",
+    "titleLayout",
+    "formEntity",
+    "describe",
+    "position",
+    "tempId",
+    "sformId",
+    "workflowId",
+    "fieldIds"
+   ],
+   "evidenceFile": "../eteams-form-export/raw/forms/biaoge/7962678682880711187/preview.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "designer": "old",
+   "formId": "7962678682880711187",
+   "formName": "合同台账",
+   "module": "biaoge",
+   "title": "开票记录",
+   "controlsKey": "SubTableControl",
+   "componentKey": "SubTableControl",
+   "targetFormId": "7412562138404652952",
+   "targetFormName": "发票申请",
+   "targetModule": "workflow",
+   "workflowId": "",
+   "displayColumns": [
+    "FRCREATOR_提交人",
+    "FRSTATUS_审批状态",
+    "4742562141893799884_开票单位",
+    "789121380968513537_类型",
+    "4742687109601657813_开票日期",
+    "4742687109601657814_发票号码"
+   ],
+   "filterParams": {
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "4742687109601657811"
+     }
+    ]
+   },
+   "filterQueryParams": {
+    "formId": "7412562138404652952",
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "fieldTitle": "关联合同",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "4742687109601657811"
+     }
+    ]
+   },
+   "conditionOperate": "and",
+   "filterIsNull": "true",
+   "orderContent": "",
+   "showNumCount": "true",
+   "isShow": "true",
+   "isFilterSub": "false",
+   "rawKeys": [
+    "title",
+    "orderContent",
+    "showNumCount",
+    "filterIsNull",
+    "formName",
+    "componentKey",
+    "objectId",
+    "filterParams",
+    "order",
+    "fieldId",
+    "formId",
+    "filterQueryParams",
+    "smodule",
+    "conditionOperate",
+    "index",
+    "isFilterSub",
+    "isShow",
+    "titleLayout",
+    "formEntity",
+    "describe",
+    "position",
+    "tempId",
+    "sformId",
+    "workflowId",
+    "fieldIds"
+   ],
+   "evidenceFile": "../eteams-form-export/raw/forms/biaoge/7962678682880711187/preview.json",
+   "verificationLevel": "api_verified"
+  },
+  {
+   "designer": "old",
+   "formId": "7962678682880711187",
+   "formName": "合同台账",
+   "module": "biaoge",
+   "title": "退款记录",
+   "controlsKey": "SubTableControl",
+   "componentKey": "SubTableControl",
+   "targetFormId": "798762169432637464",
+   "targetFormName": "退款与业务支出申请表",
+   "targetModule": "workflow",
+   "workflowId": "",
+   "displayColumns": [
+    "FRCREATOR_提交人",
+    "FRCREATETIME_提交时间",
+    "FRSTATUS_审批状态",
+    "798871721114853377_实际收款人",
+    "798797495565541378_退款/支出原因",
+    "798825502885044227_退款/支出金额"
+   ],
+   "filterParams": {
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "798810380355526659"
+     }
+    ]
+   },
+   "filterQueryParams": {
+    "formId": "798762169432637464",
+    "filterFormDatas": [
+     {
+      "sourceType": "variable",
+      "term": "eq",
+      "fieldTitle": "合同台账",
+      "sourceFile": "thisData",
+      "com_key": "FormComponent",
+      "fieldId": "798810380355526659"
+     }
+    ]
+   },
+   "conditionOperate": "and",
+   "filterIsNull": "false",
+   "orderContent": "",
+   "showNumCount": "true",
+   "isShow": "true",
+   "isFilterSub": "true",
+   "rawKeys": [
+    "title",
+    "orderContent",
+    "showNumCount",
+    "filterIsNull",
+    "formName",
+    "componentKey",
+    "objectId",
+    "filterParams",
+    "order",
+    "fieldId",
+    "formId",
+    "filterQueryParams",
+    "smodule",
+    "conditionOperate",
+    "index",
+    "isFilterSub",
+    "isShow",
+    "titleLayout",
+    "formEntity",
+    "describe",
+    "position",
+    "tempId",
+    "sformId",
+    "workflowId",
+    "fieldIds"
+   ],
+   "evidenceFile": "../eteams-form-export/raw/forms/biaoge/7962678682880711187/preview.json",
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

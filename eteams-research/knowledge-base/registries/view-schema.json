@@ -1,0 +1,255 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:47:50",
+ "status": "partially_verified_component_level_only",
+ "summary": {
+  "globalFormViewConfigFound": false,
+  "componentLevelDisplayConfig": [
+   "SubTableControl.displayColumns(fieldIds)",
+   "SubTableControl.orderContent（排序）",
+   "SubTableControl.showNumCount（计数）",
+   "SubTableControl.filterParams（筛选）",
+   "FormComponent 关联筛选 filterParams/filterQueryParams",
+   "新版 SubTable config filter/dataset/field/columns"
+  ],
+  "staticApiHints": [
+   {
+    "path": "/api/formdatareport/formreportdatastat/findRowListStatForSubTableControl",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/formdatareport/formreportdatastat/queryNumberFieldStats",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/formdatareport/reportform/hasCreatePermission",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/workflow/report/appformstat/listWorkFlowStatData",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/formdatareport/biaoge/queryFormAllAuth",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/formdatareport/formreportdatastat/queryScanFormDatas",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/formdatareport/form/field/manage/getFormField",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/workflow/list/customset/flowOpenType",
+    "occurrences": 3,
+    "files": [
+     "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+     "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+     "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+    ]
+   },
+   {
+    "path": "/api/form/subform/card/template/listTemplatePage",
+    "occurrences": 1,
+    "files": [
+     "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+    ]
+   },
+   {
+    "path": "/api/bs/ebuilder/page/list",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/coms_common_db7a143a.js"
+    ]
+   },
+   {
+    "path": "/api/form/datasources/listFormDataTemplateRel",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+    ]
+   },
+   {
+    "path": "/api/form/local/listWorkflowIdByFormId",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/workflow/report/appformstat/listWorkFlowStatData",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/form/flow/template/list",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/lib.js"
+    ]
+   },
+   {
+    "path": "/api/cusapp/app/listClassification",
+    "occurrences": 1,
+    "files": [
+     "agents/05-platform/_work/js/RouteCusAppMain_4ec9ae15.js"
+    ]
+   }
+  ]
+ },
+ "finding": "未在表单配置/流程配置/现有抓包中发现“表单视图/列表字段/筛选/排序/统计分组”的独立持久化配置对象与只读列表接口；业务台账列表（数据列表）的列配置可能位于报表/应用页面模块（对应前端静态路径 /api/formdatareport/formreportdatastat/*、/api/bs/ebuilder/page/list 等），本轮未探测。已 api_verified 的仅有关联/子表控件级的显示列、排序、筛选、计数配置。",
+ "schema_componentLevel": {
+  "SubTableControl": {
+   "displayColumns": "fieldIds string[]（\"fieldId_标题\"或系统列）",
+   "orderContent": "排序配置（样本见 agents/03-relations/external-detail-schema.json）",
+   "showNumCount": "是否显示条数",
+   "filterParams/filterQueryParams": "动态查询筛选条件",
+   "isShow": "是否显示"
+  },
+  "FormComponent": {
+   "filterParams": "关联目标过滤条件",
+   "selectColumn/columnFields": "带回列（样本中多为空）"
+  }
+ },
+ "staticInterfaceCandidates": [
+  {
+   "path": "/api/task/task-form/queryByTenant",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/form/query",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/related_config.js"
+   ]
+  },
+  {
+   "path": "/api/bs/ebuilder/page/list",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/coms_common_db7a143a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataList",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataSourcesByTemplateValueKey",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/findRowListStatForSubTableControl",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/flowdatastat/findRowListStatForSubTableControl",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/project/formdatastat/queryTasksForFrom",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/queryNumberFieldStats",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/reportform/hasCreatePermission",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/report/appformstat/listWorkFlowStatData",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/biaoge/queryFormAllAuth",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/queryScanFormDatas",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataSourcesByTemplateId/",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataListByLevelType",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/form/field/manage/getFormField",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  }
+ ],
+ "verificationLevel": "sample_verified",
+ "verificationNotes": "组件级展示配置 sample_verified；全局视图/列表配置 not_verified"
+}

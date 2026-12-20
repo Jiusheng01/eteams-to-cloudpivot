@@ -1,0 +1,1017 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:47:50",
+ "summary": {
+  "modulesEvaluated": 20,
+  "verifiedReadable": 6,
+  "staticOnly": 8,
+  "sampleVerified": 2,
+  "notVerifiedOrNotFound": 4,
+  "keywordsInFrontendJs": {},
+  "frontendJsFilesScanned": 29,
+  "honestyNote": "本模块只把“已在真实响应/原始配置中验证”的功能标为 api_verified/sample_verified；仅在前端 JS 出现接口路径的标 static_verified；“未发现证据”如实标 not_verified，不根据其他低代码平台功能推测泛微存在该功能。未调用任何写接口，未采集组织/人员/权限明细。"
+ },
+ "scannedJsFiles": [
+  "../eteams-form-export/evidence/frontend/form_manage.js",
+  "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/config.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/config_chunk13.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/form_builder.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/form_button_config.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/form_config.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/form_field_config.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/lib_formbuilder.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/other_field_design.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page~pathdef_pathlist_pathadd_com.js",
+  "../eteams-form-export/evidence/frontend/newdesigner/related_config.js",
+  "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js",
+  "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_cusapp_main_167ab566.js",
+  "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~route_pc_cusapp_main_7a5a6ffe.js",
+  "agents/05-platform/_work/js/columns_setting.js",
+  "agents/05-platform/_work/js/coms_common_db7a143a.js",
+  "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js",
+  "agents/05-platform/_work/js/field_manage.js",
+  "agents/05-platform/_work/js/FormLayoutList~basic_form_setting~batch_maintenance~batch_maintenance_layout~browser-manager~custom_~514c3f30.js",
+  "agents/05-platform/_work/js/form_setting.js",
+  "agents/05-platform/_work/js/lib.js",
+  "agents/05-platform/_work/js/menu_63808312.js",
+  "agents/05-platform/_work/js/RouteCusAppMain_4ec9ae15.js",
+  "agents/05-platform/_work/js/route_pc_cusapp_main_52c481ee.js",
+  "agents/05-platform/_work/js/workflow_cus_form_manager.js",
+  "agents/05-platform/_work/js/workflow_setting.js"
+ ],
+ "frontendStaticApiPaths": [
+  {
+   "path": "/api/authresp/table/authRespTableSet",
+   "occurrences": 6,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/initLayout",
+   "occurrences": 5,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/form_builder.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/form_field_config.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/other_field_design.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/getFormFieldTemplateBuilder",
+   "occurrences": 5,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/form_builder.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/form_field_config.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/other_field_design.js"
+   ]
+  },
+  {
+   "path": "/api/crm/approveForm/findCustomerProperty",
+   "occurrences": 4,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/list/customset/flowOpenType",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/core/flowPage/getSignConfigs",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/auth/menu/check-menu",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/bs/workflow/pathdef/frame/getUserPathPermission",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/bs/workflow/pathdef/authResp",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/pathdef_formdesigner_page.js",
+    "../eteams-form-export/evidence/frontend/workflow_cus_form_manager.js",
+    "agents/05-platform/_work/js/workflow_cus_form_manager.js"
+   ]
+  },
+  {
+   "path": "/api/bs/hrm/organization/getFormId",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/doc/form/builder/loadDocForm",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+    "../eteams-form-export/evidence/frontend/newdesigner/related_config.js"
+   ]
+  },
+  {
+   "path": "/api/task/task-form/queryByTenant",
+   "occurrences": 3,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/bs/i18n/multilangLabel/saveLabel",
+   "occurrences": 3,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js",
+    "agents/05-platform/_work/js/FormLayoutList~basic_form_setting~batch_maintenance~batch_maintenance_layout~browser-manager~custom_~514c3f30.js",
+    "agents/05-platform/_work/js/field_manage.js"
+   ]
+  },
+  {
+   "path": "/api/hr/userInfo/getTargetForm",
+   "occurrences": 2,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/project/mainline-form",
+   "occurrences": 2,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/project/mainline-form/loadMainlineForm",
+   "occurrences": 2,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/generatorIds",
+   "occurrences": 2,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/lib_formbuilder.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/permissionForm/table/info",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/file/preview",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/coms_common_db7a143a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/batchDeleteTemplate",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/uploadExcelDataPreview",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/copyDataTemplate",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/bs/form/msg/multilangset/getdata",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/FormLayoutList~basic_form_setting~batch_maintenance~batch_maintenance_layout~browser-manager~custom_~514c3f30.js",
+    "agents/05-platform/_work/js/field_manage.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/getPinyin",
+   "occurrences": 2,
+   "files": [
+    "agents/05-platform/_work/js/FormLayoutList~basic_form_setting~batch_maintenance~batch_maintenance_layout~browser-manager~custom_~514c3f30.js",
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/subform/card/template/listTemplatePage",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/form/subform/card/template/saveTemplate",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/form/subform/card/template/deleteTemplate",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/form/subform/card/template/getByTemplateId",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/bs/hrm/defined/getTargetForm",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/crm/orderform/pageQueryByTypeAndKey",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/crm/contract/pageQueryByTypeAndKey",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ]
+  },
+  {
+   "path": "/api/crm/contract/isNewTenantOfContract",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/related_config.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/form/query",
+   "occurrences": 1,
+   "files": [
+    "../eteams-form-export/evidence/frontend/newdesigner/related_config.js"
+   ]
+  },
+  {
+   "path": "/api/bs/cusapp/multilangset/getdata",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/permissionForm/table/deletePermission",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/permissionForm/table/add",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/permissionForm/table/sort",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/permissionForm/table/update",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/AppPageComp~CorsSettingComp~CusAppMenu~CusAppPage~EditMenuSettingPageComp~SetMenuDialog~route_pc_bui~df32f5c1_6609cbd2.js"
+   ]
+  },
+  {
+   "path": "/api/bs/ebuilder/page/list",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/coms_common_db7a143a.js"
+   ]
+  },
+  {
+   "path": "/api/bs/ebuilder/designer/page/tmpl/datasetUsage",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/coms_common_db7a143a.js"
+   ]
+  },
+  {
+   "path": "/api/ebuilder/app/view/info",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/coms_common_db7a143a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataList",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataSourcesByTemplateValueKey",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/deleteTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/checkName",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/editTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/saveTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/initTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/listFormDataTemplateRel",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/exportTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/importDataTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/exportDataTemplate",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/data_source_config~field_manage~field_manage_option~field_manage_other~field_manage_related~form_opt~a623221a.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/findRowListStatForSubTableControl",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/flowdatastat/findRowListStatForSubTableControl",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/project/formdatastat/queryTasksForFrom",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/queryNumberFieldStats",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/reportform/hasCreatePermission",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/listWorkflowIdByFormId",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/workflow/report/appformstat/listWorkFlowStatData",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/biaoge/queryFormAllAuth",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/formreportdatastat/queryScanFormDatas",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/task/form/old/findFilterCustomerDataParam",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/getDefaultSubcompany",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/menu/check-permission",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/getSystemConfig",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/get/field/template/page",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/local/formComponent",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/save/field/template",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/get/field/template",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/batch/delete/field/template",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/field/template/set/field/template/enable",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataSourcesByTemplateId/",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/datasources/queryDataListByLevelType",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/formdatareport/form/field/manage/getFormField",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/hrm/common/getOrgTree",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/bs/sms/getDefaultSignForNotice",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/ebuilder/form/occupy/checkDateFieldHasTime/",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/ebuilder/form/occupy/checkAvailableForForm",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/form/flow/template/list",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/bcw/relevanceBrowser/getBrowserBean",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/security/license/getVersion",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/lib.js"
+   ]
+  },
+  {
+   "path": "/api/bs/datasecurity/sensitivewordbasesetting/getdata",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/menu_63808312.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/app/listClassification",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/RouteCusAppMain_4ec9ae15.js"
+   ]
+  },
+  {
+   "path": "/api/cusapp/app/generateSystemAppSql",
+   "occurrences": 1,
+   "files": [
+    "agents/05-platform/_work/js/RouteCusAppMain_4ec9ae15.js"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "F-APP-GROUP",
+   "module": "应用及分组",
+   "feature": "表单管理模块划分（workflow / biaoge）与表单分组",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/workflow/core/form/formmanage/getFormCategories",
+    "POST /api/formdatareport/form/formmanage/getFormCategories"
+   ],
+   "evidence": [
+    "eteams-form-export/catalog/form-groups.json",
+    "eteams-form-export/raw/catalog/*_form_categories.json"
+   ],
+   "struct": "groups: {workflow: 3 分组（另有未分组），biaoge: 4 分组（另有未分组）；groupId/name/sort/formCount",
+   "limits": "应用包/应用菜单级配置（如 cusapp）未读取，仅验证表单模块级分组"
+  },
+  {
+   "id": "F-FORM-CATALOG",
+   "module": "表单目录",
+   "feature": "启用/已删除表单全量目录与分页",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/{module}/form/formmanage/getFormPage"
+   ],
+   "evidence": [
+    "eteams-form-export/catalog/form-catalog.json"
+   ],
+   "struct": "180 条（启用157+删除23）；pageNo/pageSize/formSearchEntity.module",
+   "limits": "分页参数 pageSize=200 可一次取全"
+  },
+  {
+   "id": "F-FORM-DESIGNER",
+   "module": "表单设计器",
+   "feature": "新旧版设计器配置（字段/布局/控件属性/公式引用/关联/子表）",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/{module}/form/core/checkNewForm",
+    "GET /api/{workflow|formdatareport}/form/builder/getFormLayout",
+    "POST /api/bs/workflow/pathdef/formdesigner/getBaseInfoForFormDesigner",
+    "POST /api/{module}/form/old/findPreviewFrom",
+    "POST /api/{module}/form/old/findFieldLayoutList"
+   ],
+   "evidence": [
+    "eteams-form-export/normalized/forms/",
+    "eteams-form-export/raw/forms/"
+   ],
+   "struct": "见 03-DESIGNER-SPEC / 04-CONTROL-SPEC",
+   "limits": "新版字段级显隐条件未在布局响应中发现"
+  },
+  {
+   "id": "F-FORM-DICT",
+   "module": "表单设计器",
+   "feature": "组件/字段字典与系统字段",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/form/local/formComponent",
+    "POST /api/{module}/form/field/manage/list/all/fields",
+    "POST /api/{module}/business/listBusinessField",
+    "GET /api/ebuilder/coms/component/list?pageId=&module={WORKFLOW|FORMDATAREPORT}&returnCompTmpl=1"
+   ],
+   "evidence": [
+    "eteams-form-export/raw/dictionaries/"
+   ],
+   "struct": "formComponent 设计器组件池；allFields 414 注册组件；businessSystemFields workflow 15 / biaoge 1",
+   "limits": "语义映射仅精确 type 匹配"
+  },
+  {
+   "id": "F-DATASOURCE-TEMPLATE",
+   "module": "数据源",
+   "feature": "数据源模板（选项模板）定义与引用",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/form/datasources/queryDataSourcesByTemplateId/{templateId}",
+    "POST /api/form/datasources/queryDataTemplateById",
+    "POST /api/formdatareport/biaoge/queryDateDetailsByDetails"
+   ],
+   "evidence": [
+    "eteams-form-export/normalized/data-source-templates.json",
+    "eteams-form-export/raw/forms/*/templates/"
+   ],
+   "struct": "8 模板 / 72 选项 / 72 引用边；dropDownLevel/hasRelate/multiLevel",
+   "limits": "模板保存/编辑/导入导出接口仅见前端静态（saveTemplate/editTemplate/importDataTemplate 等，写接口未调用）"
+  },
+  {
+   "id": "F-WORKFLOW",
+   "module": "审批流程",
+   "feature": "流程定义、流程图、节点、连线/条件、参与者、字段权限、节点菜单",
+   "exists": true,
+   "verification": "api_verified",
+   "apis": [
+    "POST /api/bs/workflow/pathdef/baseSet/getBaseInfoListTree",
+    "POST /api/bs/workflow/pathdef/baseSet/getEditForm",
+    "... 共 27 个已验证只读接口，见 workflow api-catalog.json"
+   ],
+   "evidence": [
+    "agents/04-workflows/",
+    "C:/Users/imac/Desktop/泛微/eteams-workflow-export/api-catalog.json"
+   ],
+   "struct": "66 流程 / 339 节点 / 301 连线 / 34 条件连线 / 347 操作组 / 507 规则",
+   "limits": "流程级事件自动化、通知模板未发现独立配置接口"
+  },
+  {
+   "id": "F-FIELD-TEMPLATE",
+   "module": "字段模板",
+   "feature": "字段模板库（设计器可复用字段模板）",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/form/field/template/get/field/template/page",
+    "/api/form/field/template/get/field/template",
+    "/api/form/field/template/getFormFieldTemplateBuilder",
+    "/api/form/field/template/save/field/template",
+    "/api/form/field/template/batch/delete/field/template",
+    "/api/form/field/template/set/field/template/enable"
+   ],
+   "evidence": [
+    "eteams-form-export/evidence/frontend/newdesigner/"
+   ],
+   "struct": "未探测；仅在前端 JS 出现接口路径",
+   "limits": "未调用真实接口，参数/响应未验证（not_verified）；保存/删除为写接口"
+  },
+  {
+   "id": "F-SUBFORM-CARD",
+   "module": "子表卡片模板",
+   "feature": "子表卡片展示模板",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/form/subform/card/template/listTemplatePage",
+    "/api/form/subform/card/template/getByTemplateId",
+    "/api/form/subform/card/template/saveTemplate",
+    "/api/form/subform/card/template/deleteTemplate"
+   ],
+   "evidence": [
+    "eteams-form-export/evidence/frontend/newdesigner/detail_table_config.js"
+   ],
+   "struct": "未探测",
+   "limits": "仅静态接口路径；未调用"
+  },
+  {
+   "id": "F-CUSAPP",
+   "module": "自定义应用（cusapp）",
+   "feature": "自定义应用页面/菜单/应用权限表单",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/cusapp/app/listClassification",
+    "/api/cusapp/permissionForm/table/info",
+    "/api/cusapp/permissionForm/table/add|update|sort|deletePermission",
+    "/api/bs/cusapp/multilangset/getdata"
+   ],
+   "evidence": [
+    "agents/05-platform/_work/js/"
+   ],
+   "struct": "未探测；前端显示应用页面、菜单、权限表单相关接口",
+   "limits": "未调用真实接口，响应结构未验证（not_verified）"
+  },
+  {
+   "id": "F-EBUILDER",
+   "module": "eBuilder 页面/模型",
+   "feature": "eBuilder 页面/视图与组件",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/ebuilder/app/view/info",
+    "/api/bs/ebuilder/page/list",
+    "/api/ebuilder/designer/page/tmpl/datasetUsage",
+    "/api/ebuilder/coms/component/list"
+   ],
+   "evidence": [
+    "agents/05-platform/_work/js/",
+    "eteams-form-export/raw/dictionaries/"
+   ],
+   "struct": "组件列表已验证（175 组件）；页面/视图配置接口仅静态",
+   "limits": "页面/视图配置未调用验证"
+  },
+  {
+   "id": "F-STAT",
+   "module": "统计/分组",
+   "feature": "报表/流程数据统计（数字字段统计、子表统计）",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/formdatareport/formreportdatastat/queryNumberFieldStats",
+    "/api/formdatareport/formreportdatastat/findRowListStatForSubTableControl",
+    "/api/workflow/flowdatastat/findRowListStatForSubTableControl",
+    "/api/workflow/report/appformstat/listWorkFlowStatData",
+    "/api/formdatareport/formreportdatastat/queryScanFormDatas"
+   ],
+   "evidence": [
+    "agents/05-platform/_work/js/"
+   ],
+   "struct": "未探测；表单布局中未见统计配置对象（SubTableControl 有 showNumCount 计数开关）",
+   "limits": "统计配置的持久化结构未验证（not_verified）"
+  },
+  {
+   "id": "F-AUTH-REF",
+   "module": "权限引用",
+   "feature": "表单权限/菜单权限/权限表单配置接口",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/formdatareport/biaoge/queryFormAllAuth",
+    "/api/form/menu/check-permission",
+    "/api/workflow/pathdef/frame/getUserPathPermission",
+    "/api/bs/workflow/pathdef/authResp",
+    "/api/cusapp/permissionForm/table/info"
+   ],
+   "evidence": [
+    "eteams-form-export/evidence/frontend/form_manage.js",
+    "agents/05-platform/_work/js/"
+   ],
+   "struct": "仅静态接口路径；配置引用结构：formId/roleId/deptId/userId（未采集明细）",
+   "limits": "未调用权限接口；不采集组织/人员/权限明细（安全边界）"
+  },
+  {
+   "id": "F-NOTIFY",
+   "module": "消息通知",
+   "feature": "节点消息接收设置/短信签名",
+   "exists": "partial_static",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/bs/sms/getDefaultSignForNotice"
+   ],
+   "evidence": [
+    "agents/04-workflows/workflow-action-registry.json（nodeMenu MESSAGE_SET）",
+    "agents/05-platform/_work/js/"
+   ],
+   "struct": "节点菜单 MESSAGE_SET（消息接收设置）已验证存在于 nodeMenu；独立通知模板/规则配置接口未发现",
+   "limits": "通知模板配置未发现证据（not_verified）"
+  },
+  {
+   "id": "F-PRINT",
+   "module": "打印模板",
+   "feature": "打印模板配置",
+   "exists": false,
+   "verification": "not_verified",
+   "apis": [],
+   "staticApis": [],
+   "evidence": [
+    "前端 JS/现有 raw 响应中未发现“打印模板”关键词或对应只读接口"
+   ],
+   "struct": null,
+   "limits": "仅表示本轮证据中未发现，不推断平台无此功能（可能位于未采集模块）"
+  },
+  {
+   "id": "F-VIEW-LIST",
+   "module": "视图/列表",
+   "feature": "业务台账/表单数据列表字段配置、筛选、排序、视图",
+   "exists": "partial_static",
+   "verification": "not_verified",
+   "apis": [],
+   "staticApis": [
+    "getFormPage 支持 formSearchEntity 搜索（表单目录级分页过滤，非业务数据列表视图）"
+   ],
+   "evidence": [
+    "eteams-form-export/normalized/forms/*（表单配置中未见视图对象）",
+    "前端 JS 未见列表视图配置接口"
+   ],
+   "struct": "未发现独立“表单视图”配置对象/接口；SubTableControl 有 fieldIds 显示列 + orderContent 排序 + filterParams 筛选 + showNumCount 计数（组件级展示配置，已 api_verified）",
+   "limits": "业务列表视图/全局列表配置 not_verified"
+  },
+  {
+   "id": "F-AUTOMATION",
+   "module": "自动化规则/定时任务",
+   "feature": "自动化规则、定时任务、触发器",
+   "exists": false,
+   "verification": "not_verified",
+   "apis": [],
+   "staticApis": [],
+   "evidence": [
+    "现有表单/流程 raw 响应与前端 JS 中未发现自动化规则/定时任务配置接口或对象"
+   ],
+   "struct": "仅有：新版组件级 eventGroup（11 处，sample_verified）与流程节点菜单；无独立自动化/定时任务配置",
+   "limits": "未发现证据，不推断不存在"
+  },
+  {
+   "id": "F-EXTERNAL-API",
+   "module": "外部接口/数据源",
+   "feature": "外部 API 数据源/集成配置",
+   "exists": false,
+   "verification": "not_verified",
+   "apis": [],
+   "staticApis": [],
+   "evidence": [
+    "未发现证据"
+   ],
+   "struct": "平台内数据源模板（F-DATASOURCE-TEMPLATE）已验证；外部接口配置未发现",
+   "limits": "not_verified"
+  },
+  {
+   "id": "F-DASHBOARD",
+   "module": "仪表盘/报表",
+   "feature": "仪表盘页面与报表设计",
+   "exists": "static_only",
+   "verification": "static_verified",
+   "apis": [],
+   "staticApis": [
+    "/api/workflow/report/appformstat/listWorkFlowStatData",
+    "/api/bs/ebuilder/page/list"
+   ],
+   "evidence": [
+    "agents/05-platform/_work/js/",
+    "eteams-form-export/evidence/frontend/"
+   ],
+   "struct": "仅前端静态接口线索，未探测",
+   "limits": "仪表盘/报表配置结构 not_verified"
+  },
+  {
+   "id": "F-BUTTON",
+   "module": "自定义操作按钮",
+   "feature": "表单/列表自定义操作按钮",
+   "exists": "partial_static",
+   "verification": "sample_verified",
+   "apis": [],
+   "staticApis": [
+    "frontend/newdesigner/form_button_config.js（按钮配置 UI）"
+   ],
+   "evidence": [
+    "agents/02-form-logic/form-event-registry.json"
+   ],
+   "struct": "业务表单中 normalized buttons 全为 0；新版布局 comButton 键存在 11 处但全为空数组；无实际自定义按钮样本",
+   "limits": "未发现真实按钮配置样本，配置结构未验证（not_verified）"
+  },
+  {
+   "id": "F-DATA-RULE",
+   "module": "数据规则/校验规则集",
+   "feature": "表单级数据校验规则集/业务规则",
+   "exists": "partial_static",
+   "verification": "sample_verified",
+   "apis": [],
+   "staticApis": [],
+   "evidence": [
+    "agents/02-form-logic/field-linkage-registry.json",
+    "agents/02-form-logic/validation-rule-registry.json"
+   ],
+   "struct": "字段级校验（required/typeLen/maxLen/regular/unique/maxNum/minNum）已验证；字段级条件规则仅老版 73 字段；表单级规则集未发现",
+   "limits": "表单级业务规则/规则集 not_verified"
+  }
+ ]
+}

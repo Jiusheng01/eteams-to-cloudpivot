@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-18T17:54:19",
+  "totalFailed": 5,
+  "activeFailed": 0,
+  "deletedFailed": 5,
+  "note": "全部 5 个失败表单均为 workflow 模块已删除表单(delete=true)，启用表单 157 个全部采集成功。",
+  "failedForms": [
+    {
+      "formId": "5215769846611194893",
+      "name": "退款申请",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "5215044317981383996",
+      "name": "地址逾期通知",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "5215044142500266763",
+      "name": "税务关网报解异常",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_empty_layout",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "1622484353993912923",
+      "name": "员工健康日报",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_unavailable",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [
+        {
+          "file": "preview.json",
+          "path": "/api/workflow/core/form/old/findPreviewFrom",
+          "code": 500,
+          "msg": "Cannot invoke \"com.weaver.common.form.metadata.Form.getFormLayouts()\" because \"form\" is null"
+        }
+      ],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    },
+    {
+      "formId": "1622484353999012932",
+      "name": "还款",
+      "module": "workflow",
+      "deleted": true,
+      "designer": "old",
+      "status": "partial",
+      "classification": "deleted_form_unavailable",
+      "errors": [
+        {
+          "file": "preview.json",
+          "error": "missing formLayout.layoutDetail"
+        }
+      ],
+      "warnings": [
+        {
+          "file": "preview.json",
+          "path": "/api/workflow/core/form/old/findPreviewFrom",
+          "code": 500,
+          "msg": "Cannot invoke \"com.weaver.common.form.metadata.Form.getFormLayouts()\" because \"form\" is null"
+        }
+      ],
+      "note": "该表单在表单管理目录中标记为已删除(delete=true)，仅保留原始接口响应作为证据，不纳入启用表单统计"
+    }
+  ]
+}

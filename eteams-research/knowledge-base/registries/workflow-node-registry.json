@@ -1,0 +1,221 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T20:44:53",
+ "summary": {
+  "observedNodeTypes": 4,
+  "nodeTotal": 339,
+  "nodeTypesObserved": {
+   "0:发起": 65,
+   "1:审批": 183,
+   "3:结束": 66,
+   "2:确认": 25
+  },
+  "registeredNodeTypeOptions": {
+   "1": "仅最后一轮操作者",
+   "2": "仅最后一个操作者",
+   "0": "所有轮次操作者"
+  },
+  "nodeAttributeValues": {
+   "0": 339
+  },
+  "finding": "66 个流程中仅出现 4 类节点：0 发起 / 1 审批 / 2 确认 / 3 结束；nodeSet/nodeItems 中节点类型选项仅这 4 类。未发现抄送节点、自动执行节点、条件/并行网关节点作为独立节点类型——条件分支通过连线条件（links[].conditions）实现，并行通过同一节点多出口/多入口实现，抄送/传阅等通过节点菜单操作（nodeMenu topmenu/moremenu: CIRCULATE 等）实现。"
+ },
+ "nodeConfigSchema": {
+  "nodeSet": "节点设置表单 schema（groups/layout/items/data/customParameters），data 为值字典，键频见 workflow-schema.json.nodeSetValueKeys",
+  "nodeMenu": "节点可用操作菜单：topmenu(常用) / moremenu(更多) / hidemenu(隐藏)，每项含 menutype/defaultName/useable/disable/showSetting 等 25 字段",
+  "nodeLayout": "节点表单布局/字段权限绑定：formId/permissionId/hasNodePermissionSet/displayLayoutForm/...",
+  "nodeItems": "节点项选项（itemType SELECT 等，options[{id,content}]）",
+  "nodeLinks": "节点相关连线表（data[] 含 srcNodeId/destNodeId/hasCondition/conditionKey/isReject/isDefault）",
+  "nodeFlowFields": "流程字段列表（含系统字段 requestid/workflowid/... 与表单字段）"
+ },
+ "items": [
+  {
+   "nodeType": "1",
+   "nodeTypeName": "审批",
+   "nodeCount": 183,
+   "registered": true,
+   "behavior": "approval",
+   "sampleNode": {
+    "workflowId": "718316491409448984",
+    "workflowName": "地址逾期登记单",
+    "nodeId": "718316491409448987",
+    "nodeName": "1级审批",
+    "nodeType": "1",
+    "nodeTypeName": "审批",
+    "nodeAttribute": "0",
+    "xmlAttrsKeys": [
+     "hasAddAction",
+     "id",
+     "isHaveSubWorkflow",
+     "isShowCommonNodeIcon",
+     "nodeAttriBute",
+     "nodeId",
+     "nodeType",
+     "openCirculCheck",
+     "operatorNameStr",
+     "parent",
+     "style",
+     "value",
+     "vertex"
+    ],
+    "configKeys": [
+     "nodeFlowFields",
+     "nodeItems",
+     "nodeLayout",
+     "nodeLinks",
+     "nodeMenu",
+     "nodeSet"
+    ],
+    "nodeMenuSummary": {
+     "topmenu": 13,
+     "moremenu": 37,
+     "hidemenu": 0
+    },
+    "hasFieldPermission": true,
+    "operatorGroupsCount": 1
+   },
+   "verificationLevel": "api_verified"
+  },
+  {
+   "nodeType": "3",
+   "nodeTypeName": "结束",
+   "nodeCount": 66,
+   "registered": false,
+   "behavior": "end",
+   "sampleNode": {
+    "workflowId": "718316491409448984",
+    "workflowName": "地址逾期登记单",
+    "nodeId": "718316491409448989",
+    "nodeName": "结束节点",
+    "nodeType": "3",
+    "nodeTypeName": "结束",
+    "nodeAttribute": "0",
+    "xmlAttrsKeys": [
+     "hasAddAction",
+     "id",
+     "isHaveSubWorkflow",
+     "isShowCommonNodeIcon",
+     "nodeAttriBute",
+     "nodeId",
+     "nodeType",
+     "openCirculCheck",
+     "operatorNameStr",
+     "parent",
+     "style",
+     "value",
+     "vertex"
+    ],
+    "configKeys": [
+     "nodeFlowFields",
+     "nodeItems",
+     "nodeLayout",
+     "nodeLinks",
+     "nodeMenu",
+     "nodeSet"
+    ],
+    "nodeMenuSummary": {
+     "topmenu": 6,
+     "moremenu": 31,
+     "hidemenu": 0
+    },
+    "hasFieldPermission": false,
+    "operatorGroupsCount": 1
+   },
+   "verificationLevel": "api_verified"
+  },
+  {
+   "nodeType": "0",
+   "nodeTypeName": "发起",
+   "nodeCount": 65,
+   "registered": true,
+   "behavior": "start",
+   "sampleNode": {
+    "workflowId": "718316491409448984",
+    "workflowName": "地址逾期登记单",
+    "nodeId": "718316491409448986",
+    "nodeName": "发起节点",
+    "nodeType": "0",
+    "nodeTypeName": "发起",
+    "nodeAttribute": "0",
+    "xmlAttrsKeys": [
+     "hasAddAction",
+     "id",
+     "isHaveSubWorkflow",
+     "isShowCommonNodeIcon",
+     "nodeAttriBute",
+     "nodeId",
+     "nodeType",
+     "openCirculCheck",
+     "operatorNameStr",
+     "parent",
+     "style",
+     "value",
+     "vertex"
+    ],
+    "configKeys": [
+     "nodeFlowFields",
+     "nodeItems",
+     "nodeLayout",
+     "nodeLinks",
+     "nodeMenu",
+     "nodeSet"
+    ],
+    "nodeMenuSummary": {
+     "topmenu": 13,
+     "moremenu": 38,
+     "hidemenu": 0
+    },
+    "hasFieldPermission": true,
+    "operatorGroupsCount": 1
+   },
+   "verificationLevel": "api_verified"
+  },
+  {
+   "nodeType": "2",
+   "nodeTypeName": "确认",
+   "nodeCount": 25,
+   "registered": true,
+   "behavior": "confirm",
+   "sampleNode": {
+    "workflowId": "718603768857665539",
+    "workflowName": "个体核名表",
+    "nodeId": "718607578409771014",
+    "nodeName": "待提交工商核名",
+    "nodeType": "2",
+    "nodeTypeName": "确认",
+    "nodeAttribute": "0",
+    "xmlAttrsKeys": [
+     "hasAddAction",
+     "id",
+     "isHaveSubWorkflow",
+     "isShowCommonNodeIcon",
+     "nodeAttriBute",
+     "nodeId",
+     "nodeType",
+     "openCirculCheck",
+     "operatorNameStr",
+     "parent",
+     "style",
+     "value",
+     "vertex"
+    ],
+    "configKeys": [
+     "nodeFlowFields",
+     "nodeItems",
+     "nodeLayout",
+     "nodeLinks",
+     "nodeMenu",
+     "nodeSet"
+    ],
+    "nodeMenuSummary": {
+     "topmenu": 12,
+     "moremenu": 37,
+     "hidemenu": 0
+    },
+    "hasFieldPermission": true,
+    "operatorGroupsCount": 1
+   },
+   "verificationLevel": "api_verified"
+  }
+ ]
+}

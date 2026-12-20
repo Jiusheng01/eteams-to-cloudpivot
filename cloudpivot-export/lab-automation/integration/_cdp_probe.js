@@ -1,0 +1,1 @@
+return {href: location.href, title: document.title, ready: document.readyState};

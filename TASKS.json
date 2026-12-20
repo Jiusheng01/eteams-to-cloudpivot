@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T13:55:56.157Z",
+  "project": "奥哲云枢8.6.51全功能研究与自动化迁移工程",
+  "objective": "建立可验证、可复用的泛微 e-teams 到奥哲云枢8.6.51迁移知识库与自动化工具链（本轮先完成只读研究与实验设计）",
+  "executionMode": "v3_alpha_autonomous_with_scope_guard",
+  "tasks": [
+    {
+      "id": "task-1",
+      "sharedTaskId": "task-1",
+      "subagentName": "agent-01-controls",
+      "title": "控件及属性研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/01-controls",
+      "writeScope": "cloudpivot-export/lab-automation/agents/01-controls/",
+      "expectedOutputs": [
+        "control-registry.json",
+        "control-property-matrix.json",
+        "control-creation-library.json",
+        "control-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-01-controls",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "control-registry.json",
+        "control-property-matrix.json",
+        "control-creation-library.json",
+        "control-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-2",
+      "sharedTaskId": "task-2",
+      "subagentName": "agent-02-relations",
+      "title": "关联关系及子表研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/02-relations",
+      "writeScope": "cloudpivot-export/lab-automation/agents/02-relations/",
+      "expectedOutputs": [
+        "relation-config-library.json",
+        "relation-filter-schema.json",
+        "relation-field-mapping.json",
+        "subtable-config-library.json",
+        "eteams-relation-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-02-relations",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "relation-config-library.json",
+        "relation-filter-schema.json",
+        "relation-field-mapping.json",
+        "subtable-config-library.json",
+        "eteams-relation-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-3",
+      "sharedTaskId": "task-3",
+      "subagentName": "agent-03-forms",
+      "title": "表单功能及交互研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/03-forms",
+      "writeScope": "cloudpivot-export/lab-automation/agents/03-forms/",
+      "expectedOutputs": [
+        "form-config-library.json",
+        "form-behavior-matrix.json",
+        "formula-library.json",
+        "validation-library.json",
+        "form-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-03-forms",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "form-config-library.json",
+        "form-behavior-matrix.json",
+        "formula-library.json",
+        "validation-library.json",
+        "form-dependencies.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-4",
+      "sharedTaskId": "task-4",
+      "subagentName": "agent-04-workflows",
+      "title": "审批流程研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/04-workflows",
+      "writeScope": "cloudpivot-export/lab-automation/agents/04-workflows/",
+      "expectedOutputs": [
+        "workflow-config-library.json",
+        "workflow-node-schema.json",
+        "participant-mapping.json",
+        "condition-mapping.json",
+        "field-permission-mapping.json",
+        "eteams-workflow-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-04-workflows",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "workflow-config-library.json",
+        "workflow-node-schema.json",
+        "participant-mapping.json",
+        "condition-mapping.json",
+        "field-permission-mapping.json",
+        "eteams-workflow-mapping.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-5",
+      "sharedTaskId": "task-5",
+      "subagentName": "agent-05-rules-views",
+      "title": "业务规则、数据规则及视图研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/05-rules-views",
+      "writeScope": "cloudpivot-export/lab-automation/agents/05-rules-views/",
+      "expectedOutputs": [
+        "view-config-library.json",
+        "business-rule-library.json",
+        "data-rule-library.json",
+        "calculation-rule-library.json",
+        "actionflow-library.json",
+        "automation-library.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-05-rules-views",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "view-config-library.json",
+        "business-rule-library.json",
+        "data-rule-library.json",
+        "calculation-rule-library.json",
+        "actionflow-library.json",
+        "automation-library.json",
+        "experiment-plan.json",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-6",
+      "sharedTaskId": "task-6",
+      "subagentName": "agent-06-automation",
+      "title": "自动化工具及验证体系",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/06-automation",
+      "writeScope": "cloudpivot-export/lab-automation/agents/06-automation/",
+      "expectedOutputs": [
+        "tools/",
+        "api-registry.json",
+        "dependency-graph.json",
+        "validation-schema.json",
+        "experiment-runner.py",
+        "report.md"
+      ],
+      "dependencies": [],
+      "claimedBy": "agent-06-automation",
+      "finalOwner": "lead",
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "outputsObserved": [
+        "api-registry.json",
+        "dependency-graph.json",
+        "validation-schema.json",
+        "experiment-runner.py",
+        "report.md"
+      ],
+      "acceptance": true,
+      "subagentOutcome": "QUOTA HTTP 429; no final message; Leader recovered partial artifacts and completed module",
+      "completionEvidence": "cloudpivot-export/lab-automation/integration/MODULE_ACCEPTANCE.json"
+    },
+    {
+      "id": "task-7",
+      "sharedTaskId": "task-7",
+      "subagentName": "agent-07-relations-exp",
+      "title": "统一关联/子表实验设计（REL-0~3 + B2-5关联部分）",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/07-relation-experiment",
+      "expectedOutputs": [
+        "unified-relation-experiment.json",
+        "relation-request-bodies.json",
+        "relation-acceptance-matrix.json",
+        "readonly-api-gaps.md",
+        "report.md"
+      ],
+      "completedAt": "2026-12-18T13:55:56.157Z",
+      "completionEvidence": "cloudpivot-export/lab-automation/agents/07-relation-experiment/_manifest.json"
+    },
+    {
+      "id": "task-8",
+      "sharedTaskId": "task-8",
+      "subagentName": "agent-08-api-discovery",
+      "title": "WF-0 / FORM-5 / RV-3 只读接口研究",
+      "status": "completed",
+      "workdir": "cloudpivot-export/lab-automation/agents/08-api-discovery",
+      "expectedOutputs": [
+        "api-discovery.json",
+        "WF-0.md",
+        "FORM-5.md",
+        "RV-3.md",
+        "report.md"
+      ],
+      "completedAt": "2026-12-18T13:55:56.157Z",
+      "completionEvidence": "cloudpivot-export/lab-automation/agents/08-api-discovery/_manifest.json"
+    }
+  ],
+  "leaderTasks": [
+    {
+      "id": "lead-integration",
+      "title": "持久化索引、统一批量实验清单、验收六个模块",
+      "status": "completed",
+      "dependsOn": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-4",
+        "task-5",
+        "task-6"
+      ],
+      "completedAt": "2026-12-18T10:54:07.051Z",
+      "evidence": "cloudpivot-export/lab-automation/integration/BATCH_EXPERIMENT_MASTER_PLAN.json"
+    },
+    {
+      "id": "batch-authorization-gate",
+      "title": "统一批量写入授权门禁（需用户一次确认）",
+      "status": "pending",
+      "dependsOn": [
+        "lead-integration"
+      ]
+    },
+    {
+      "id": "platform-experiments",
+      "title": "cplab_exp_01 草稿保存/回读/导出/重导入/运行时验证",
+      "status": "pending",
+      "dependsOn": [
+        "batch-authorization-gate"
+      ]
+    },
+    {
+      "id": "lead-executor-upgrade",
+      "status": "completed",
+      "updatedAt": "2026-12-18T13:55:56.157Z",
+      "evidence": "cloudpivot-export/lab-automation/agents/06-automation/experiment-runner.py; tools/authorized_executor.py; tools/snapshot_zip.py"
+    },
+    {
+      "id": "lead-next-execution-plan",
+      "status": "completed",
+      "updatedAt": "2026-12-18T13:55:56.157Z",
+      "evidence": "cloudpivot-export/lab-automation/integration/NEXT_EXECUTION_PLAN.json; .md"
+    },
+    {
+      "id": "next-execution-authorization",
+      "status": "pending",
+      "updatedAt": "2026-12-18T13:55:56.157Z",
+      "dependsOn": [
+        "lead-next-execution-plan"
+      ],
+      "note": "等待用户一次性确认，绑定 planSha256 a765d2cf..."
+    },
+    {
+      "id": "next-execution-run",
+      "status": "pending",
+      "updatedAt": "2026-12-18T13:55:56.157Z",
+      "dependsOn": [
+        "next-execution-authorization"
+      ],
+      "note": "未授权，不执行"
+    }
+  ],
+  "constraints": [
+    "本轮禁止任何平台写入/发布/删除/真实审批/通知",
+    "只读研究；子智能体仅写各自目录",
+    "不得覆盖原始证据或泄露凭据"
+  ],
+  "updatedBy": "lead",
+  "knownIssues": [
+    "六子智能体并发启动后全部遇QUOTA HTTP429，未交付最终报告；六模块由Leader接管补全",
+    "Chrome DevTools MCP list_pages 验收超时，本轮无浏览器/网络采集",
+    "统一实验清单等待用户一次批量授权；平台写入尚未执行"
+  ],
+  "v3AlphaProject": "migration-framework",
+  "v3AlphaTasksFile": "migration-framework/TASKS.json"
+}

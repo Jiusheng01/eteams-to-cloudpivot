@@ -1,0 +1,33 @@
+{
+  "targetVersion": "8.6.51",
+  "sourceArchive": "native_base_all_controls_8.6.51.zip",
+  "application": {
+    "code": "all_001",
+    "name": "全量控件测试",
+    "root": "all_001-8473a9be800d45e9bb7a9fc868599b56"
+  },
+  "inventory": {
+    "dmModels": 1,
+    "dataRules": 11,
+    "businessRules": 7,
+    "formSheets": 2,
+    "viewQueries": 2,
+    "workflowTemplates": 0,
+    "defaultSheetPublished": true,
+    "printTemplateConfigured": true
+  },
+  "classification": {
+    "role": "user-approved native base and full control sample; not a clean blank template",
+    "retain": "native DM/Form/View/Workflow envelope, 11 data-rule samples, 7 business-rule entries, published control definitions and subtable sample",
+    "reviewBeforeReuse": [
+      "application code all_001 must be replaced in derived packages",
+      "two form sheets exist including a draft print sheet",
+      "default sheet contains a print template reference",
+      "two view queries require field-code remapping when deriving a new app",
+      "external relation references in controls must be cleared or remapped",
+      "business rules must be inspected and not blindly copied as business-specific rules"
+    ]
+  },
+  "runtimeValidation": "ZIP structure inspected locally; target CloudPivot import/runtime behavior not independently verified",
+  "sha256": "1d25aeaff07df418a6a8f221054bf8920a01f6a054123e54d2bd8d0734bb0cb6"
+}

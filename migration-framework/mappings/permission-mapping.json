@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-permission",
+  "targetPlatformVersion": "8.6.51",
+  "description": "Permission-related mappings: workflow field permissions (eteams read/write/required -> CloudPivot propertyPermissions), launch permission, and unexposed list/application permissions.",
+  "evidencePolicy": "Only address_pool read-only sample supports visible/editable shape (sample_verified as config observation). No migrated permission set was saved. Unknown/unexposed target data is explicitly unknown.",
+  "summary": {
+    "entries": 11,
+    "byClassification": {
+      "transformed": 6,
+      "unknown": 5
+    },
+    "sourceFieldPermissionEntries": 8308,
+    "sourceNodesWithFieldPermission": 237,
+    "targetSample": "address_pool"
+  },
+  "items": [
+    {
+      "mappingId": "PERM-001",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "readFieldIds",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": "propertyPermissions[propertyCode].visible=true",
+      "transformation": "Field present in eteams readFieldIds -> CloudPivot propertyPermissions[code].visible=true.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Mapping is candidate from read-only address_pool sample, not save-verified for migrated workflows.",
+        "encryptVisible/decryptAble and special roles not verified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "propertyPermissions[propertyCode].visible=true"
+    },
+    {
+      "mappingId": "PERM-002",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "writeFieldIds",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": "propertyPermissions[propertyCode].editable=true",
+      "transformation": "Field present in eteams writeFieldIds -> CloudPivot propertyPermissions[code].editable=true.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Address_pool sample supports shape; no migration save."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "propertyPermissions[propertyCode].editable=true"
+    },
+    {
+      "mappingId": "PERM-003",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "disabledWriteFieldIds",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": "propertyPermissions[propertyCode].editable=false (candidate)",
+      "transformation": "Candidate: disabled write fields -> editable=false; exact interaction with read/write sets unverified.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "No non-empty target disabled-write sample; precedence unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "propertyPermissions[propertyCode].editable=false (candidate)"
+    },
+    {
+      "mappingId": "PERM-004",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "fieldList[].required",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": "propertyPermissions[propertyCode].required=true (candidate)",
+      "transformation": "Candidate: node fieldList required flag -> propertyPermissions[code].required; address_pool required all 0 so non-true case untested.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Non-empty required permission not verified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "propertyPermissions[propertyCode].required=true (candidate)"
+    },
+    {
+      "mappingId": "PERM-005",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "defaultPropFieldIds",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": null,
+      "transformation": "Default property permission semantics not confirmed in CloudPivot sample.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "default property permission (unknown)"
+    },
+    {
+      "mappingId": "PERM-006",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "subPropertyPermissions",
+      "targetType": "cloudpivotWorkflowPropertyPermission",
+      "targetProperty": null,
+      "transformation": "Subtable field permission structure not verified in target workflow sample.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Sub-property permissions unverified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "propertyPermissions[].subPropertyPermissions"
+    },
+    {
+      "mappingId": "PERM-007",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "originatePermission",
+      "targetType": "cloudpivotWorkflowOriginatePermission",
+      "targetProperty": "workflow/list_permission response (unitType/code/id)",
+      "transformation": "Candidate: eteams launch orgControl/refInfo -> CloudPivot workflow originate permission via list_permission; org unit IDs must map.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Organization IDs differ between platforms; no identity mapping collected."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "workflow/list_permission response (unitType/code/id)"
+    },
+    {
+      "mappingId": "PERM-008",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "workflow participant rules",
+      "targetType": "cloudpivotWorkflowParticipant",
+      "targetProperty": "participant.kind=expression|specifiedUsers / participantType",
+      "transformation": "Participant rules are mapped in organization-mapping-schema.json; only specifiedUsers and Originator expression have samples.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Dynamic department/role/position/superior rules unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "participant.kind=expression|specifiedUsers / participantType"
+    },
+    {
+      "mappingId": "PERM-009",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "form-level data permissions",
+      "targetType": "cloudpivotViewListPermissions",
+      "targetProperty": null,
+      "transformation": "CloudPivot view/list permissions are not exposed by captured query.get or ZIP; cannot map.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Target list permission structure not exposed."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "PERM-010",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "application use scope",
+      "targetType": "cloudpivotApplicationScope",
+      "targetProperty": null,
+      "transformation": "e-teams app usage scope and CloudPivot app scope not collected/verified.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Scope model not verified."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "PERM-011",
+      "sourceType": "eteamsPermissionConfig",
+      "sourceProperty": "formAuth static endpoints",
+      "targetType": "cloudpivotFormAuth",
+      "targetProperty": null,
+      "transformation": "Only static frontend API paths captured; no form permission details or mapping verified.",
+      "prerequisites": [
+        "Resolve source field ids to target dataItem codes",
+        "Resolve org/user references through verified identity mapping"
+      ],
+      "dependencies": [
+        "CloudPivot workflow draft propertyPermissions sample (address_pool)",
+        "organization identity mapping"
+      ],
+      "limitations": [
+        "Static only, not called."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/permission-reference-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/field-permission-mapping.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_permission_mapping_does_not_overclaim_runtime"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "queryFormAllAuth / check-permission etc."
+    }
+  ]
+}

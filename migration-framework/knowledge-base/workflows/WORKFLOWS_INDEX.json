@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T23:57:41+08:00",
+  "documentType": "cloudpivot-workflows-index",
+  "applicableVersion": "8.6.51",
+  "title": "审批流程索引（云枢地址池样本 + 泛微 66 流程统计）",
+  "summary": {
+    "cloudpivotWorkflowCode": "address_pool",
+    "cloudpivotNodeCount": 5,
+    "cloudpivotEdgeCount": 4,
+    "cloudpivotConditionalBranches": 0,
+    "eteamsWorkflowCount": 66,
+    "eteamsNodeCount": 339,
+    "eteamsStatus": {
+      "1": 60,
+      "5": 6
+    },
+    "nodeTypesObserved": [
+      "START",
+      "PARTICIPANT",
+      "CIRCULATE",
+      "END"
+    ],
+    "nodeFieldCount": 76
+  },
+  "cloudpivotSample": {
+    "header": {
+      "workflowCode": "address_pool",
+      "workflowName": "地址池",
+      "published": true,
+      "schemaCode": "wef_3155597513032468371"
+    },
+    "nodes": [
+      {
+        "activityCode": "Activity1",
+        "activityName": "开始",
+        "activityType": "START",
+        "activityOrder": null
+      },
+      {
+        "activityCode": "Activity2",
+        "activityName": "状态修改",
+        "activityType": "PARTICIPANT",
+        "activityOrder": null
+      },
+      {
+        "activityCode": "Activity3",
+        "activityName": "复核",
+        "activityType": "PARTICIPANT",
+        "activityOrder": null
+      },
+      {
+        "activityCode": "Activity4",
+        "activityName": "结束",
+        "activityType": "END",
+        "activityOrder": null
+      },
+      {
+        "activityCode": "Activity5",
+        "activityName": "抄送",
+        "activityType": "CIRCULATE",
+        "activityOrder": null
+      }
+    ],
+    "edgeCount": 4,
+    "summary": {
+      "nodes": 5,
+      "edges": 4,
+      "nodeTypeCounts": {
+        "CIRCULATE": 1,
+        "END": 1,
+        "PARTICIPANT": 2,
+        "START": 1
+      },
+      "conditionalBranches": 0,
+      "permissionPropertyCountPerNode": 11,
+      "workflowAdminCount": 0,
+      "originatorPermissionCount": 1,
+      "runtimeActivityCount": 5,
+      "runtimeMatchesDraftNodes": true
+    },
+    "workflowAdmin": 0,
+    "originatorPermissionCount": 1
+  },
+  "eteamsWorkflowStats": {
+    "eteamsWorkflowCount": 66,
+    "eteamsStatus": {
+      "1": 60,
+      "5": 6
+    },
+    "eteamsCategories": {
+      "【业务申请】": 8,
+      "【财务相关】": 10,
+      "【行政办公】": 11,
+      "华菁业务": 17,
+      "测试": 6,
+      "其它": 14
+    },
+    "eteamsNodeTypeCounts": {
+      "发起": 65,
+      "审批": 183,
+      "结束": 66,
+      "确认": 25
+    },
+    "eteamsLinkCount": 301,
+    "eteamsConditionLinkCount": 34,
+    "eteamsConditionDetailCount": 34,
+    "eteamsOperatorGroupCount": 347,
+    "eteamsOperatorRuleCount": 507,
+    "eteamsFieldPermissionNodesWithData": 237,
+    "eteamsFieldPermissionEntries": 8308
+  },
+  "workflowApis": [
+    "POST /api/api/workflow/create",
+    "POST /api/api/workflow/update",
+    "GET /api/api/workflow/get_draft",
+    "GET /api/api/workflow/get_header",
+    "GET /api/api/workflow/list",
+    "POST /api/api/workflow/validate",
+    "POST /api/api/workflow/publish",
+    "GET /api/api/workflow/list_permission",
+    "GET /api/api/workflow/list_workflow_admin"
+  ],
+  "relatedFeatures": [
+    "CP-WF-01",
+    "CP-WF-02",
+    "CP-WF-03",
+    "CP-WF-04",
+    "CP-WF-05",
+    "CP-WF-06",
+    "CP-WF-07",
+    "CP-WF-08",
+    "CP-WF-09",
+    "CP-WF-10",
+    "CP-WF-11",
+    "CP-WF-12",
+    "CP-WF-13",
+    "CP-WF-14",
+    "CP-WF-15",
+    "CP-PERM-01",
+    "CP-PERM-02",
+    "CP-PERM-03"
+  ],
+  "sourceFiles": [
+    "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+    "cloudpivot-export/research/phase3/workflow-full.json",
+    "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json"
+  ]
+}

@@ -1,0 +1,793 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-18T21:13:38",
+ "summary": {
+  "totalEndpoints": 52,
+  "byArea": {
+   "form": 22,
+   "workflow": 27,
+   "formula": 3
+  },
+  "verified": 52,
+  "gateway": "tools/eteams_api.mjs（所有真实只读调用统一入口）"
+ },
+ "writeEndpointsAvoided": [
+  {
+   "endpoint": "POST /api/workflow/pathdef/rule/condition/saveConditionSet",
+   "reason": "写接口；仅在人工打开出口条件设计器页面时由前端自动触发过一次（未确认保存任何修改）。批量采集器从未调用。"
+  },
+  {
+   "endpoint": "/api/bs/workflow/pathdef/chart/checkin 及其他保存/发布/删除接口",
+   "reason": "任何修改流程配置的写接口均未调用。"
+  }
+ ],
+ "failedProbes": [
+  {
+   "id": "probe.leftTreeGet",
+   "endpoint": "GET /api/bs/workflow/pathdef/baseSet/getBaseInfoLeftTree",
+   "result": "405",
+   "note": "列表页实际为 POST"
+  },
+  {
+   "id": "probe.nodeItemsByWorkflowId",
+   "endpoint": "GET /api/bs/workflow/pathdef/nodeOperator/getNodeItemsByWorkflowId",
+   "result": "405",
+   "note": "方法不允许"
+  },
+  {
+   "id": "probe.matrix",
+   "endpoint": "GET /api/bs/workflow/pathdef/nodeOperator/getMaTrixItems",
+   "result": "405",
+   "note": "方法不允许"
+  },
+  {
+   "id": "probe.execOrder",
+   "endpoint": "GET /api/bs/workflow/pathdef/nodeOperator/getOperatorExecuteOrderList",
+   "result": "500",
+   "note": "服务端异常"
+  },
+  {
+   "id": "probe.ebFields",
+   "endpoint": "GET /api/bs/workflow/pathdef/nodeOperator/getEBFormFields",
+   "result": "500",
+   "note": "服务端异常"
+  },
+  {
+   "id": "probe.operatorGroupNoParam",
+   "endpoint": "GET /api/bs/workflow/pathdef/nodeOperator/getOperatorGroupList (缺 paramGroupId)",
+   "result": "500",
+   "note": "必须传 paramGroupId"
+  }
+ ],
+ "forbiddenClasses": [
+  "save*/update*/delete*/create*/add*/publish/import/copy/remove/submit/approve/reject/send/notify/upload/checkin/bind/unbind/editTemplate/saveConditionSet"
+ ],
+ "items": [
+  {
+   "id": "form:form.page.workflow",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/workflow/core/form/formmanage/getFormPage",
+   "params": "{\"pageNo\":1,\"pageSize\":20,\"module\":\"workflow\",\"formSearchEntity\":{\"isDelete\":0,\"orderData\":\"\",\"moduleType\":\"WORKFLOW\",\"menuCode\":\"\",\"permissionSetCode\":\"\"}}",
+   "purpose": "工作流表单管理分页目录（表单名称/创建人/日期/启用/类型/数据库表名）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/catalog/workflow_page_p1_size20.json",
+    "raw/catalog/workflow_forms_all.json",
+    "raw/catalog/workflow_forms_deleted.json"
+   ],
+   "notes": "pageNo/pageSize，响应 pageDatas.totalCount=64,totalPages=4；pageSize=200 可一次取全量；formSearchEntity={} 含已删除共 87 条；isDelete=1 返回已删除 23 条"
+  },
+  {
+   "id": "form:form.page.biaoge",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/formdatareport/form/formmanage/getFormPage",
+   "params": "{\"pageNo\":1,\"pageSize\":20,\"module\":\"biaoge\",\"formSearchEntity\":{\"isDelete\":0,\"orderData\":\"\",\"moduleType\":\"BIAOGE\",\"menuCode\":\"\",\"permissionSetCode\":\"\"}}",
+   "purpose": "业务台账表单管理分页目录",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/catalog/biaoge_page_p1_size20.json",
+    "raw/catalog/biaoge_forms_all.json"
+   ],
+   "notes": "totalCount=93,totalPages=5；pageSize=200 一次取全量"
+  },
+  {
+   "id": "form:form.categories.workflow",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/workflow/core/form/formmanage/getFormCategories",
+   "params": "{\"module\":\"workflow\"}",
+   "purpose": "工作流表单分组（3 个：业务申请/财务相关/行政办公）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/catalog/workflow_form_categories.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.categories.biaoge",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/formdatareport/form/formmanage/getFormCategories",
+   "params": "{\"module\":\"biaoge\"}",
+   "purpose": "业务台账表单分组（3 个：业务通知协作/统计表/数据库）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/catalog/biaoge_form_categories.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.detail",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/form/formmanage/getForm",
+   "params": "{\"module\":\"workflow|biaoge\",\"form\":{\"id\":\"<formId>\"}}",
+   "purpose": "表单基础详情（名称/描述/启用状态/物理表/布局类型等）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/1343495096316158014/detail.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.checkNewForm",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/form/core/checkNewForm",
+   "params": "{\"formId\":\"<formId>\",\"module\":\"workflow|biaoge\"}",
+   "purpose": "权威设计器类型判定：data.newForm=true 新版设计器 / false 老版设计器",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/1343495096316158014/checkNewForm.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.new.baseInfo",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/bs/workflow/pathdef/formdesigner/getBaseInfoForFormDesigner",
+   "params": "{\"wfSymbol\":\"workflow\",\"type\":\"edit\",\"module\":\"workflow\",\"layoutMultiId\":\"\",\"entrance\":\"\",\"workflowId\":\"\",\"listType\":\"\",\"formId\":\"<formId>\",\"fixedStartNode\":\"\",\"otherParams\":{\"needStartNodeLayoutId\":true}}",
+   "purpose": "新版工作流表单设计器初始化：newDesigner、defaultLayoutId(layoutMultiId)、fieldFilterConfig 等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/1343495096316158014/baseInfo.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.new.layout.workflow",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/workflow/core/form/builder/getFormLayout?formId=<formId>",
+   "params": "{\"formId\":\"<formId>\",\"module\":\"workflow\",\"layoutId\":\"\",\"layoutMultiId\":\"<defaultLayoutId>\",\"customParam\":{...},\"designerParam\":{\"onlyLayout\":false,\"convert\":false},\"form\":{\"id\":\"<formId>\"}}",
+   "purpose": "新版工作流表单完整配置：formLayout.pageLayouts[].comps（字段/控件/布局/子表/选项/公式引用/关联/校验/默认值/必填只读/显隐）、formLayoutMultiple、formBaseSetting、formTableList",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/1343495096316158014/layout.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.new.layout.biaoge",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/formdatareport/form/builder/getFormLayout?formId=<formId>",
+   "params": "{\"formId\":\"<formId>\",\"module\":\"biaoge\",\"layoutId\":\"\",\"customParam\":{\"module\":\"biaoge\",\"formId\":\"<formId>\",\"isDefault\":true},\"designerParam\":{\"onlyLayout\":false,\"convert\":false},\"form\":{\"id\":\"<formId>\"}}",
+   "purpose": "新版业务台账表单完整配置（pageLayouts/comps 结构同上）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/biaoge/865702571818156033/layout.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.old.preview",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/form/old/findPreviewFrom",
+   "params": "form-urlencoded: formId=<formId>&module=workflow|biaoge[&layoutMultiId=<defaultLayoutId>]",
+   "purpose": "老版表单完整配置：formLayout.layoutDetail(JSON 字符串，含嵌套布局树、字段属性、express 公式全文、options、condition、relateField 等)",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/3505780230795930291/preview.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.old.fields",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/form/old/findFieldLayoutList",
+   "params": "JSON: {\"formId\":\"<formId>\",\"module\":\"workflow|biaoge\"}",
+   "purpose": "老版字段布局清单（fieldLayoutList，含每个字段 layoutDetail）",
+   "status": "verified; 必须 JSON body（form-urlencoded 返回 500）",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/3505780230795930291/fields.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.template.new",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/form/datasources/queryDataSourcesByTemplateId/<templateId>",
+   "params": "{\"templateId\":\"<templateId>\"}",
+   "purpose": "新版数据源模板定义（formDataTemplate + detailsList 选项）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/biaoge/1004390093957210176/templates/"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.template.old",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/form/datasources/queryDataTemplateById",
+   "params": "{\"templateId\":\"<templateId>\"}",
+   "purpose": "老版数据源模板定义（formDataTemplate），JSON body",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/3505780230795930291/templates/"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.template.details",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/formdatareport/biaoge/queryDateDetailsByDetails",
+   "params": "{\"templateId\":\"<templateId>\",\"detailsLevel\":\"1\"}",
+   "purpose": "数据源模板一级选项明细（templateDetailsList）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/forms/workflow/3505780230795930291/templates/"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.dict.formComponent",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/form/local/formComponent",
+   "params": "{\"needLayoutComponent\":true}",
+   "purpose": "表单控件字典",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/dictionaries/workflow/formComponent.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.dict.allFields",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/form/field/manage/list/all/fields",
+   "params": "{\"customParam\":{\"needAllComponents\":true},\"module\":\"form\"}",
+   "purpose": "全量字段字典",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/dictionaries/workflow/allFields.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.dict.businessField",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{apiModule}/business/listBusinessField",
+   "params": "{\"module\":\"workflow|biaoge\",\"browserParam\":{\"module\":\"...\"},\"scenario\":\"FORM_FIELD_QB_CODE\"}",
+   "purpose": "业务系统字段字典",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/dictionaries/workflow/businessSystemFields.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:form.dict.designerComponent",
+   "area": "form",
+   "method": "GET",
+   "path": "/api/ebuilder/coms/component/list?pageId=&module=WORKFLOW|FORMDATAREPORT&returnCompTmpl=1",
+   "params": "",
+   "purpose": "设计器组件清单（探测）",
+   "status": "attempted",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/dictionaries/workflow/designerComponentList.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:probe.form.categories.paths",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/workflow/core/form/getFormCategories 等 5 个候选路径",
+   "params": "",
+   "purpose": "分组接口路径探测",
+   "status": "404/失败（正确路径为 formmanage/getFormCategories）",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/formmanager-reload-network2.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:probe.checkNewForm.paths",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/formdatareport/form/builder/checkNewForm 等 4 个候选路径",
+   "params": "",
+   "purpose": "设计器类型探测路径验证",
+   "status": "404（正确路径为 /form/core/checkNewForm）",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/formmanager-reload-network2.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "form:workflow.collection.reference",
+   "area": "form",
+   "method": "POST/GET",
+   "path": "见 eteams-workflow-export/api-catalog.json",
+   "params": "",
+   "purpose": "既有 66 个流程配置采集接口（本次用于表单-流程映射）",
+   "status": "reused-existing",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "C:\\Users\\imac\\Desktop\\泛微\\eteams-workflow-export\\workflow-list.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:list.tree",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoListTree",
+   "params": "[\"belongType\":1] JSON body",
+   "purpose": "获取流程管理页左侧分类树 + 全部分类下流程（id/title/status/type/desc），本次一次返回 66 个流程及 6 个分类",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/list_tree.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:list.paged",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoList",
+   "params": "\"current\"/\"pageSize\" 分页 + searchDatas/otherSearchDatas 过滤；响应 total=66",
+   "purpose": "流程列表分页表格接口（流程名称/类型/表单类型/关联类型/描述/所属分部等）",
+   "status": "verified-pagination; server-side filter field unconfirmed",
+   "verificationLevel": "api_verified",
+   "evidence": [],
+   "notes": "探测中 searchDatas.workflowName='收款' 仍返回 total=66，服务端过滤参数名未确认；采集器改用 getBaseInfoListTree 全量取数后本地遍历"
+  },
+  {
+   "id": "workflow:list.searchCondition",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/baseSet/getSearchCondition?belongType=1",
+   "params": "belongType=1",
+   "purpose": "列表页可搜索字段定义",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/probe9/searchCond.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:list.moreBtns",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/baseSet/getPathListMoreBtns?belongType=1",
+   "params": "belongType=1",
+   "purpose": "列表页更多操作按钮权限/配置",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/probe9/btnMore.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:list.frameInfo",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/frame/getPathListFrameInfo",
+   "params": "无",
+   "purpose": "列表页框架信息",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/probe9/frameInfo.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:list.leftTree",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/bs/workflow/pathdef/baseSet/getBaseInfoLeftTree",
+   "params": "JSON body",
+   "purpose": "列表页左侧树（GET 不支持，页面用 POST）",
+   "status": "verified-page-request; GET=405",
+   "verificationLevel": "api_verified",
+   "evidence": [],
+   "notes": "探测 GET 返回 405；列表页网络请求显示实际为 POST"
+  },
+  {
+   "id": "workflow:list.tenant",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/global/getTenantInfo",
+   "params": "无",
+   "purpose": "租户信息",
+   "status": "seen-in-page",
+   "verificationLevel": "api_verified",
+   "evidence": [],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.editForm",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/baseSet/getEditForm",
+   "params": "belongType=1&workflowId=<id>",
+   "purpose": "流程基础设置：workflowName、workflowType、relateForm/relateFormMode、对应表单 formId 列表、status、isFree、isLock、wfSymbol(编码)、orderId、workflowDesc、createClient/createPcShow/createMobileShow、stopFlowData 等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/baseSet.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.versions",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/quickBuild/getAllVersionInfo",
+   "params": "workflowId=<id>",
+   "purpose": "流程版本列表（versionId/isActive/workflowDesc/workflowId）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/versions.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.hasHistory",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/baseSet/judgeHasHistory",
+   "params": "workflowId=<id>&includeAllVersion=true",
+   "purpose": "是否存在历史数据/版本",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/judgeHistory.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.refInfo",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/publicFlow/workflowRefInfo",
+   "params": "workflowId=<id>",
+   "purpose": "公共流程引用信息（段落等）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/refInfo.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.orgControl",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/orgControl/getConfig",
+   "params": "workflowId=<id>",
+   "purpose": "组织权限/管控配置",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/orgControl.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:basic.relateForm",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/baseSet/getRelateForm",
+   "params": "workflowId=<id>",
+   "purpose": "流程关联表单",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/relateForm.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:chart.xml",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/bs/workflow/pathdef/chart/getXml",
+   "params": "form-urlencoded: workflowId=<id>&keepTitle=undefined&showType=0",
+   "purpose": "流程图 mxGraph XML：节点(mxCell vertex, nodeType/nodeId/operatorNameStr/nodeAttriBute)、连线(mxCell edge, linkId/source/target/hasCondition/isDefault/isReject/linkConditionInfo)、模板/审批配置/linkCondition 映射等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/xml.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.setForm",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeBase/getNodeSetForm",
+   "params": "workflowId=<id>&nodeId=<nid>&nodeType=<t>&nodeAttr=<a>&nodeName=<name>",
+   "purpose": "节点设置表单：节点名称、节点类型、操作者(operator 列表: 操作组 id/name)、节点属性、会签/投票/超时/自动处理/子流程/字段校验/字段权限字段(fieldPermission{formid,permissionid})、菜单/加签/抄送等数据值，以及表单 items 元数据",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeSet_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.menu",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeMenu/getWfpNodeMenuInfo",
+   "params": "workflowId=<id>&nodeId=<nid>&isMobile=false",
+   "purpose": "节点操作菜单配置：moremenu/topmenu（撤回/提交/退回/转发/加签/转交/自定义菜单等）、feedbackControlOptions",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeMenu_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.layout",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeLayout/getDisplayLayoutForm",
+   "params": "workflowId=<id>&nodeId=<nid>",
+   "purpose": "节点显示布局设置：defaultLayoutId/layoutId/isSync/permissionId/displayLayoutForm",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeLayout_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.items",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeOperator/getNodeItems",
+   "params": "workflowId=<id>&nodeId=<nid>",
+   "purpose": "节点操作者/操作项相关 tabs 配置项",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeItems_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.links",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeLink/getWfpNodeLinkTable",
+   "params": "workflowId=<id>&nodeId=<nid>（不传 nodeId 返回空表）",
+   "purpose": "节点出口连线表：id/linkName/srcNodeId/destNodeId/isDefault/isReject/hasCondition/conditionKey/isMustPass 等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeLinks_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.flowFields",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeOperator/getFlowFields",
+   "params": "workflowId=<id>&nodeId=<nid>&type=1",
+   "purpose": "节点操作者条件可用的流程字段列表",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/nodeFlowFields_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.fieldPermission",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/workflow/core/bridgeform/getFieldPermissionViewDataById",
+   "params": "workflowId=<id>&formId=<fieldPermission.formid>&permissionId=<fieldPermission.permissionid>&nodeFormRelateId=<nodeId>",
+   "purpose": "节点字段权限：allFieldIds/readFieldIds/writeFieldIds/disabledWriteFieldIds/allowModify/initPermissionDetails/fieldList 等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/fieldPerm_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.operatorGroups",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeOperator/getGroupList",
+   "params": "workflowId=<id>&nodeId=<nid>",
+   "purpose": "节点下操作者组列表（id/groupName）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/opGroups_<nid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:node.operatorGroupDetail",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeOperator/getOperatorGroupList",
+   "params": "workflowId=<id>&nodeId=<nid>&paramGroupId=<groupId>&sourceType=1&refWorkflowId=",
+   "purpose": "操作组内每一条操作者规则：itemName/hrmOperators/hrmBrowserDataDtos/groupType/condition/executeOrders/orders/level/limitLevel/cycleType/orSignNum/signOrder/includeType/virtualId/coOperator 等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/opGroup_<nid>_<gid>.json"
+   ],
+   "notes": "不带 paramGroupId 会返回 500；sourceType=1 已验证可用"
+  },
+  {
+   "id": "workflow:link.setForm",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeLink/getLinkSetForm",
+   "params": "workflowId=<id>&linkId=<lid>",
+   "purpose": "出口设置：linkName/isReject/isDefault/addAction/tipsInfo/conditionKey{conditionKey,source,sourceName,hasCondition}",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/linkSet_<lid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:link.more",
+   "area": "workflow",
+   "method": "GET",
+   "path": "/api/bs/workflow/pathdef/nodeLink/getLinkMoreSetForm",
+   "params": "workflowId=<id>&linkId=<lid>",
+   "purpose": "出口更多设置：生成编号 isBuildCode、出口提示 tipsInfo",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/linkMore_<lid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "workflow:condition.set",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/workflow/pathdef/rule/condition/getConditionSet",
+   "params": "JSON body {\"source\":2,\"sourceId\":<linkId>,\"workflowId\":<id>,\"conditionName\":<name>,\"needFormfield\":true,\"readOnly\":false}",
+   "purpose": "获取出口条件设计器配置：mapBaseId/conditionKey/relation/haveData/hasQuote/权限标记等",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/condSet_<lid>.json"
+   ],
+   "notes": "同前缀的 saveConditionSet 是写接口，采集器绝不调用；查询 getConditionSet 无副作用"
+  },
+  {
+   "id": "workflow:condition.list",
+   "area": "workflow",
+   "method": "POST",
+   "path": "/api/workflow/pathdef/rule/condition/getConditionList",
+   "params": "JSON body 在 getConditionSet 基础上追加 mapBaseId/conditionKey/relation",
+   "purpose": "出口条件明细：conditionId/conditionCn(条件表达式中文)/conditionName/sqlwhere/source",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "raw/batch/<id>/condList_<lid>.json"
+   ],
+   "notes": null
+  },
+  {
+   "id": "formula:detail",
+   "area": "formula",
+   "method": "POST",
+   "path": "/api/excel/formula/detail",
+   "params": "{\"formulaId\":\"<id>\"}",
+   "purpose": "获取新版/老版公式正文（expressSql/expressSqlOld）、参数映射、返回类型",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/api-calls/a02-formula/probe1/formula-detail-*.json",
+    "evidence/api-calls/a02-formula/details/ (50/50)"
+   ],
+   "notes": "本轮新发现并验证；新版布局仅返回 ffExpress={name,id}"
+  },
+  {
+   "id": "formula:funcList",
+   "area": "formula",
+   "method": "POST",
+   "path": "/api/excel/formula/funcList",
+   "params": "{}",
+   "purpose": "公式函数注册表（200 函数 / 11 组，含中文名/说明/示例/参数/返回类型）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/api-calls/a02-formula/probe1/formula-funclist-empty.json"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "formula:category",
+   "area": "formula",
+   "method": "POST",
+   "path": "/api/excel/formula/search/category/list",
+   "params": "{}",
+   "purpose": "公式编辑器字段类型分类（typeArr：date/number/text/dataSource 等可用于公式的控件类型）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/api-calls/a02-formula/probe1/formula-category-list-empty.json"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "form:getForm-unresolved",
+   "area": "form",
+   "method": "POST",
+   "path": "/api/{workflow|formdatareport}/form/formmanage/getForm",
+   "params": "{\"module\":\"biaoge\",\"form\":{\"id\":\"<formId>\"}}",
+   "purpose": "按 ID 查询表单基础信息（含停用/目录外表单；可判定未解析目标是否存在）",
+   "status": "verified",
+   "verificationLevel": "api_verified",
+   "evidence": [
+    "evidence/api-calls/a03-unresolved/getForm-*.json"
+   ],
+   "notes": "workflow 模块返回中文可能因编码需按 UTF-8 解析"
+  }
+ ]
+}

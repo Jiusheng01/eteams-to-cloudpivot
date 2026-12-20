@@ -1,0 +1,1923 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-workflow-action",
+  "targetPlatformVersion": "8.6.51",
+  "description": "eteams workflow node menu operations/actions (56 distinct observed menu types, 16247 occurrences) -> CloudPivot permittedAction / btnConfigList / activity candidates. Many eteams menu items are UI actions with no verified target equivalent.",
+  "evidencePolicy": "eteams action registry api_verified from nodeMenu templates; CloudPivot address_pool config sample only (submit/agree/rejects buttons; permittedAction flags). No action executed or workflow saved.",
+  "summary": {
+    "entries": 56,
+    "byClassification": {
+      "unsupported": 45,
+      "transformed": 10,
+      "needs_dependency": 1
+    },
+    "sourceDistinctMenuTypes": 56
+  },
+  "items": [
+    {
+      "mappingId": "WA-001",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "POSTIL_FORWARD",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-002",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REPLY",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-003",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "CIRCULATE_REC",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-004",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "INTERVENE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-005",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "INSTRUCTION",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-006",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "WATCH",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-007",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "FORWARD",
+      "targetType": "cloudpivotWorkflowAction",
+      "targetProperty": "permittedAction.forward",
+      "transformation": "Candidate: eteams FORWARD(转发) -> CloudPivot permittedAction.forward (observed true in address_pool).",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Forward target/recipient behaviour unverified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": "permittedAction.forward"
+    },
+    {
+      "mappingId": "WA-008",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "FORWARD_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-009",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "CIRCULATE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams CIRCULATE(传阅) may map to CloudPivot CIRCULATE activity or circulate permission; both observed but equivalence unverified.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No eteams node type; circulation notifications/runtime not tested."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": "activityType CIRCULATE / permittedAction.circulate candidate"
+    },
+    {
+      "mappingId": "WA-010",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "CIRCULATE_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-011",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REMARKADVICE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-012",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REMARKADVICE_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-013",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REMARKADVICE_END",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-014",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REMIND",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams REMIND(催办) may relate to CloudPivot timeout reminders/todo notifications; no verified equivalent.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No direct permittedAction observed for remind; runtime notification untested."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": "notifications/timeout config candidate"
+    },
+    {
+      "mappingId": "WA-015",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MESSAGE_SET",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-016",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "SUPERVISE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-017",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MATTERS_FORWARD",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-018",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MATTERS_GROUP",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-019",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "COPY_URL",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-020",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "SET_AS_TODO",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-021",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "OPEN",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-022",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "ARICHIVE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-023",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "AGENT_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-024",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "RESTORE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-025",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "CC",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams CC(抄送) -> CloudPivot CIRCULATE activity or circulate notifications; no verified mapping.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No direct target action config confirmed."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": "circulateNotify/circulate candidate"
+    },
+    {
+      "mappingId": "WA-026",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "HELP",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-027",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "CC_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-028",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "FLOW_INFO",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-029",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "APPEND_REMARK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-030",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MODIFY_COMMENT",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-031",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MARK_TAG",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-032",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "TAKE_BACK",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams TAKE_BACK(收回) -> CloudPivot retrieve; unverified.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Semantics unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 339,
+      "candidateTargetProperty": "permittedAction.retrieve candidate"
+    },
+    {
+      "mappingId": "WA-033",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "IMPORT",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 309,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-034",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "PRINT",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "eteams PRINT menu has no verified CloudPivot workflow action mapping in this library.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 309,
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "WA-035",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "FORM_LOG",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 309,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-036",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "PRINT_LOG",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 309,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-037",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "DRAFT_OPINION_LOG",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 309,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-038",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "ADD_STEP",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "eteams ADD_STEP(加签/加步骤) has no verified CloudPivot equivalent in captured workflow sample.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "needs_dependency",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "WA-039",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "ADD_OPERATOR",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams add-sign/add-operator may relate to CloudPivot adjustParticipant or participantChoose; both observed only as config flags.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No verified add-sign operator semantics."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": "participant adjustment candidate"
+    },
+    {
+      "mappingId": "WA-040",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "SUBMIT_REJECTNODE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-041",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REMARKADVICE_TURNTODO",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-042",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "TURNTODO",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-043",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "WITHDRAW",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "Candidate: eteams withdraw may relate to CloudPivot permittedAction.retrieve or cancel; semantics differ and unverified.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Not directly observed as eteams workflow action in nodeMenu registry."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": "permittedAction.retrieve/cancel candidate"
+    },
+    {
+      "mappingId": "WA-044",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "AGENT",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-045",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "APPEAL",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-046",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "MINUS_OPERATOR",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-047",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "OVERTIME_SET",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 267,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-048",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "SAVE_DATA",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "eteams SAVE_DATA (暂存/保存) action not verified against CloudPivot workflow action/button.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target evidence."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 273,
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "WA-049",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "AGREE",
+      "targetType": "cloudpivotWorkflowAction",
+      "targetProperty": "permittedAction/btnConfigList code=agree",
+      "transformation": "Candidate: eteams AGREE menu -> CloudPivot approve action (btnConfigList agree / permittedAction approve-related flags). Address_pool shows agree enabled on PARTICIPANT nodes.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Only config sample exists; no workflow saved/executed. Button labels/types mapping not fully verified."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 183,
+      "candidateTargetProperty": "permittedAction/btnConfigList code=agree"
+    },
+    {
+      "mappingId": "WA-050",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REJECT",
+      "targetType": "cloudpivotWorkflowAction",
+      "targetProperty": "permittedAction/btnConfigList code=rejects",
+      "transformation": "Candidate: eteams REJECT -> CloudPivot reject action (btnConfigList rejects; permittedAction.reject/showReject/rejectToStart etc.). Address_pool shows rejects enabled.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Reject target-node semantics and flags require experiment."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 183,
+      "candidateTargetProperty": "permittedAction/btnConfigList code=rejects"
+    },
+    {
+      "mappingId": "WA-051",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "EXPORT_DETAIL",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 154,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-052",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "IMPORT_DETAIL",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 126,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-053",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "SUBMIT",
+      "targetType": "cloudpivotWorkflowAction",
+      "targetProperty": "btnConfigList code=submit",
+      "transformation": "Candidate: eteams SUBMIT -> CloudPivot submit button action; address_pool shows submit enabled on PARTICIPANT nodes.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "Submit at start vs approval may differ; not runtime tested."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "sourceMenuOccurrences": 65,
+      "candidateTargetProperty": "btnConfigList code=submit"
+    },
+    {
+      "mappingId": "WA-054",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "DELETE",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "eteams DELETE menu is not a verified CloudPivot permitted action; do not auto-map destructive operation.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target evidence; destructive action excluded from automation."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 65,
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "WA-055",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "REQUEST_IMPORT",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 56,
+      "candidateTargetProperty": null
+    },
+    {
+      "mappingId": "WA-056",
+      "sourceType": "eteamsWorkflowAction",
+      "sourceProperty": "VERIFY",
+      "targetType": "cloudpivotWorkflowActionCandidate",
+      "targetProperty": null,
+      "transformation": "No verified CloudPivot equivalent for this eteams node menu operation; manual review required. Do not auto-map.",
+      "prerequisites": [
+        "Confirm source action is enabled (useable) on intended node type",
+        "Verify target permittedAction/btnConfigList in workflow experiment"
+      ],
+      "dependencies": [
+        "CloudPivot address_pool workflow sample (read-only); no save/run verification"
+      ],
+      "limitations": [
+        "No target-side evidence; menu operation may be UI-only."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-node-schema.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/eteams-workflow-mapping.json",
+        "eteams-research/agents/04-workflows/workflow-node-registry.json"
+      ],
+      "testCases": [
+        "test_workflow_action_mapping_covers_all_observed_menu_types"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unsupported",
+      "sourceMenuOccurrences": 25,
+      "candidateTargetProperty": null
+    }
+  ]
+}

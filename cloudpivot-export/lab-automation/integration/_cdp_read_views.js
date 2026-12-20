@@ -1,0 +1,4 @@
+const origin=location.origin; const token=localStorage.getItem('token')||''; const H={Authorization:'Bearer '+token,Accept:'application/json'};
+const urls={views:'/api/api/app/query/list?schemaCode=lab_b1_missing', workflows:'/api/api/workflow/list?schemaCode=lab_b1_missing', bizsheet:'/api/api/app/bizsheet/list?schemaCode=lab_b1_missing'}; const out={capturedAt:new Date().toISOString(), calls:{}};
+for(const [k,u] of Object.entries(urls)){try{const r=await fetch(origin+u,{headers:H,signal:AbortSignal.timeout(30000)}); const t=await r.text(); let b;try{b=JSON.parse(t)}catch(e){b={nonJson:t.slice(0,500)}}; out.calls[k]={url:u,status:r.status,body:b};}catch(e){out.calls[k]={url:u,error:String(e)}}}
+return out;

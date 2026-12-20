@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-19T00:02:33+08:00",
+  "title": "奥哲云枢 8.6.51 × 泛微 e-teams — 迁移知识库总索引",
+  "applicableVersion": "8.6.51",
+  "versionBasis": [
+    "cloudpivot-export/batch1-result/verification-report.md: 奥哲云枢 8.6.51（ZIP version.md = 8.6.51）",
+    "cloudpivot-export/research/phase3/completeness-report.md: 奥哲云枢 8.6.51"
+  ],
+  "scope": "机器可读知识库：基于本地只读证据（前端JS/schema、真实只读 API 回包、原生 ZIP、Batch1 草稿保存回读、experiment designs）生成。无平台/网络写入。",
+  "writeBoundary": "独占写域 migration-framework/knowledge-base/；不修改其它文件；不进行平台/网络写入。",
+  "canonicalCounts": {
+    "cloudpivotFeatures": 115,
+    "cloudpivotFeatureVerification": {
+      "static_verified": 8,
+      "sample_verified": 71,
+      "save_verified": 12,
+      "export_verified": 2,
+      "import_verified": 0,
+      "runtime_verified": 0,
+      "needs_dependency": 13,
+      "not_verified": 9
+    },
+    "cloudpivotControlsRegistered": 50,
+    "cloudpivotSchemas": 51,
+    "cloudpivotPropertyInstances": 1163,
+    "cloudpivotDistinctPropertyNames": 188,
+    "cloudpivotCatalogEntries": 47,
+    "cloudpivotRegistrySupplement": 3,
+    "eteamsCapabilityFeatures": 26,
+    "eteamsPlatformFeatureChecks": 20,
+    "experimentBatches": 27,
+    "experimentBatchesExecuted": 0
+  },
+  "sections": [
+    {
+      "id": "cloudpivot-feature-inventory",
+      "path": "platforms/cloudpivot/FEATURE_INVENTORY.json",
+      "readme": "platforms/cloudpivot/FEATURE_INVENTORY.md",
+      "summary": "115 cloudpivot features, 8.6.51"
+    },
+    {
+      "id": "eteams-feature-inventory",
+      "path": "platforms/eteams/FEATURE_INVENTORY.json",
+      "readme": "platforms/eteams/README.md",
+      "summary": "26 eteams capability features + 20 platform feature checks"
+    },
+    {
+      "id": "api",
+      "path": "api/API_INDEX.json",
+      "readme": "api/README.md",
+      "summary": "API 只读注册表（73）与 18 个 discovery operation；含 16 个 writeEndpointsExcluded、10 failedProbes。"
+    },
+    {
+      "id": "controls",
+      "path": "controls/CONTROLS_INDEX.json",
+      "readme": "controls/README.md",
+      "summary": "50 注册控件，含 51 schema / 1163 实例 / 188 属性名独立复算；目录 47，registry 补 3 (14,203,300)。"
+    },
+    {
+      "id": "properties",
+      "path": "properties/PROPERTIES_INDEX.json",
+      "readme": "properties/README.md",
+      "summary": "188 个属性名的出现次数、controlTypes、dataTypes、categories；按 controlType 汇总。"
+    },
+    {
+      "id": "layouts",
+      "path": "layouts/LAYOUTS_INDEX.json",
+      "readme": "layouts/README.md",
+      "summary": "表单布局 draftViewJson、24 栅格、地址池 7 行、Batch1 draftViewJson 样例。"
+    },
+    {
+      "id": "relations",
+      "path": "relations/RELATIONS_INDEX.json",
+      "readme": "relations/README.md",
+      "summary": "关联控件 80/81/82/90 (125 属性)、子表 201 / 统计 300、泛微四类外部明细缺口。"
+    },
+    {
+      "id": "formulas",
+      "path": "formulas/FORMULAS_INDEX.json",
+      "readme": "formulas/README.md",
+      "summary": "公式控件 89 的 formulaConfig 样本 ABS(8)、公式/校验/联动字段摘要。"
+    },
+    {
+      "id": "workflows",
+      "path": "workflows/WORKFLOWS_INDEX.json",
+      "readme": "workflows/README.md",
+      "summary": "地址池 5 节点/4 连线/0 条件分支；泛微 66 流程统计；workflow API 清单。"
+    },
+    {
+      "id": "permissions",
+      "path": "permissions/PERMISSIONS_INDEX.json",
+      "readme": "permissions/README.md",
+      "summary": "流程节点字段权限、发起范围、管理员、listPermissions (not_exposed)。"
+    },
+    {
+      "id": "views",
+      "path": "views/VIEWS_INDEX.json",
+      "readme": "views/README.md",
+      "summary": "PC/APP 视图列数、11 查询动作、条件/排序/自定义按钮、listPermissions。"
+    },
+    {
+      "id": "rules",
+      "path": "rules/RULES_INDEX.json",
+      "readme": "rules/README.md",
+      "summary": "业务规则 7 条系统默认、数据规则 8 条 CHECK_RULE、计算规则 needs_dependency。"
+    },
+    {
+      "id": "actions",
+      "path": "actions/ACTIONS_INDEX.json",
+      "readme": "actions/README.md",
+      "summary": "动作流 not_verified (未发现不等于不存在)、平台 AI 编排 static_verified、定时任务 not_verified。"
+    },
+    {
+      "id": "zip-format",
+      "path": "zip-format/ZIP_FORMAT.json",
+      "readme": "zip-format/README.md",
+      "summary": "Batch1 after-batch1.zip 10 条目/SHA-256；ZIP vs API 表示差异；draft vs published。"
+    },
+    {
+      "id": "experiments",
+      "path": "experiments/EXPERIMENTS_INDEX.json",
+      "readme": "experiments/README.md",
+      "summary": "27 个实验批次全部 designed_not_authorized/executed=false；NEXT_EXECUTION_PLAN 52 操作/planSha256。"
+    },
+    {
+      "id": "compatibility",
+      "path": "compatibility/COMPATIBILITY_INDEX.json",
+      "readme": "compatibility/README.md",
+      "summary": "泛微到云枢 workflow 映射表、四类外部明细、wfSymbol 全空等兼容性边界。"
+    },
+    {
+      "id": "known-issues",
+      "path": "known-issues/KNOWN_ISSUES.json",
+      "readme": "known-issues/README.md",
+      "summary": "19 条已知问题与证据缺口 (severity + evidence + relatedFeatures)。"
+    }
+  ],
+  "verificationPolicy": {
+    "allowedStatuses": [
+      "static_verified",
+      "sample_verified",
+      "save_verified",
+      "export_verified",
+      "import_verified",
+      "runtime_verified",
+      "needs_dependency",
+      "not_verified"
+    ],
+    "rule": "每条只给当前证据能支持的最高适用状态；不得由静态/sample/save 推导 runtime；本轮无 import_verified、无 runtime_verified。",
+    "not_confirmed": "未知/未取得证据的字段一律写字符串 not_confirmed，含义为证据中未发现，不表示平台不存在。"
+  },
+  "keyUnconfirmed": [
+    "表单 published=false（draft 不是 publish/runtime）",
+    "apppackage/import 未调用 → import_verified=0",
+    "ApprovalInfo(254) bizproperty/create 失败 → needs_dependency",
+    "listPermissions 未暴露 → not_verified",
+    "动作流地址池未发现，平台级存在性无法确认 → not_verified",
+    "workflow/update 请求体未确认 → needs_dependency",
+    "frontEndEvents / 计算规则 write API / scheduler 结构未确认",
+    "关联条件、映射、searchFormula、sheetFiters/defaultSort 无非空样本",
+    "四类 eteams 外部明细无云枢等价证据"
+  ],
+  "sourceEntryPoints": [
+    "AGENTS.md",
+    "TASKS.json",
+    "PROGRESS.json",
+    "EVIDENCE_INDEX.json",
+    "VALIDATION_MATRIX.json",
+    "CHANGELOG.md",
+    "cloudpivot-export/lab-automation/integration/BATCH_EXPERIMENT_MASTER_PLAN.json",
+    "cloudpivot-export/lab-automation/integration/NEXT_EXECUTION_PLAN.json",
+    "cloudpivot-export/research/phase3/completeness-report.md",
+    "eteams-research/SOURCE_CAPABILITY_MATRIX.json"
+  ],
+  "howToUse": [
+    "先读 INDEX canonicalCounts；再按 sections 对应 path 读取 JSON。",
+    "按 featureId 查询 FEATURE_INVENTORY.json 的 features；evidence.path 相对工作区根。",
+    "所有 evidence path 生成时已校验存在。"
+  ]
+}

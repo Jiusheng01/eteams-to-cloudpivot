@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T15:51:00.254Z",
+  "module": "mappings-action",
+  "targetPlatformVersion": "8.6.51",
+  "description": "Automation/action-level mapping (notifications, timed tasks, actionflows, custom buttons, integration). Mostly unknown/needs_dependency; workflow approve/reject actions are detailed in workflow-action-mapping.json.",
+  "evidencePolicy": "No target automation/actionflow non-empty sample. Default-off scheduler and workflow notification config observations only; no runtime notification/automation executed.",
+  "summary": {
+    "entries": 8,
+    "byClassification": {
+      "transformed": 2,
+      "unknown": 5,
+      "direct": 1
+    }
+  },
+  "items": [
+    {
+      "mappingId": "ACT-001",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "workflow node notifications / messages",
+      "targetType": "cloudpivotWorkflowNotifications",
+      "targetProperty": "workflow draft notifications.*Notify (todo/circulate/end/cancel/delete etc.)",
+      "transformation": "Candidate: eteams node message/notification configs -> CloudPivot workflow notifications config. Target address_pool has 7 notification groups but no message was sent; source notification details partially static.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "Notification triggering/runtime/recipients not verified; source F-NOTIFY partial_static only."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "workflow draft notifications.*Notify (todo/circulate/end/cancel/delete etc.)"
+    },
+    {
+      "mappingId": "ACT-002",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "timed task / automation rule / trigger",
+      "targetType": "cloudpivotAutomationModule",
+      "targetProperty": "unknown_automation_module",
+      "transformation": "e-teams F-AUTOMATION not found/not_verified; CloudPivot automation task/trigger module not found in loaded JS/API; platform-level existence unknown.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "No verified source or target automation rule module."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown_automation_module"
+    },
+    {
+      "mappingId": "ACT-003",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "action flow / custom action orchestration",
+      "targetType": "cloudpivotActionFlow",
+      "targetProperty": "unknown (app-level actionflow not found)",
+      "transformation": "CloudPivot address_pool app has no actionflow; actionflow-library needs_dependency. eteams automation/actionflow not verified. No mapping can be emitted.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "Platform-level actionflow existence unknown; 44 JS files scanned with no action-flow API paths."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown (app-level actionflow not found)"
+    },
+    {
+      "mappingId": "ACT-004",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "business rule scheduling/cycle",
+      "targetType": "cloudpivotBusinessRuleScheduler",
+      "targetProperty": "businessRule.extensionSetting.cycleOn / schedulerSetting",
+      "transformation": "Target address_pool businessRule scheduling observed default off (cycleOn=false, schedulerSetting=null). No non-default sample; not a source eteams action mapping.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "Only default-off config observed; no enabled schedule sample."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "sample_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "direct",
+      "candidateTargetProperty": "businessRule.extensionSetting.cycleOn / schedulerSetting"
+    },
+    {
+      "mappingId": "ACT-005",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "form/list custom buttons",
+      "targetType": "cloudpivotButton/comButton candidate",
+      "targetProperty": "cloudpivot Button control 249 or business rule custom action",
+      "transformation": "e-teams F-BUTTON partial_static/sample_verified; CloudPivot comButton empty, custom buttons 0, business rule customAction 0. No concrete button config to map.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "No non-empty button sample on either side; target Button control 249 exists but action binding unverified."
+      ],
+      "confidence": "low",
+      "verificationStatus": "needs_dependency",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "cloudpivot Button control 249 or business rule custom action"
+    },
+    {
+      "mappingId": "ACT-006",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "external API / integration actions",
+      "targetType": "cloudpivotExternalApiAction",
+      "targetProperty": null,
+      "transformation": "e-teams F-EXTERNAL-API not found/not_verified; CloudPivot actionflow/webhook structure not found. Do not invent.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "No evidence on either side."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "unknown"
+    },
+    {
+      "mappingId": "ACT-007",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "print template action",
+      "targetType": "cloudpivotPrintTemplate",
+      "targetProperty": null,
+      "transformation": "e-teams F-PRINT false/not_verified; target print template schema exists but workflow print binding not verified.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "No verified print template migration."
+      ],
+      "confidence": "none",
+      "verificationStatus": "not_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "unknown",
+      "candidateTargetProperty": "print-template-schema (unverified)"
+    },
+    {
+      "mappingId": "ACT-008",
+      "sourceType": "eteamsAutomationOrAction",
+      "sourceProperty": "workflow approve/reject/forward actions",
+      "targetType": "cloudpivotWorkflowPermittedAction",
+      "targetProperty": "permittedAction / btnConfigList",
+      "transformation": "Action-level mapping is detailed in workflow-action-mapping.json; only address_pool config observed, no action executed.",
+      "prerequisites": [
+        "Capture non-empty source and target config samples for the feature",
+        "Authorized experiment before any write"
+      ],
+      "dependencies": [
+        "CloudPivot automation/actionflow/business-rule research (mostly needs_dependency)",
+        "eteams platform feature catalog"
+      ],
+      "limitations": [
+        "Not runtime verified; see workflow-action-mapping.json."
+      ],
+      "confidence": "medium",
+      "verificationStatus": "static_verified",
+      "evidence": [
+        "eteams-research/agents/05-platform/platform-feature-catalog.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/automation-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/actionflow-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/business-rule-library.json",
+        "cloudpivot-export/lab-automation/agents/05-rules-views/view-config-library.json",
+        "eteams-research/agents/04-workflows/workflow-action-registry.json",
+        "cloudpivot-export/lab-automation/agents/04-workflows/workflow-config-library.json"
+      ],
+      "testCases": [
+        "test_action_mapping_marks_automation_unknown"
+      ],
+      "testedPlatformVersion": "8.6.51",
+      "classification": "transformed",
+      "candidateTargetProperty": "permittedAction / btnConfigList"
+    }
+  ]
+}
