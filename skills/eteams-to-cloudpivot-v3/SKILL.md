@@ -3,7 +3,7 @@ name: eteams-to-cloudpivot-v3
 description: 将泛微 e-teams 表单 API JSON、老版 preview 和 fields 目录或历史 WEF 离线迁移为云枢 8.6.51 候选应用包。用于字段和布局映射、跨表依赖排序、差异检查、脚本化打包、审批字段权限快照排查。不执行在线写入、发布或业务数据搬迁。
 ---
 
-# 泛微到云枢 · 3.0.0-alpha.1
+# 泛微到云枢 · 3.0.0-alpha.2
 
 使用 Python 3.11+ 标准库。命令以技能目录为起点，使用实际输入绝对路径和工作区内尚不存在的输出目录。若 python 指向 Windows 占位程序，选可用的 Python 解释器。只读取指定配置，输出包含源配置、路径和业务元数据，留在受控目录。
 
@@ -14,6 +14,10 @@ description: 将泛微 e-teams 表单 API JSON、老版 preview 和 fields 目�
 3. 要求出包时使用 strict；有待处理项会阻断。用户明确要求测试草稿时可用 draft，逐项披露差异。缺控件时用 --native 补充真实同版本样本；--base 可覆盖内置测试基包。视分配范围、审批或模型编码为未验证，除非有独立依据。核对可见范围后若需自定义编码、公式、选项或列表，使用兼容入口及审定计划。
 4. 读 result/audit/migration-report.json。老版按字段 ID 绑定子表和控件，布局引擎按 24 栅格编译。layoutAudit.engine 为 legacy 时，新版 API 和 WEF 使用兼容转换，老版则核对回退原因，不得声称 v3 还原成功。Money、规则、权限和业务语义须独立验证。失败时先看 summary.json 和 result 下日志，绝不交付失败运行残留的包。
 5. 交付时区分已规划、已审计、候选包读回、平台导入与业务运行。检查 result/packages/migration-report.json 中每个 outputs 的 readback 和 pending，说明未解决的差异。ZIP 本地读回不能证明云枢导入、审批、规则、权限或运行通过。未经授权不操作远端。
+
+## 原生控件复核
+
+老版 SignatureComponent、Mobile 使用手写签名和电话。Department 未指定单多选时仅以部门单选作草稿，核实后在计划 selectionModes 中指定 single 或 multi。金额将源币种写入主表和子表字段标题，保留数值控件；精度、舍入、上下限和大写金额仍需验证。说明文字以安全纯文本跨端呈现，复核原有富文本样式差异。原生包未携带的审批、权限及规则须独立验收。
 
 ## 常用命令
 

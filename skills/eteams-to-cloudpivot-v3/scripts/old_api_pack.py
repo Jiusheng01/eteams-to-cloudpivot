@@ -23,6 +23,12 @@ def read_old(bundle):
             typ = {'number':'Number','date':'Date'}.get(n.get('monitorType'),'Text')
         label = item['title'] or n.get('name') or item['sourceType']
         c = {'type':typ,'dataKey':item['candidateCode'],'fieldId':item['fieldId'],'title':label}
+        if item['sourceType'] == 'Money':
+            unit = str(n.get('typeShort') or '').upper()
+            if unit in ('RMB','CNY') or (not unit and n.get('type') == '人民币'):
+                c['currencyLabel'] = '人民币'
+            elif unit.isascii() and unit.isalpha() and len(unit) == 3:
+                c['currencyLabel'] = unit
         if typ in ('Paragraph','DivideLine'):
             c['content'] = n.get('content') or ''
             return c
@@ -67,7 +73,7 @@ def read_old(bundle):
             c={'type':'Collapse' if item['sourceType']=='Fold' else 'Container','title':item['title'] or item['sourceType']}
         elif kind=='editable_detail_table_candidate':
             c={'type':'OldEditableDetail','dataKey':'f_'+item['fieldId'],'fieldId':item['fieldId'],
-               'title':item['title'] or '明细表','required':item.get('required'),
+               'title':item['title'] or '明细表','isHideTitle':not item['title'],'required':item.get('required'),
                'defaultRows':item.get('defaultRows'),'columnWidths':item.get('columnWidths'),'columns':[]}
             for sub,r in zip(children,n.get('layoutDetail',[])):
                 if sub['kind']!='field':

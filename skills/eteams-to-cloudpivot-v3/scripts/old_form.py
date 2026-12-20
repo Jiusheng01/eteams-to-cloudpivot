@@ -8,7 +8,7 @@ from migration_rules import mapping_info
 ALIASES = {
     'Text':'Text','TextArea':'TextArea','Select':'Select','RadioBox':'RadioBox','CheckBox':'CheckBox',
     'Number':'Number','NumberComponent':'Number','Money':'Number','DateComponent':'Date','Date':'Date',
-    'Time':'Time','TimeComponent':'Time','FileComponent':'File','Image':'Image','Phone':'Phone',
+    'Time':'Time','TimeComponent':'Time','FileComponent':'File','Image':'Image','Phone':'Phone','Mobile':'Phone','SignatureComponent':'Sign',
     'Employee':'Employee','Department':'Department','FormComponent':'FormData','Sign':'Sign',
     'Paragraph':'Paragraph','DivideLine':'DivideLine',
 }

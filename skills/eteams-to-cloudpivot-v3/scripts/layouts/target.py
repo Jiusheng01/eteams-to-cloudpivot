@@ -90,7 +90,7 @@ from collections import OrderedDict
 from typing import Any, Iterable, Mapping
 
 from .errors import LayoutCompileError, make_issue
-from .html_sanitize import apply_severity_style, rich_text_blocks
+from .html_sanitize import rich_text_blocks
 from .source import (
     ALERT_SEMANTICS,
     GRID_COLUMNS,
@@ -407,9 +407,9 @@ def build_group_title_widget(key: str, text: str, *, span: int = GRID_COLUMNS) -
 def build_description_widget(key: str, html_payload: Iterable[str], *, span: int = GRID_COLUMNS) -> dict[str, Any]:
     """Build one native-contract type 202 Description widget.
 
-    ``html_payload`` is the list of HTML documents stored inside the JSON
+    ``html_payload`` is the list of escaped display strings stored inside the JSON
     string array in ``options.name`` (native sample form:
-    ``options.name = "[\\"<head></head><body>...</body>\\"]"`` and
+    ``options.name = "[\\"...\\"]"`` and
     ``options.name_i18n = {"zh": <same string>}``).
 
     ``options.styleInfo.HeightType`` stays ``1`` and ``options.styleInfo.height``
@@ -1024,9 +1024,6 @@ class _Compiler:
         title = _as_text(node.get("title"))
         plain = node.get("plainText") or ""
         display_text = node.get("displayText") or plain or title
-        display_html = node.get("displayHtml")
-        if display_html is None:
-            display_html = node.get("html") or ""
         title_included = bool(node.get("titleIncludedInDisplay"))
         is_heading = placement == "top_level" and alert == "alert-success" and bool(str(display_text).strip())
         if not str(display_text).strip():
@@ -1070,8 +1067,12 @@ class _Compiler:
             "severity": "default", "color": None, "rationale": "unknown or missing alert style; plain description",
         }
         color = semantic.get("color")
-        rendered = apply_severity_style(str(display_html), color) if color else str(display_html)
-        document = f"<head></head><body>{rendered}</body>"
+        # Mobile renders document wrappers as literal text. Use the already
+        # sanitised visible content, escaped for the web HTML renderer.
+        from html import escape
+        document = escape(str(display_text), quote=False)
+        if color:
+            self._warning("description_style_plain", "Cross-client plain text retains content, omits alert colour", node_id=node["nodeId"])
         widget = build_description_widget(key, [document], span=span)
         self.widgets.append((key, widget))
         if placement == "inline":
@@ -1082,7 +1083,7 @@ class _Compiler:
         else:
             rule = (
                 "top-level Paragraph that is not a standalone alert-success heading -> 202 Description span 24; "
-                "semantic severity colour applied as inline CSS where the source does not already set colour; never bound to a business field"
+                "plain text shared by web and mobile; never bound to a business field"
             )
         self._map_node(
             node,

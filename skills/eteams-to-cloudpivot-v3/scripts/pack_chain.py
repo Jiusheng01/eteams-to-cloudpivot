@@ -297,6 +297,12 @@ def plan_model(form, controls, spec, all_codes, protos, group_template, title_te
                           "sourceFormId": c.get("sformId")})
         elif source_type == "SerialNum":
             audit.append({"kind": "serial_number_semantics_unverified", "field": key})
+        if source_type == "Department" and not signature:
+            # Keep the selector family. Unknown cardinality is a draft assumption only.
+            signature = native_name = (60, "DEPARTMENT_SELECTOR")
+            audit.append({"kind":"department_mode_unverified","field":key,"candidate":"single"})
+        if source_type in ("Phone", "Sign") and native_name not in protos:
+            raise ValueError(f"{key}: 缺少原生控件 {native_name}，禁止替换为文本")
         if source_type in ("Employee","Department") and signature and native_name not in protos:
             raise ValueError(f"{key}: 缺少已确认人员/部门单多选原生样本 {native_name}")
         if source_type in ("Select", "SelectMultiple", "RadioBox", "CheckBox") and native_name not in protos:
@@ -324,6 +330,11 @@ def plan_model(form, controls, spec, all_codes, protos, group_template, title_te
         for issue in scan_hazards({"widget": widget, "prop": prototype}):
             if issue["key"] not in cleaned:
                 raise ValueError(f"{key}: 原生样本包含未处理的活动配置 {issue['path']}")
+        if source_type == "Number" and c.get("currencyLabel"):
+            unit = c["currencyLabel"]
+            if unit == "人民币" or (isinstance(unit, str) and re.fullmatch("[A-Z]{3}", unit)):
+                if unit not in name:
+                    name = f"{name}（{unit}）"
         label_widget(widget, key, name)
         widget = attrs[key]
         settings = widget["options"]
@@ -405,6 +416,8 @@ def plan_model(form, controls, spec, all_codes, protos, group_template, title_te
                 settings["format"] = prop_options["format"] = "percentile"
             else:
                 settings["format"] = prop_options["format"] = "none"
+            if c.get("currencyLabel"):
+                settings["format1"] = settings["format"]
         if source_type in ("Select", "SelectMultiple", "RadioBox", "CheckBox"):
             rows = [{"label": str(x["name"]), "value": str(x["valueKey"]),
                      "default": bool(x.get("defOption")), "color": (x.get("styleConfig") or {}).get("OptionBackground")}
@@ -581,7 +594,7 @@ def plan_model(form, controls, spec, all_codes, protos, group_template, title_te
             widget.update(key=key, columns=[])
             if "code" in widget: widget["code"] = key
             opts = widget["options"]
-            opts.update(name=name,name_i18n={"zh":name},span=24,visible=True,labelVisible=True,
+            opts.update(name=name,name_i18n={"zh":name},span=24,visible=True,labelVisible=not c.get("isHideTitle", False),
                         readonlyFormula=False,editable=True,showAllEdit=False,
                         schemaCode="",queryCode="",onAddRow="",onDeleteRow="",sheetCustomBtns="",
                         importFormRelevanceForm="",sheetFiters=[],defaultSort=[],headGroup=[],
