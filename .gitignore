@@ -21,3 +21,21 @@ evidence/
 *storageState*.json
 *.har
 *.local.json
+
+# Only distributable archives and native templates are tracked.
+!delivery/v*/eteams-to-cloudpivot-v*.zip
+!skills/eteams-to-cloudpivot-v3/assets/cloudpivot_8.6.51/native_*.zip
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/
+skills/eteams-to-cloudpivot-v3/review*/
+skills/*-run/
+**/audit.log
+**/packages.log
+**/selection-review.json
+**/migration-plan.json
+**/migration-report.json
+**/readback_snapshot.json
+**/transport-secrets.json

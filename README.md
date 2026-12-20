@@ -1,18 +1,29 @@
-# eteams → 云枢迁移工具
+# 泛微 e-teams → 云枢
 
-当前工程快照为 **v3.0.0-alpha**。从 [安装指南](delivery/INSTALLATION_GUIDE.md)、[使用指南](delivery/USER_GUIDE.md) 和 [框架说明](migration-framework/README.md) 开始。
+将泛微表单配置转换成云枢 8.6.51 原生应用候选包。先检查字段、布局、子表和关联依赖，再决定是否打包。转换在本地完成。
 
-| 目录 | 内容 |
+**[下载 Skill v3.0.0-alpha.4](delivery/v3.0.0-alpha.4/eteams-to-cloudpivot-v3.0.0-alpha.4.zip)** · [使用说明](skills/eteams-to-cloudpivot-v3/SKILL.md) · [验收范围](docs/verification.md) · [版本记录](CHANGELOG.md)
+
+## 用两个示例试跑
+
+需要 Python 3.11 或更高版本。无需安装第三方依赖。使用源码时从仓库根目录执行，使用安装包时解压后直接进入同名技能目录，从第二行开始。
+
+```sh
+cd skills/eteams-to-cloudpivot-v3
+python -X utf8 scripts/run.py examples/old.json examples/new.json --out review
+```
+
+打开 `review/summary.json`，检查 `status` 是否为 `inspected`。这一步只做检查。每次运行使用新目录，以免覆盖已有结果。
+
+| 你想做什么 | 从哪里开始 |
 | --- | --- |
-| [migration-framework](migration-framework/) | Python 3.11+ 迁移框架、映射、测试和旧版 Skill |
-| [eteams-form-export](eteams-form-export/) | 表单导出工具 |
-| [eteams-workflow-export](eteams-workflow-export/) | 流程导出工具 |
-| [eteams-research](eteams-research/) | 源平台知识库、结构定义和研究脚本 |
-| [cloudpivot-export](cloudpivot-export/) | 目标平台导出和实验工具 |
-| [delivery](delivery/) | 安装、使用、验收和迁移报告 |
+| 安装到 Codex，处理自己的表单 | [安装与迁移](docs/usage.md) |
+| 查看字段映射和差异 | [控件映射](skills/eteams-to-cloudpivot-v3/references/control-mapping.md) |
+| 测试或修改 Skill | [开发与测试](docs/development.md) |
+| 研究导出、转换和平台能力 | [工程目录](engineering/README.md) |
 
-## 快照范围
+## 当前能验证到哪一步
 
-工程保留原有目录层级。浏览器会话、私有证据、原始业务导出、第三方前端包、运行产物及部分环境配置未收录。历史报告中的本地路径和证据索引可能指向仓库外文件。
+5 张人事表单通过本地转换和读回，其中 1 张在云枢完成独立导入及双端设计器对照。应用仍未发布。实际审批、角色权限、金额计算、签名保存和手机运行需要另行验收。
 
-目标站点使用占位域名 `cloudpivot.example.invalid`，部分疑似联系方式也已替换。使用前请在本地核对环境配置和授权范围，勿提交凭据。报告记录的是既有执行结果，本次归档未重新运行测试或迁移。
+请勿提交登录会话、原始业务导出、运行目录或包含企业配置的候选 ZIP。历史实验与原始目录结构可在[整理前归档](https://github.com/Jiusheng01/eteams-to-cloudpivot/tree/archive/pre-cleanup-alpha4)查阅。

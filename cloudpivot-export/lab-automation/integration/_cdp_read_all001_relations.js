@@ -1,4 +1,0 @@
-const origin=location.origin; const token=localStorage.getItem('token')||''; const H={Authorization:'Bearer '+token,Accept:'application/json'};
-const urls={props:'/api/api/app/bizproperty/list?schemaCode=all_001&formCode=all_001&sortType=',sheet:'/api/api/app/bizsheet/get?schemaCode=all_001&sheetCode=all_001'}; const out={capturedAt:new Date().toISOString(),calls:{}};
-for(const [k,u] of Object.entries(urls)){try{const r=await fetch(origin+u,{headers:H,signal:AbortSignal.timeout(30000)}); const t=await r.text(); let b;try{b=JSON.parse(t)}catch(e){b={nonJson:t.slice(0,500)}}; out.calls[k]={url:u,status:r.status,body:b};}catch(e){out.calls[k]={url:u,error:String(e)}}}
-return out;
