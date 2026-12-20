@@ -11,7 +11,7 @@ from pathlib import Path
 from pack_chain import CODE, read_wef
 from route_inputs import classify
 
-VERSION = "3.0.0-alpha.2"
+VERSION = "3.0.0-alpha.3"
 SOURCE_KINDS = {"wef", "eteams_old_json", "eteams_new_json"}
 
 

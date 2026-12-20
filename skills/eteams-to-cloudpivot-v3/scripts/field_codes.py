@@ -33,6 +33,10 @@ def normalize_fields(controls, spec):
         source = c.get("dataKey")
         if source and c.get("type") not in layout_types:
             target = compact_code(source)
+            if c.get("type") == "OldEditableDetail":
+                # CloudPivot checks child model codes across applications.
+                identity = spec["code"] + ":" + source
+                target = "d_" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:BASE_LIMIT-2]
             register(source, target)
             c["dataKey"] = target
             if c.get("type") == "DateRange":

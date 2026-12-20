@@ -49,3 +49,12 @@ class NativeRegression(unittest.TestCase):
         del protos[(15,"ATTACHMENT")]
         with self.assertRaisesRegex(ValueError, "禁止替换"):
             plan_model(*read_old(bundle), {"code":"example"}, {}, protos, group, title)
+
+    def test_child_model_namespace(self):
+        from field_codes import normalize_fields
+        def key(app):
+            data = {"node":{"type":"OldEditableDetail","dataKey":"f_123"}}
+            return normalize_fields(data,{"code":app})["f_123"]
+        self.assertEqual(key("lab1"),key("lab1"))
+        self.assertNotEqual(key("lab1"),key("lab2"))
+        self.assertLessEqual(len(key("lab1")),15)
