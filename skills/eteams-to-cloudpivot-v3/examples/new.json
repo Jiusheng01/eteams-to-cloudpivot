@@ -1,0 +1,15 @@
+{
+  "source": "eteams-new-form",
+  "module": "workflow",
+  "formId": "1",
+  "activeLayoutId": "2",
+  "layoutMultiId": "3",
+  "componentCount": 1,
+  "layout": "{\"code\": 200, \"status\": true, \"data\": {\"form\": {\"id\": \"1\", \"module\": \"workflow\"}, \"formLayoutMultiple\": {\"id\": \"3\", \"isDefault\": true}, \"formLayout\": {\"id\": \"2\", \"multipleLayoutId\": \"3\", \"pageLayouts\": [{\"pageId\": \"2\", \"module\": \"WORKFLOW\", \"comps\": [{\"id\": \"x\", \"type\": \"Text\", \"config\": {\"type\": \"Text\", \"title\": \"database value\", \"dataKey\": \"text_a\", \"maxLen\": 200, \"flow\": {\"nodeId\": \"node\", \"parent\": \"ROOT\", \"nodes\": [], \"linkedNodes\": {}}}}], \"terminalType\": \"PC\"}], \"name\": \"Target\"}}, \"fail\": false}",
+  "baseInfo": "{\"code\": 200, \"status\": true, \"data\": {\"newDesigner\": true, \"defaultLayoutId\": \"3\", \"defaultLayout\": true}, \"fail\": false}",
+  "templates": {
+    "99": "{\"formDataTemplate\": {\"id\": \"99\", \"name\": \"\\u6d4b\\u8bd5\", \"dropDownLevel\": \"1\", \"detailsList\": [{\"templateId\": \"99\", \"name\": \"\\u540e\", \"valueKey\": \"1000000000000000011\", \"order\": \"2\", \"defOption\": false}, {\"templateId\": \"99\", \"name\": \"\\u524d\", \"valueKey\": \"1000000000000000010\", \"order\": \"1\", \"defOption\": true}, {\"templateId\": \"99\", \"name\": \"\\u5f52\\u6863\", \"valueKey\": \"old\", \"order\": \"0\", \"archive\": true}]}}"
+  },
+  "dictionaries": {},
+  "issues": []
+}

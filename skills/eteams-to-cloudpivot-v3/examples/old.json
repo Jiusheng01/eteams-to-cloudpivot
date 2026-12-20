@@ -1,0 +1,13 @@
+{
+  "source": "eteams-old-form",
+  "formId": "123",
+  "layoutMultiId": "9",
+  "preview": "{\"formId\": \"123\", \"formLayout\": {\"id\": \"1\", \"multipleLayoutId\": \"9\", \"name\": \"\\u6d4b\\u8bd5\", \"layoutDetail\": \"{\\\"componentKey\\\": \\\"ColumnPanel\\\", \\\"size\\\": \\\"1\\\", \\\"layoutDetail\\\": [{\\\"componentKey\\\": \\\"Select\\\", \\\"fieldId\\\": \\\"1000000000000000019\\\", \\\"title\\\": \\\"\\\\u9009\\\\u9879\\\", \\\"required\\\": \\\"false\\\", \\\"isReadOnly\\\": \\\"false\\\", \\\"templateId\\\": \\\"99\\\", \\\"options\\\": []}, {\\\"componentKey\\\": \\\"DataTable\\\", \\\"subFormId\\\": \\\"1000000000000000020\\\", \\\"defaultRows\\\": \\\"2\\\", \\\"layoutDetail\\\": [{\\\"componentKey\\\": \\\"Text\\\", \\\"fieldId\\\": \\\"1000000000000000021\\\", \\\"title\\\": \\\"\\\\u884c\\\\u6587\\\\u672c\\\", \\\"required\\\": \\\"true\\\", \\\"maxlen\\\": \\\"200\\\"}], \\\"thArray\\\": [\\\"100\\\"]}]}\"}}",
+  "fields": "{\"formId\": \"123\", \"fieldLayoutList\": [{\"id\": \"11\", \"parentId\": 1, \"layoutId\": 1, \"fieldId\": 1000000000000000019, \"fieldType\": \"field\", \"layoutDetail\": \"{\\\"componentKey\\\": \\\"Select\\\", \\\"fieldId\\\": \\\"1000000000000000019\\\", \\\"title\\\": \\\"\\\\u9009\\\\u9879\\\", \\\"required\\\": \\\"false\\\", \\\"isReadOnly\\\": \\\"false\\\", \\\"templateId\\\": \\\"99\\\", \\\"options\\\": []}\"}, {\"id\": \"12\", \"parentId\": 1, \"layoutId\": 1, \"fieldId\": 1000000000000000020, \"fieldType\": \"subform\", \"layoutDetail\": \"{\\\"componentKey\\\": \\\"DataTable\\\", \\\"subFormId\\\": \\\"1000000000000000020\\\", \\\"defaultRows\\\": \\\"2\\\", \\\"layoutDetail\\\": [{\\\"componentKey\\\": \\\"Text\\\", \\\"fieldId\\\": \\\"1000000000000000021\\\", \\\"title\\\": \\\"\\\\u884c\\\\u6587\\\\u672c\\\", \\\"required\\\": \\\"true\\\", \\\"maxlen\\\": \\\"200\\\"}], \\\"thArray\\\": [\\\"100\\\"]}\"}, {\"id\": \"13\", \"parentId\": 12, \"layoutId\": 1, \"fieldId\": 1000000000000000021, \"fieldType\": \"field\", \"layoutDetail\": \"{\\\"componentKey\\\": \\\"Text\\\", \\\"fieldId\\\": \\\"1000000000000000021\\\", \\\"title\\\": \\\"\\\\u884c\\\\u6587\\\\u672c\\\", \\\"required\\\": \\\"true\\\", \\\"maxlen\\\": \\\"200\\\"}\"}]}",
+  "templates": {
+    "99": {
+      "definition": "{\"templateId\": \"99\", \"formDataTemplate\": {\"dropDownLevel\": \"1\"}}",
+      "details": "{\"templateId\": \"99\", \"templateDetailsList\": [{\"templateId\": \"99\", \"order\": \"2\", \"name\": \"\\u540e\", \"valueKey\": \"1000000000000000029\", \"defOption\": false, \"isDelete\": false}, {\"templateId\": \"99\", \"order\": \"1\", \"name\": \"\\u524d\", \"valueKey\": \"1000000000000000028\", \"defOption\": false, \"isDelete\": false}]}"
+    }
+  }
+}
