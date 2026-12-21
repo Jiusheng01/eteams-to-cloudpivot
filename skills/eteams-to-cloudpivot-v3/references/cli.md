@@ -4,6 +4,8 @@ eteams-to-cloudpivot 2.2.5 targets CloudPivot 8.6.51. It uses Python 3.10+ stand
 
 ## Commands
 
+For a capture JSON, an `applications.json` manifest, or an application export directory, use the primary entry point `python scripts/run.py INPUT --out audit`. It imports the bundled forms and reports related workflows for review. See [Unified application export](application-export.md) for input formats and conversion options.
+
 Prefer a complete e-teams API JSON export for each form (new or old designer). Legacy WEF is supported as an alternative; do not provide both exports of the same form to the converter.
 
 Inspect source configuration or native application:

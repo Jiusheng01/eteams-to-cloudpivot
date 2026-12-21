@@ -1,7 +1,7 @@
 interface:
   display_name: eteams-to-cloudpivot-v3
-  short_description: 泛微表单配置到云枢应用 ZIP 的迁移与校验
-  default_prompt: 使用 $eteams-to-cloudpivot-v3 检查提供的表单配置，先离线生成迁移计划与差异报告，按要求生成候选 ZIP。
+  short_description: "泛微应用配置只读导出、整包 JSON 解析与云枢表单转换"
+  default_prompt: "使用 $eteams-to-cloudpivot-v3 导出泛微应用完整配置，或解析提供的采集 JSON 并检查表单迁移差异。"
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

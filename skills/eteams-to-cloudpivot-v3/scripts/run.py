@@ -9,6 +9,7 @@ from migrate import generate_plan, execute, VERSION, write_json
 from pack_chain import read_wef
 from bridge import evidence
 from layouts import extract_source_layout
+from application_inputs import read_application_input
 
 
 def read(path):
@@ -27,16 +28,40 @@ def bundle(folder):
     return record
 
 
-def prepare(inputs, out, decisions=None):
+def source_inputs(inputs, out, application_exports):
+    for i, path in enumerate(inputs, 1):
+        manifest = path / "applications.json" if path.is_dir() else path
+        if manifest.is_file():
+            data = read(manifest)
+            application = read_application_input(manifest, data)
+            if application is None:
+                if path.is_dir():
+                    raise ValueError(f"目录中的 applications.json 不是已识别的泛微应用清单 {path}")
+                yield path, data
+                continue
+            bundles, intake = application
+            application_exports.append(intake)
+            if not bundles:
+                raise ValueError(f"统一导出没有可转换的表单 {manifest}")
+            for j, data in enumerate(bundles.values(), 1):
+                target = out / f"source-{i}-form-{j}.json"
+                write_json(target, data)
+                yield target, data
+        elif path.is_dir():
+            data = bundle(path)
+            target = out / f"source-{i}.json"
+            write_json(target, data)
+            yield target, data
+        else:
+            yield path, read(path)
+
+
+def prepare(inputs, out, decisions=None, application_exports=None):
     review = {}
     sources, inventory = [], []
-    for i, path in enumerate(inputs, 1):
-        if path.is_dir():
-            data = bundle(path)
-            path = out / f"source-{i}.json"
-            write_json(path, data)
-        else:
-            data = read(path)
+    if application_exports is None:
+        application_exports = []
+    for i, (path, data) in enumerate(source_inputs(inputs, out, application_exports), 1):
         form, nodes = read_wef(path)
         item = {"id": str(form["formId"]), "name": form["name"],
                 "controls": dict(Counter(n["type"] for n in nodes.values())),
@@ -87,7 +112,7 @@ def prepare(inputs, out, decisions=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs", type=Path, nargs="+")
+    parser.add_argument("inputs", type=Path, nargs="+", help="统一采集 JSON、应用清单或目录、单表 API JSON、旧版目录或 WEF")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=["plan", "inspect", "strict", "draft"], default="inspect")
     parser.add_argument("--decisions", type=Path)
@@ -100,13 +125,17 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     status = {"version": VERSION, "mode": args.mode, "status": "blocked",
               "runtimeVerified": False, "platformImportVerified": False,
-              "excluded": ["workflow", "permissions", "historical_data", "business_rules"]}
+              "excluded": ["workflow", "permissions", "historical_data", "business_rules"],
+              "applicationExports": []}
     try:
-        plan = prepare(args.inputs, out, read(args.decisions) if args.decisions else None)
+        plan = prepare(args.inputs, out, read(args.decisions) if args.decisions else None,
+                       status["applicationExports"])
         write_json(out / "plan.json", plan)
         if args.mode == "plan":
             status["status"] = "planned"
             return 0
+        if args.mode == "strict" and any(item["missingFormKeys"] for item in status["applicationExports"]):
+            raise ValueError("统一导出中有缺失表单，请补齐后再正式出包")
         if (out / "selection-review.json").exists() and args.decisions is None:
             raise ValueError("需核对 selection-review.json 中客户字段的单多选模式")
         code = execute(plan, args.base, args.native, out / "result", args.mode)

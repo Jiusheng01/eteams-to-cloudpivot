@@ -62,6 +62,54 @@ class PortableTests(unittest.TestCase):
         self.assertFalse(list(out.rglob("*.zip")))
         self.assertEqual(read(out / "summary.json")["status"], "blocked")
 
+    def test_unified_capture_uses_current_form_converter(self):
+        new = read(ROOT / "examples/new.json")
+        new["exportSchemaVersion"] = 6
+        old = read(ROOT / "examples/old.json")
+        old.update(module="workflow", exportSchemaVersion=4, formId=str(old["formId"]))
+        identities = [{k: form[k] for k in ("module", "formId")} for form in (new, old)]
+        captured = self.d / "browser-download.json"
+        write_json(captured, {
+            "schema": "eteams-app-capture/1", "root": identities[0], "expectedForms": identities,
+            "forms": [{"bundle": form} for form in (new, old)], "discovery": {"selected": 1}, "issues": [],
+        })
+        out = self.d / "capture-plan"
+        result = self.invoke(captured, out, "--mode", "plan")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([f["id"] for f in read(out / "inventory.json")],
+                         [new["formId"], old["formId"]])
+        self.assertEqual(read(out / "source-1-form-1.json")["layout"], new["layout"])
+        self.assertEqual(read(out / "summary.json")["applicationExports"][0]["workflowCountForReview"], 1)
+
+    def test_application_directory_reports_missing_form_and_blocks_strict(self):
+        new = read(ROOT / "examples/new.json")
+        new["exportSchemaVersion"] = 6
+        package = self.d / "package"
+        present = {"module": "workflow", "formId": new["formId"]}
+        missing = {"module": "biaoge", "formId": "9000000000000000090"}
+        detail = f"forms/workflow/{new['formId']}.json"
+        (package / "forms/workflow").mkdir(parents=True)
+        write_json(package / detail, new)
+        manifest = {"schemaVersion": 1, "scope": "current-form-direct-workflows-and-their-bound-forms",
+                    "status": "partial", "applications": [{
+                        "rootForm": present, "forms": [
+                            {**present, "detailFile": detail}, {**missing, "detailFile": None, "status": "missing"},
+                        ], "workflows": [{"workflowId": "9000000000000000091"}],
+                    }]}
+        write_json(package / "applications.json", manifest)
+        out = self.d / "partial"
+        result = self.invoke(package, out, "--mode", "strict")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        report = read(out / "summary.json")
+        self.assertEqual(report["applicationExports"][0]["missingFormKeys"], ["biaoge/9000000000000000090"])
+        self.assertTrue((out / "plan.json").is_file())
+        self.assertFalse(list(out.rglob("*.zip")))
+        manifest["applications"][0]["forms"][0]["detailFile"] = "../outside.json"
+        write_json(package / "applications.json", manifest)
+        invalid = self.invoke(package / "applications.json", self.d / "invalid", "--mode", "plan")
+        self.assertEqual(invalid.returncode, 2)
+        self.assertIn("导出路径", invalid.stderr)
+
     def test_snapshot(self):
         self.assertEqual(screen([])["status"], "review")
         item = dict(visible=False, required=True, editable=False)

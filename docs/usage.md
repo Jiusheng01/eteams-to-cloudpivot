@@ -1,18 +1,29 @@
 # 安装与迁移
 
-[返回首页](../README.md) · [下载当前交付版 Skill](https://github.com/Jiusheng01/eteams-to-cloudpivot/blob/main/delivery/v3.0.0-alpha.4/eteams-to-cloudpivot-v3.0.0-alpha.4.zip?raw=true)
+[返回首页](../README.md) · [下载当前交付版 Skill](https://github.com/Jiusheng01/eteams-to-cloudpivot/blob/main/delivery/v3.0.0-alpha.5/eteams-to-cloudpivot-v3.0.0-alpha.5.zip?raw=true)
 
 ## 安装
 
-下载 `eteams-to-cloudpivot-v3.0.0-alpha.4.zip`，解压后确认目录下可见 `SKILL.md`、`scripts/`、`assets/`。在 Codex 中使用时，把整个 `eteams-to-cloudpivot-v3` 目录放到本机的 Codex skills 目录；Windows 默认是 `%USERPROFILE%\.codex\skills\`。也可以在解压目录直接运行命令行（Python 3.11+）。
+下载 `eteams-to-cloudpivot-v3.0.0-alpha.5.zip`，解压后确认目录下可见 `SKILL.md`、`scripts/`、`assets/`。在 Codex 中使用时，把整个 `eteams-to-cloudpivot-v3` 目录放到本机的 Codex skills 目录；Windows 默认是 `%USERPROFILE%\.codex\skills\`。刷新 Skill 列表或重启会话后，可使用 `$eteams-to-cloudpivot-v3`。其他支持 `SKILL.md` 的代理可将整个目录安装到其技能目录；能执行 Python 3.11+ 的代理也可以直接调用下列脚本。
 
 下载校验（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\eteams-to-cloudpivot-v3.0.0-alpha.4.zip -Algorithm SHA256
+Get-FileHash .\eteams-to-cloudpivot-v3.0.0-alpha.5.zip -Algorithm SHA256
 ```
 
-对照[当前版本的 SHA-256](../delivery/v3.0.0-alpha.4/SHA256SUMS.txt)。
+对照[当前版本的 SHA-256](../delivery/v3.0.0-alpha.5/SHA256SUMS.txt)。
+
+## 统一采集和整包解析
+
+告诉代理「导出应用完整配置」时，Skill 使用统一采集器。已有浏览器下载的采集 JSON 时，直接交给 Skill 检查或转换。
+
+```sh
+python scripts/export_application.py prepare --out eteams-app-capture.js
+python scripts/run.py "eteams-capture-<formId>.json" --out audit
+```
+
+也可给 `scripts/run.py` 传入 `applications.json` 或完整导出目录。详细步骤见 [统一应用导出](../skills/eteams-to-cloudpivot-v3/references/application-export.md)。
 
 ## 准备表单配置
 

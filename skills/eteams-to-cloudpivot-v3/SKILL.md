@@ -1,13 +1,15 @@
 ---
 name: eteams-to-cloudpivot-v3
-description: 将泛微 e-teams 表单 API JSON、老版 preview 和 fields 目录或历史 WEF 离线迁移为云枢 8.6.51 候选应用包。用于字段和布局映射、跨表依赖排序、差异检查、脚本化打包、审批字段权限快照排查。不执行在线写入、发布或业务数据搬迁。
+description: 只读导出泛微 e-teams 应用完整配置，包括表单、审批流程、节点和条件。可直接解析统一采集 JSON 或 applications.json，也支持单表 API JSON、旧版目录和历史 WEF。将表单配置离线检查或转换为云枢 8.6.51 候选应用包。
 ---
 
-# 泛微到云枢 · 3.0.0-alpha.4
+# 泛微到云枢 · 3.0.0-alpha.5
 
 使用 Python 3.11+ 标准库。命令以技能目录为起点，使用实际输入绝对路径和工作区内尚不存在的输出目录。若 python 指向 Windows 占位程序，选可用的 Python 解释器。只读取指定配置，输出包含源配置、路径和业务元数据，留在受控目录。
 
 ## 执行流程
+
+用户说「导出应用完整配置」「导出表单和审批流程」或明确要求节点、审批人、出口条件时，走 [统一应用导出](references/application-export.md)，从目标应用的已登录设计页采集，再组装配置包。用户提供采集 JSON 或应用导出目录并要求检查或转换时，直接把该文件或目录传给 `scripts/run.py`，由它解析并选出表单。
 
 1. 按内容识别输入。优先完整 API JSON，同表已有 JSON 就不重复用 WEF。老版目录须含 preview.json 和 fields.json，可选 templates.json（键为模板 ID）。多表一次传入，按引用排序。云枢配置仅用于对照。需要导出时按下方对应参考操作，仅在已授权的已登录设计页面执行只读导出。
 2. 默认检查，指定只要清单时用 plan。对照 inventory.json、plan.json、老版 layout-N.json 和 summary.json。若有 selection-review.json，逐项从可靠配置或用户确认取得客户字段模式，在副本中仅将 mode 改为 single 或 multi，再加 --decisions 已核对.json 重跑。不可猜测、擅自绑定样本客户或把关联改为文本。
@@ -41,6 +43,7 @@ python -X utf8 scripts/permission_audit.py snapshot.json --out permissions.json
 | Task | Reference |
 | --- | --- |
 | 统一 CLI、参数、跨平台用法 | [cli.md](references/cli.md) |
+| 统一应用导出、采集 JSON 和整包转换 | [application-export.md](references/application-export.md) |
 | 原生基包及控件样本准备 | [native-templates.md](references/native-templates.md) |
 | 泛微新旧版 API JSON 导出与解析 | [old-form.md](references/old-form.md)、[new-form.md](references/new-form.md) |
 | 云枢配置导出、默认选项与注册库 | [cloudpivot-form.md](references/cloudpivot-form.md) |

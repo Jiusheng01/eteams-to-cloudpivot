@@ -1,6 +1,6 @@
 # 当前交付版使用文档
 
-[返回首页](../README.md) · [安装与迁移](usage.md) · [SHA-256 校验值](../delivery/v3.0.0-alpha.4/SHA256SUMS.txt)
+[返回首页](../README.md) · [安装与迁移](usage.md) · [SHA-256 校验值](../delivery/v3.0.0-alpha.5/SHA256SUMS.txt)
 
 | 你要做什么 | 说明 |
 | --- | --- |
