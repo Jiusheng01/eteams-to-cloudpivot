@@ -2,12 +2,28 @@
    在表单设计页面通过 DevTools Sources > Snippets 运行。
    仅调用已观察到的只读查询接口；不会修改表单、读取 Cookie 或发送到其他域名。
    数据保存在本机；响应原文可能包含表单创建者等内部元数据，按公司规则保管。 */
-(async () => {
+var eteamsFormExporter = (() => {
     "use strict";
     const origin = "https://weapp.eteams.cn";
-    if (location.origin !== origin) {
-        alert("请在已登录的泛微表单设计页面运行。");
-        return;
+    const baseInfoPath = "/api/bs/workflow/pathdef/formdesigner/getBaseInfoForFormDesigner";
+    async function read(path, method="POST", payload, formEncoded=false) {
+        const opts = {method, credentials:"same-origin"};
+        if (typeof AbortSignal !== "undefined") opts.signal = AbortSignal.timeout(30000);
+        if (method === "POST") {
+            opts.headers = {"Content-Type":formEncoded?"application/x-www-form-urlencoded;charset=UTF-8":"application/json;charset=UTF-8"};
+            opts.body = formEncoded?new URLSearchParams(payload):JSON.stringify(payload);
+        }
+        const r = await fetch(origin+path, opts);
+        if (!r.ok) throw new Error(path + " HTTP " + r.status);
+        const raw = await r.text();
+        let data;
+        try { data = JSON.parse(raw); } catch { throw new Error(path + " 未返回 JSON"); }
+        return {raw,data};
+    }
+    function envelope(r, name, predicate) {
+        if (r.data?.code !== 200 || r.data.status !== true || r.data.fail === true || !predicate(r.data.data))
+            throw new Error(name + " 返回内容异常");
+        return r.data.data;
     }
     // 新版：按已核实的审批/业务台账入口分别查询，不猜测模块接口。
     async function exportNew(outer) {
@@ -25,24 +41,6 @@
         if (!business && (q.get("entrance") !== "wfpath" || q.get("isDefault") !== "true" || q.get("fixedStartNode") !== "1"))
             throw new Error("新版非默认布局/其他入口尚未验证，请从默认表单设计器打开");
         if(business&&(specifiedLayout||q.get("layoutId")))throw new Error("新版业务台账独立布局入口尚未验证");
-        async function read(path, method="POST", payload) {
-            const opts = {method, credentials:"same-origin"};
-            if (method === "POST") {
-                opts.headers = {"Content-Type":"application/json;charset=UTF-8"};
-                opts.body = JSON.stringify(payload);
-            }
-            const r = await fetch(origin+path, opts);
-            if (!r.ok) throw new Error(path + " HTTP " + r.status);
-            const raw = await r.text();
-            let data;
-            try { data = JSON.parse(raw); } catch { throw new Error(path + " 未返回 JSON"); }
-            return {raw,data};
-        }
-        function envelope(r, name, predicate) {
-            if (r.data.code !== 200 || r.data.status !== true || r.data.fail === true || !predicate(r.data.data))
-                throw new Error(name + " 返回内容异常");
-            return r.data.data;
-        }
         let layoutMultiId, base=null, payload;
         if(business) {
             payload={formId,module,layoutId:"",customParam:{},designerParam:{onlyLayout:false,convert:false},form:{id:formId}};
@@ -50,7 +48,7 @@
             const init = {wfSymbol:"workflow",type:"edit",module:"workflow",layoutMultiId:specifiedLayout,
                 entrance:q.get("entrance"),workflowId,listType:q.get("listType") || "",formId,
                 fixedStartNode:q.get("fixedStartNode"),otherParams:{needStartNodeLayoutId:true}};
-            base = await read("/api/bs/workflow/pathdef/formdesigner/getBaseInfoForFormDesigner","POST",init);
+            base = await read(baseInfoPath,"POST",init);
             const b = envelope(base,"初始化",x=>x && typeof x==="object");
             if (b.newDesigner !== true) throw new Error("不是新版编辑器，请等待老版 iframe 加载后再运行");
             if (b.defaultLayout !== true || b.dynamicDefaultLayout !== false || typeof b.defaultLayoutId !== "string" ||
@@ -118,24 +116,17 @@
         const bundle={source:"eteams-new-form",exportSchemaVersion:6,module,formId,...(business?{}:{workflowId}),layoutMultiId,
             activeLayoutId:f.id,layoutIdSource:business?"business_server_default_layout":"workflow_base_default_layout",componentCount:compCount,
             baseInfo:base?.raw??null,layout:layout.raw,templates,dictionaries,issues};
-        const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"});
-        const url=URL.createObjectURL(blob), a=document.createElement("a");
-        a.href=url;
-        a.download=String(d.form.name||f.name||formId).replace(/[\\/:*?"<>|]/g,"_")+"_新版表单配置.json";
-        document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-        alert("新版配置已下载。组件："+compCount+"；引用数据源："+ids.size+"；待核对问题："+issues.length+"。");
+        return {bundle,name:d.form.name||f.name||formId,suffix:"新版表单配置"};
     }
-    try {
+    async function collectCurrent() {
+        if (location.origin !== origin) throw new Error("请在已登录的泛微表单设计页面运行。");
         const outer = new URL(location.href);
         // 当前工作流设计器实际加载的 iframe 地址是布局 ID 的来源。
         const frame = document.querySelector("#form_builder");
         const inner = frame ? new URL(frame.getAttribute("src"), origin) : outer;
         if (inner.origin !== origin) throw new Error("表单编辑器不是同源页面");
         const match = inner.pathname.match(/^\/formapp\/freeform\/edit\/(\d+)\/(workflow|biaoge)\/?$/);
-        if (!match) {
-            await exportNew(outer);
-            return;
-        }
+        if (!match) return exportNew(outer);
         const formId = match[1], module = match[2];
         const apiModule = module === "workflow" ? "workflow/core" : "formdatareport";
         if (inner.searchParams.has("apiModule") && inner.searchParams.get("apiModule") !== apiModule)
@@ -154,19 +145,10 @@
                 }
             } catch { /* 访问不到 iframe 实际地址时不猜测 */ }
         }
-        async function query(path, params, formEncoded = false) {
-            const response = await fetch(origin + path, {
-                method: "POST",
-                credentials: "same-origin",
-                headers: {"Content-Type": formEncoded ? "application/x-www-form-urlencoded;charset=UTF-8" : "application/json;charset=UTF-8"},
-                body: formEncoded ? new URLSearchParams(params) : JSON.stringify(params)
-            });
-            if (!response.ok) throw new Error(path + ": HTTP " + response.status);
-            const raw = await response.text();
-            let data;
-            try { data = JSON.parse(raw); } catch { throw new Error(path + " 未返回 JSON（可能未登录）"); }
-            return {raw, data};
-        }
+        return exportOld({formId,module,apiModule,layoutMultiId,layoutIdSource,interactive:true});
+    }
+    async function exportOld({formId,module,apiModule,layoutMultiId,layoutIdSource,interactive=false,requireDefault=false}) {
+        const query = (path, params, formEncoded) => read(path, "POST", params, formEncoded);
         const base = "/api/" + apiModule + "/form/old/";
         let preview;
         if (!layoutMultiId && module === "biaoge") {
@@ -184,7 +166,7 @@
                     layoutIdSource = "server_default_layout";
                 }
             } catch { /* 不支持省略参数：回退到当前请求中手工取得的 ID */ }
-            if (!layoutMultiId) {
+            if (!layoutMultiId && interactive) {
                 const entered = prompt("未能自动确认默认布局。请从当前表单 Network → findPreviewFrom → Payload 复制 layoutMultiId（仅数字）。\n当前表单 ID：" + formId);
                 if (entered === null) return;
                 layoutMultiId = entered.trim();
@@ -200,6 +182,13 @@
         if (module === "biaoge" && (preview.data.form?.module !== module ||
             preview.data.formLayout.formId !== formId || preview.data.formLayout.formLayoutMultiple?.id !== layoutMultiId))
             throw new Error("业务台账响应的模块/布局元数据不一致");
+        if (requireDefault) {
+            const f = preview.data.formLayout, m = f.formLayoutMultiple;
+            if (preview.data.form?.id !== formId || preview.data.form.module !== module ||
+                f.formId !== formId || m?.id !== layoutMultiId || m?.isDefault !== true ||
+                m?.terminalType !== "PC" || m?.versionId !== f.id)
+                throw new Error("无法确认关联表单的 PC 默认布局");
+        }
         const layout = JSON.parse(preview.data.formLayout.layoutDetail);
         const fields = await query(base + "findFieldLayoutList", {formId, module});
         if (String(fields.data.formId) !== formId || !Array.isArray(fields.data.fieldLayoutList))
@@ -233,17 +222,54 @@
         const bundle = {source:"eteams-old-form", exportSchemaVersion:4, module, apiModule, formId, layoutMultiId, layoutIdSource,
             activeLayoutId:preview.data.formLayout.id,
             preview:preview.raw, fields:fields.raw, templates, issues};
-        const blob = new Blob([JSON.stringify(bundle, null, 2)], {type:"application/json"});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = String(preview.data.form?.name || preview.data.formLayout.name || formId).replace(/[\\/:*?"<>|]/g,"_") + "_老版表单配置.json";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        alert("配置已下载。布局来源：" + layoutIdSource + "；引用数据源：" + ids.size + "；待核对问题：" + issues.length + "。");
-    } catch (err) {
-        alert("导出停止：" + String(err.message || err));
+        return {bundle,name:preview.data.form?.name || preview.data.formLayout.name || formId,suffix:"老版表单配置"};
     }
+    async function collectLinked({formId,module,workflowId}) {
+        if (location.origin !== origin || !/^\d+$/.test(formId) || !["biaoge","workflow"].includes(module) ||
+            (module === "workflow" && !/^\d+$/.test(workflowId)))
+            throw new Error("关联表单的 ID 或模块不明确");
+        const apiModule = module === "workflow" ? "workflow/core" : "formdatareport";
+        const check = await read("/api/"+apiModule+"/form/core/checkNewForm", "POST", {formId,module});
+        const {newForm} = envelope(check,"识别关联表单设计器",x=>typeof x?.newForm === "boolean");
+        if (module === "biaoge") {
+            if (newForm) return exportNew(new URL("/sp/formreport/designer/business/"+formId, origin));
+            return exportOld({formId,module,apiModule,requireDefault:true});
+        }
+        const params = {wfSymbol:"workflow",type:"edit",module,entrance:"wfpath",isDefault:"true",
+            fixedStartNode:"1",formId,workflowId};
+        if (newForm) return exportNew(new URL("/sp/workflow/formdesigner?"+new URLSearchParams(params),origin));
+        const baseInfo = await read(baseInfoPath,"POST",{
+            wfSymbol:params.wfSymbol,type:params.type,module,formId,layoutMultiId:"",entrance:"",
+            workflowId:"",listType:"",fixedStartNode:"",otherParams:{needStartNodeLayoutId:true}
+        });
+        const base = envelope(baseInfo,"关联老版布局初始化",x=>typeof x?.defaultLayoutId === "string");
+        const result = await exportOld({formId,module,apiModule,layoutMultiId:base.defaultLayoutId,
+            layoutIdSource:"workflow_base_default_layout",requireDefault:true});
+        result.bundle.baseInfo = baseInfo.raw;
+        return result;
+    }
+    async function downloadCurrent() {
+        try {
+            const result = await collectCurrent();
+            if (!result) return;
+            const {bundle,name,suffix} = result;
+            const blob = new Blob([JSON.stringify(bundle, null, 2)], {type:"application/json"});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = String(name).replace(/[\\/:*?"<>|]/g,"_") + "_" + suffix + ".json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            const description = bundle.source === "eteams-new-form"
+                ? "新版配置已下载。组件："+bundle.componentCount
+                : "配置已下载。布局来源："+bundle.layoutIdSource;
+            alert(description+"；引用数据源："+Object.keys(bundle.templates).length+"；待核对问题："+bundle.issues.length+"。");
+        } catch (err) {
+            alert("导出停止：" + String(err.message || err));
+        }
+    }
+    return {collectCurrent,collectLinked,downloadCurrent};
 })();
+if (typeof eteamsAppBundle === "undefined") eteamsFormExporter.downloadCurrent();

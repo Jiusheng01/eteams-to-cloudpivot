@@ -42,6 +42,7 @@
     };
 
     async function saveFile(rel, text) {
+      if (cfg.storage) return cfg.storage.save(rel, text);
       var url = sink + '/save?name=' + encodeURIComponent(cfg.root + '/' + rel);
       var last = '';
       for (var i = 0; i < 3; i++) {
@@ -58,6 +59,7 @@
     }
 
     async function readFile(rel) {
+      if (cfg.storage) return cfg.storage.read(rel);
       try {
         var r = await global.fetch(sink + '/get?path=' + encodeURIComponent(cfg.root + '/' + rel), { cache: 'no-store' });
         if (r.ok) return await r.text();
@@ -110,12 +112,27 @@
       var warnings = [];
       var files = [];
 
+      function configId(value, field) {
+        if (cfg.validateResponses && typeof value === 'number' && !Number.isSafeInteger(value)) {
+          warnings.push(field + ': unsafe numeric ID');
+          return '';
+        }
+        return value ? String(value) : '';
+      }
+
       async function call(tag, method, path, body, kind) {
         var r = await request(method, path, body, kind);
         var text = r.text || JSON.stringify({ __collector_error: r.error || ('HTTP ' + r.status), __status: r.status });
         await saveFile(id + '/' + tag + '.json', text);
         files.push(tag + '.json');
         if (!r.ok) errors.push({ tag: tag, status: r.status, error: r.error || '' });
+        else if (cfg.validateResponses) {
+          var value = jparse({ text: text });
+          if (!value || value.fail === true || value.status === false || value.data?.exception ||
+              (typeof value.code === 'number' && value.code !== 200)) {
+            errors.push({ tag: tag, status: r.status, error: 'invalid or failed API response' });
+          }
+        }
         if (cfg.gap > 0) await sleep(cfg.gap);
         return { ok: r.ok, status: r.status, text: text };
       }
@@ -173,6 +190,9 @@
       } else {
         warnings.push('xml missing in getXml response');
       }
+      if (cfg.validateResponses && !nodes.length) {
+        errors.push({ tag: 'xml', status: xmlRes.status, error: 'no workflow nodes in chart response' });
+      }
 
       await saveFile(id + '/_structure.json', JSON.stringify({
         workflowId: id, workflowName: name, parsedAt: now(), nodes: nodes, links: links
@@ -217,10 +237,14 @@
 
         // 节点字段权限（derived from node set form）
         var fp = nsData && nsData.fieldPermission ? nsData.fieldPermission : null;
-        if (fp && fp.permissionid) {
+        var permissionId = configId(fp && fp.permissionid, 'node ' + nid + ' permissionid');
+        var permissionFormId = configId(fp && fp.formid, 'node ' + nid + ' formid');
+        if (permissionId && (permissionFormId || !cfg.validateResponses)) {
           await call('fieldPerm_' + nf, 'GET', '/api/workflow/core/bridgeform/getFieldPermissionViewDataById?' + enc({
-            workflowId: id, formId: fp.formid || id, permissionId: fp.permissionid, nodeFormRelateId: nid
+            workflowId: id, formId: permissionFormId || id, permissionId: permissionId, nodeFormRelateId: nid
           }));
+        } else if (permissionId) {
+          warnings.push('node ' + nid + ': fieldPermission.formid absent or invalid');
         } else if (n.nodeType !== '0' && n.nodeType !== '3') {
           warnings.push('node ' + nid + ': fieldPermission.permissionid absent');
         }
@@ -228,14 +252,20 @@
         // 审批人操作组：合并节点表单 operator 列表与 getGroupList 返回
         var gids = {};
         if (nsData && Array.isArray(nsData.operator)) {
-          nsData.operator.forEach(function (o) { if (o && o.id) gids[String(o.id)] = true; });
+          nsData.operator.forEach(function (o) {
+            var gid = configId(o && o.id, 'node ' + nid + ' operator group');
+            if (gid) gids[gid] = true;
+          });
         }
         var glRes = await call('opGroups_' + nf, 'GET', '/api/bs/workflow/pathdef/nodeOperator/getGroupList?' + enc({
           workflowId: id, nodeId: nid
         }));
         var glJson = jparse(glRes);
         if (glJson && Array.isArray(glJson.data)) {
-          glJson.data.forEach(function (g) { if (g && g.id) gids[String(g.id)] = true; });
+          glJson.data.forEach(function (g) {
+            var gid = configId(g && g.id, 'node ' + nid + ' group list');
+            if (gid) gids[gid] = true;
+          });
         }
         var gidList = Object.keys(gids);
         for (var gi = 0; gi < gidList.length; gi++) {
@@ -250,7 +280,10 @@
       for (var li = 0; li < links.length; li++) {
         var lk = links[li];
         var lid = String(lk.linkId || '');
-        if (!lid) continue;
+        if (!lid) {
+          if (cfg.validateResponses) warnings.push('chart link missing linkId');
+          continue;
+        }
         var lf = safe(lid);
 
         var lsRes = await call('linkSet_' + lf, 'GET', '/api/bs/workflow/pathdef/nodeLink/getLinkSetForm?' + enc({
@@ -264,11 +297,14 @@
         var lsData = lsJson && lsJson.data ? (lsJson.data.data || lsJson.data) : null;
         var ck = '';
         if (lsData && lsData.conditionKey && lsData.conditionKey.conditionKey) {
-          ck = String(lsData.conditionKey.conditionKey);
+          ck = configId(lsData.conditionKey.conditionKey, 'link ' + lid + ' conditionKey');
         }
         if (!ck && lk.conditionKey) ck = String(lk.conditionKey);
         if (!ck && xmlJson && xmlJson.data && xmlJson.data.linkCondition && xmlJson.data.linkCondition[lid]) {
-          ck = String(xmlJson.data.linkCondition[lid].conditionKey || '');
+          ck = configId(xmlJson.data.linkCondition[lid].conditionKey, 'link ' + lid + ' chart conditionKey');
+        }
+        if (cfg.validateResponses && lk.hasCondition && (!ck || ck === '0')) {
+          warnings.push('conditional link ' + lid + ': conditionKey absent');
         }
 
         if (ck && ck !== '0') {
@@ -281,6 +317,7 @@
           var csJson = jparse(csRes);
           var csData = csJson && csJson.data ? csJson.data : null;
           var mapId = csData && csData.mapBaseId ? csData.mapBaseId : ck;
+          if (cfg.validateResponses && !configId(mapId, 'link ' + lid + ' mapBaseId')) continue;
           var rel = csData && csData.relation != null ? csData.relation : 2;
           await call('condList_' + lf, 'POST', '/api/workflow/pathdef/rule/condition/getConditionList',
             Object.assign({}, csBody, { mapBaseId: mapId, conditionKey: ck, relation: rel }));

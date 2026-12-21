@@ -253,11 +253,12 @@ def build_api_catalog():
     }
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=DEFAULT_RAW)
     ap.add_argument("--out", default=DEFAULT_OUT)
-    args = ap.parse_args()
+    ap.add_argument("--no-tools", action="store_true")
+    args = ap.parse_args(argv)
 
     raw = os.path.abspath(args.raw)
     out = os.path.abspath(args.out)
@@ -383,7 +384,9 @@ def main():
             nid = str(n.get("nodeId") or "")
             nk = safe(nid)
             nset = wrap(os.path.join(wdir, "nodeSet_%s.json" % nk))
-            items_meta = ((nset.get("response") or {}).get("data") or {}).get("items") if nset.get("present") else {}
+            node_response = nset.get("response")
+            node_data = node_response.get("data") if isinstance(node_response, dict) else None
+            items_meta = node_data.get("items") if isinstance(node_data, dict) else None
             if isinstance(items_meta, dict):
                 for opt in (((items_meta.get("nodeType") or {}).get("options")) or []):
                     if isinstance(opt, dict) and opt.get("id") is not None:
@@ -532,8 +535,8 @@ def main():
 
         # 表单索引与流程基础字段
         linked_forms = []
-        if isinstance(base_vals, dict):
-            for f in (base_vals.get("formId") or []):
+        if isinstance(base_vals, dict) and isinstance(base_vals.get("formId"), list):
+            for f in base_vals["formId"]:
                 if isinstance(f, dict):
                     linked_forms.append({
                         "formId": str(f.get("id")), "formName": f.get("name"),
@@ -784,7 +787,7 @@ def main():
     lines.append("## 7. 导出文件说明")
     lines.append("")
     lines.append(md_table(["文件", "说明"], [
-        ["workflow-list.json", "全部 66 个流程清单（分类、状态、编码 wfSymbol、关联表单、版本、节点/连线计数、采集状态）"],
+        ["workflow-list.json", "本次流程清单（分类、状态、编码 wfSymbol、关联表单、版本、节点/连线计数、采集状态）"],
         ["workflows/<workflowId>.json", "单流程完整配置：基础设置、流程图结构（节点/连线）、逐节点配置（节点设置/菜单/布局/字段权限/操作者组规则/字段列表）、逐连线设置与出口条件明细，全部保留原始响应"],
         ["api-catalog.json", "已验证只读接口目录、参数、用途、失败探测及规避的写接口清单"],
         ["dependency-map.json", "流程 -> 关联表单 / 节点 / 操作组 / 条件 依赖索引，含优先关联流程列表"],
@@ -798,7 +801,7 @@ def main():
     # 复制可复用工具包（从工作区 kit 运行时）
     try:
         tools_dir = os.path.join(out, "tools")
-        if os.path.abspath(KIT_DIR) != os.path.abspath(out) and not os.path.abspath(KIT_DIR).startswith(out + os.sep):
+        if not args.no_tools and os.path.abspath(KIT_DIR) != os.path.abspath(out) and not os.path.abspath(KIT_DIR).startswith(out + os.sep):
             os.makedirs(tools_dir, exist_ok=True)
             for name in ["exporter.js", "collector.py", "build_export.py", "README.md"]:
                 src = os.path.join(KIT_DIR, name)
@@ -820,6 +823,7 @@ def main():
         "warnings": len(warnings),
         "rawBytes": raw_size_total,
     }, ensure_ascii=False, indent=2))
+    return link_mismatch
 
 
 if __name__ == "__main__":
